@@ -1,0 +1,40 @@
+{
+  "path": "DESIGN.md",
+  "realizes": [
+    {
+      "anchor": {
+        "blob": "92bfc642ec3bfadbbd554df8f331f600c8621a62",
+        "content": "sha256:3edb8d7663e587be74bd990d2d474eb6ab2fb8ac74fc7347ab522b07c4ad29ef",
+        "locator": {
+          "kind": "file"
+        }
+      },
+      "id": "RLZ-ETN25T",
+      "invariant": "INV-MFT343",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R5.1",
+        "leaf": "14a"
+      },
+      "rationale": "DESIGN.md captures the resolved colors, type scale, and do/don't rules that the theme implements, giving later leaves a stable design contract.",
+      "role": "support"
+    }
+  ],
+  "references": {
+    "1": {
+      "note": "Frontmatter and body specify resolved archival-paper colors, `64ch`/`50ch` reading measure, `0.72em–0.76rem` label scale, `960px`/`640px` breakpoints, pill-only ConceptHover trigger, no thick one-sided accent bars and `>=10.5` authored px diagram text.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "92bfc642ec3bfadbbd554df8f331f600c8621a62",
+            "content": "sha256:3edb8d7663e587be74bd990d2d474eb6ab2fb8ac74fc7347ab522b07c4ad29ef",
+            "locator": {
+              "kind": "file"
+            }
+          },
+          "kind": "code"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}

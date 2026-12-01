@@ -43,8 +43,8 @@
       "alternative": 1,
       "relation": "reconsider_on",
       "target": {
-        "blob": "13169db090d96e6fb0df97d916b4387d0ebb2f5a",
-        "content": "sha256:66237e33915726c484b94397348ec0bbab18226ca4be4397e689a2edd4f4f8ee",
+        "blob": "d71c6e7ec75612d4fb4a8a68b3aed499a07dc1c5",
+        "content": "sha256:c0c8167ff0e0e4ce666f19ed0d9850df9a801688175efb8a1206faed8c292a36",
         "locator": {
           "kind": "file"
         },
@@ -60,19 +60,19 @@
     "leaf": "05",
     "task": "261123-RH"
   },
-  "revision": 11,
+  "revision": 12,
   "schema": "ar-decision/v1",
   "status": "active",
   "supersedes": [],
   "writer": {
-    "at": "2026-12-01T13:06:31+01:00",
+    "at": "2026-12-01T18:40:17+01:00",
     "by": "agent",
     "effort": "high",
     "harness": "antigravity-acp",
-    "leaf": "13a",
+    "leaf": "14a",
     "model": "gemini-4-neon-high",
     "role": "curator",
-    "seat": "de70c510-3275-45c6-88c6-f31abcca3f18",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
     "task": "261126-EXP"
   }
 }

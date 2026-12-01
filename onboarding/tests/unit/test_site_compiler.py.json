@@ -3,7 +3,7 @@
   "proves": [
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:d4167e6f4bd9d4d7916bab05c39571d9d2439d949e7c33750e7b66a91ccd0cb4",
         "locator": {
           "kind": "symbol",
@@ -20,7 +20,24 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:6f23e74d14d56134779d72569fb861104f67c1f1f44c79194669a8b29a8dd82d",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_svg_titles_and_visual_alt_thread_into_figures_and_hovers"
+        }
+      },
+      "facet": "Verifies SVG <title> text and explicit visual_alt overrides propagate identically to both Concept Card figure alt/caption and inline ConceptHover visual-alt.",
+      "id": "PRF-2D7N5R",
+      "invariant": "INV-AWJRQ7",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.3",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:54e741cc67ceb24a017e256855667f4bad3ce6e8557efe22cfeee17f61b02943",
         "locator": {
           "kind": "symbol",
@@ -37,7 +54,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:39c1194ccb133a1d16b9fda4934d298fbe0087c87a18ebdf9c9cdc5ac7bb60ba",
         "locator": {
           "kind": "symbol",
@@ -54,7 +71,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:698076d3e1673e2476908f6d60c79d0071c0544d8a17b94b3280bc30cc4bb1ea",
         "locator": {
           "kind": "symbol",
@@ -71,7 +88,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:bd5c7554c857909423057a539421b7ae6001fad33e0813060011621183551477",
         "locator": {
           "kind": "symbol",
@@ -88,8 +105,8 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-        "content": "sha256:57273479fa6b851c0b028d684a2aac1372b7c5e0e06084e584b16b0d15f39cc3",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:9a1f991d0f678bdfa7019498e21951e28e5015c7f0a0788c4cf174dc97e9f2bd",
         "locator": {
           "kind": "symbol",
           "name": "test_minimap_xml_escaping_and_synthetic_single_stage"
@@ -105,7 +122,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:d4167e6f4bd9d4d7916bab05c39571d9d2439d949e7c33750e7b66a91ccd0cb4",
         "locator": {
           "kind": "symbol",
@@ -122,7 +139,41 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:ce7161daec0236db1eedddd1e4a545a2018598a0a38a2a06f8084476a6fd5d6c",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_compile_site_fails_closed_on_sub_floor_svg"
+        }
+      },
+      "facet": "Verifies compile_site fails closed with SiteBuildError and zero output writes when docs/assets contains a sub-10.5px SVG.",
+      "id": "PRF-CSE7H0",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:1b017e6f84ae3c11a8d7ec40dee4a64524b55b32a5c6dcfe306d6a9ec267d3a7",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_concepts_index_groups_by_deterministic_first_stage"
+        }
+      },
+      "facet": "Verifies concepts/index.md groups referenced concepts under their deterministic first-use stage and places unreferenced cards under General.",
+      "id": "PRF-EZB7ZQ",
+      "invariant": "INV-MVT85F",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:365511864f6b258809176c0e0ea440539df3626867fe5a7eaee579d3368c9aca",
         "locator": {
           "kind": "symbol",
@@ -139,7 +190,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:d899645ab9d73866c739ad7d14cda6ccc90e713b763583cd5fd5e2218ad3cf2d",
         "locator": {
           "kind": "symbol",
@@ -156,24 +207,24 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-        "content": "sha256:526ac537b13604b3de8038d84f541901d7d9897306c4d90f1d13229ff79c10d9",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:3cd63e4ae0edc2423aee3c06550c31b6ec7605788efff1117907a68f22acade1",
         "locator": {
           "kind": "symbol",
           "name": "test_landing_index_with_proof_journey"
         }
       },
-      "facet": "Proves render_landing_index surfaces the Proof Journey link in intro and Stage 00 roadmap when present, excludes overview and proof-journey from Landmark Pages and emits no unpublished-stage links.",
-      "id": "PRF-MMCSHN",
+      "facet": "Proves render_landing_index surfaces the Proof Journey link in intro and Stage 00 roadmap when present, omits removed Landmark Pages and full concept walls in favor of a Start here summary, and emits no unpublished-stage links.",
+      "id": "PRF-MAQAB1",
       "invariant": "INV-V207JN",
       "origin": {
-        "handoffEntry": "rh-r08-inv-v207jn",
-        "leaf": "02"
+        "handoffEntry": "14a-proof-inv-v207jn",
+        "leaf": "14a"
       }
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:9b726b94bbf02d58878b191de8bf3b6c9420e68de90e62d901b946a2d5e6e5e0",
         "locator": {
           "kind": "symbol",
@@ -190,7 +241,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:84963de85e8c10119325d740c704c7e6b74f86ad53524d81be703f55c084e658",
         "locator": {
           "kind": "symbol",
@@ -207,7 +258,24 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:10c8e850d2bb18539f2cd39ab7b3f0258c5fdf55cb2734bea4a2e4f3803f517b",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_landing_flagship_conditional_and_base_safe"
+        }
+      },
+      "facet": "Verifies index.md omits the flagship when absent, embeds and rewrites it to /assets/proof-architecture-8-pillars.svg when present, and omits Landmark Pages.",
+      "id": "PRF-SRV0EY",
+      "invariant": "INV-MVT85F",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:2d781b159dd6faf7e40923bacb34664ca7b5d79c718adee62902887a6cfbd327",
         "locator": {
           "kind": "symbol",
@@ -224,7 +292,7 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
         "content": "sha256:de48a0798b056dc3f684063955edb874be7446b8ba782ef524ab73bf71a1eff3",
         "locator": {
           "kind": "symbol",
@@ -241,8 +309,8 @@
     },
     {
       "anchor": {
-        "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-        "content": "sha256:63c7a929b1ddc38c2f62b3869d413094351c72c911aff58944c32cd53a553b32",
+        "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+        "content": "sha256:19020f8ad843d47a96d2644261d64f492f3045cf4bc01f168dd10f1e0851a3b7",
         "locator": {
           "kind": "symbol",
           "name": "test_minimap_all_41_live_nodes_budget_tooltips_and_unique_ids"
@@ -264,7 +332,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:365511864f6b258809176c0e0ea440539df3626867fe5a7eaee579d3368c9aca",
             "locator": {
               "kind": "symbol",
@@ -280,7 +348,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:54e741cc67ceb24a017e256855667f4bad3ce6e8557efe22cfeee17f61b02943",
             "locator": {
               "kind": "symbol",
@@ -291,7 +359,7 @@
         },
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:d899645ab9d73866c739ad7d14cda6ccc90e713b763583cd5fd5e2218ad3cf2d",
             "locator": {
               "kind": "symbol",
@@ -307,7 +375,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:84963de85e8c10119325d740c704c7e6b74f86ad53524d81be703f55c084e658",
             "locator": {
               "kind": "symbol",
@@ -323,7 +391,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:bd5c7554c857909423057a539421b7ae6001fad33e0813060011621183551477",
             "locator": {
               "kind": "symbol",
@@ -335,11 +403,11 @@
       ]
     },
     "5": {
-      "note": "Verifies landing-index 8-pillar proof roadmap ordering, extracted landmark counts, unpublished-stage status fallbacks without dead links, and conditional `proof-journey` surfacing in intro/roadmap with `## Landmark Pages` exclusion.",
+      "note": "Verifies landing-index 8-pillar proof roadmap ordering, extracted landmark counts, unpublished-stage status fallbacks without dead links, conditional `proof-journey` surfacing in intro/roadmap, absence of `## Landmark Pages`, and compact `**Start here:**` concept summary.",
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:2d781b159dd6faf7e40923bacb34664ca7b5d79c718adee62902887a6cfbd327",
             "locator": {
               "kind": "symbol",
@@ -350,8 +418,8 @@
         },
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-            "content": "sha256:526ac537b13604b3de8038d84f541901d7d9897306c4d90f1d13229ff79c10d9",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:3cd63e4ae0edc2423aee3c06550c31b6ec7605788efff1117907a68f22acade1",
             "locator": {
               "kind": "symbol",
               "name": "test_landing_index_with_proof_journey"
@@ -366,7 +434,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
             "content": "sha256:d4167e6f4bd9d4d7916bab05c39571d9d2439d949e7c33750e7b66a91ccd0cb4",
             "locator": {
               "kind": "symbol",
@@ -377,8 +445,8 @@
         },
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-            "content": "sha256:63c7a929b1ddc38c2f62b3869d413094351c72c911aff58944c32cd53a553b32",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:19020f8ad843d47a96d2644261d64f492f3045cf4bc01f168dd10f1e0851a3b7",
             "locator": {
               "kind": "symbol",
               "name": "test_minimap_all_41_live_nodes_budget_tooltips_and_unique_ids"
@@ -388,11 +456,60 @@
         },
         {
           "anchor": {
-            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
-            "content": "sha256:57273479fa6b851c0b028d684a2aac1372b7c5e0e06084e584b16b0d15f39cc3",
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:9a1f991d0f678bdfa7019498e21951e28e5015c7f0a0788c4cf174dc97e9f2bd",
             "locator": {
               "kind": "symbol",
               "name": "test_minimap_xml_escaping_and_synthetic_single_stage"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "7": {
+      "note": "Verifies conditional base-rewritten landing flagship embedding, deterministic first-use-stage Concept Index grouping with `General` fallback, SVG `<title>` and `visual_alt` threading into figures and `<ConceptHover>`, and fail-closed zero-write refusal on sub-floor SVG assets.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:10c8e850d2bb18539f2cd39ab7b3f0258c5fdf55cb2734bea4a2e4f3803f517b",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_landing_flagship_conditional_and_base_safe"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:1b017e6f84ae3c11a8d7ec40dee4a64524b55b32a5c6dcfe306d6a9ec267d3a7",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_concepts_index_groups_by_deterministic_first_stage"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:6f23e74d14d56134779d72569fb861104f67c1f1f44c79194669a8b29a8dd82d",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_svg_titles_and_visual_alt_thread_into_figures_and_hovers"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:ce7161daec0236db1eedddd1e4a545a2018598a0a38a2a06f8084476a6fd5d6c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compile_site_fails_closed_on_sub_floor_svg"
             }
           },
           "kind": "test"

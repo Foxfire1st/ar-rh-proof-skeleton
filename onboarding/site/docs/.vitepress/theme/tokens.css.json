@@ -3,8 +3,25 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
-        "content": "sha256:3c9585a9599e434799297ff52549afb4c99a9cc0786081302ac8311d7bfcca1b",
+        "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+        "content": "sha256:a8e3468ea40971ccb834200d39576ced1869bc39724b2e02428f7bfca43547f5",
+        "locator": {
+          "kind": "file"
+        }
+      },
+      "id": "RLZ-QBE3JX",
+      "invariant": "INV-MFT343",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R5.1",
+        "leaf": "14a"
+      },
+      "rationale": "tokens.css owns the callout border treatment, the 64ch reading measure, the hover preview size, and the narrow-viewport diagram scroll framing that realize the design policy.",
+      "role": "primary-authority"
+    },
+    {
+      "anchor": {
+        "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+        "content": "sha256:a8e3468ea40971ccb834200d39576ced1869bc39724b2e02428f7bfca43547f5",
         "locator": {
           "kind": "file"
         }
@@ -15,7 +32,7 @@
         "handoffEntry": "RH-R05@v1 §3",
         "leaf": "05"
       },
-      "rationale": "Defines the archival-paper high-contrast editorial light palette, defensive .VPNavBarTitle single-line ellipsis framing inside the 272px sidebar header, 70ch reading measure, narrow-viewport layout rules, reduced-motion overrides, and print stacked-zoom rules.",
+      "rationale": "Defines editorial archival-paper light-monograph tokens, 272px navbar title framing, 64ch prose / 50ch code-interleaved list measure, mjx-assistive-mml normalization, quiet 1px borders without thick left accent bars, <=640px 52rem scrollable diagram framing, reduced-motion, and print full-stack reveal styles.",
       "role": "presentation"
     }
   ],
@@ -25,7 +42,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
             "content": "sha256:1efc143569815763eeb4a0344bbe7450653f37615f2e31640c4d5acf7f00553c",
             "locator": {
               "end": 68,
@@ -38,14 +55,14 @@
       ]
     },
     "2": {
-      "note": "Enforces `overflow-x: clip`, `:focus-visible` outlines, `.VPNavBarTitle` single-line ellipsis framing inside the 272px sidebar header, `70ch` prose measure, Lean identifier wrapping and scrollable MathJax/code/tables.\n\nAnchor: `.VPNavBarTitle`; `.vp-doc`",
+      "note": "Enforces `overflow-x: clip`, `:focus-visible` outlines, `.VPNavBarTitle` single-line ellipsis framing inside the 272px sidebar header, `64ch` prose measure (`50ch` for code-interleaved list items), Lean identifier wrapping, scrollable MathJax/code/tables, and `mjx-assistive-mml` normalization.",
       "targets": [
         {
           "anchor": {
-            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
-            "content": "sha256:2ab7ed8bc38a7d4c222eb05ca8887dff4215030a62bff35d6fb7c9bbb9f3735d",
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+            "content": "sha256:1af95dda23e69dd62c9ea775bff9a010fe2c6c97f4e133b312078084b6d5e235",
             "locator": {
-              "end": 180,
+              "end": 196,
               "kind": "line_range",
               "start": 70
             }
@@ -55,28 +72,28 @@
       ]
     },
     "3": {
-      "note": "Styles compiler-emitted `.rh-analogy-breaks`, `.rh-page-glossary`, `.rh-stage-minimap`, `.rh-concept-figure` and `.rh-lean-decl` blocks plus all four Vue components.\n\nAnchor: `.rh-page-glossary`; `.rh-zoom-tabs`",
+      "note": "Styles compiler-emitted `.rh-analogy-breaks`, `.rh-page-glossary`, `.rh-stage-minimap`, `.rh-concept-figure` and `.rh-lean-decl` blocks plus all four Vue components with full 1px borders and tinted surfaces.",
       "targets": [
         {
           "anchor": {
-            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
-            "content": "sha256:a6347a2146dbfa103bcfd0867e19ae514edd252b8d05208bb6369b58cc95379d",
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+            "content": "sha256:4193a4d9189439b0937dbab2e76e6c009ae71dc4a11fcbb61aae21c27db4489c",
             "locator": {
-              "end": 307,
+              "end": 320,
               "kind": "line_range",
-              "start": 182
+              "start": 198
             }
           },
           "kind": "code"
         },
         {
           "anchor": {
-            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
-            "content": "sha256:a6f9900397547e99977bfbdd676226d1ccbbdadad0c87468036f72b47f75359f",
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+            "content": "sha256:b337c8cfc173aa8ea701259d7f23b36324c58a69b444e51d1aab29db370fcf7c",
             "locator": {
-              "end": 721,
+              "end": 730,
               "kind": "line_range",
-              "start": 309
+              "start": 322
             }
           },
           "kind": "code"
@@ -84,16 +101,16 @@
       ]
     },
     "4": {
-      "note": "Provides `<=640px` bottom-sheet/stacked mobile layout, `prefers-reduced-motion: reduce` clamp and `@media print` full-stack zoom-panel visibility.\n\nAnchor: `@media print`",
+      "note": "Provides `<=640px` bottom-sheet/stacked mobile layout and `min-width: 52rem` horizontally scrollable diagram framing, `prefers-reduced-motion: reduce` clamp, and `@media print` full-stack zoom-panel visibility.",
       "targets": [
         {
           "anchor": {
-            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
-            "content": "sha256:18e498e104212af01d2ab1e763fd0a0836c8dd1bda730a2cc792da876fd34fd3",
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+            "content": "sha256:eec1423e3cdec39d602eea2a544aab34398081298250fa5bd93e79cf9ce0ab19",
             "locator": {
-              "end": 802,
+              "end": 828,
               "kind": "line_range",
-              "start": 722
+              "start": 732
             }
           },
           "kind": "code"

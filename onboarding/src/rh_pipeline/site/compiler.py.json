@@ -3,8 +3,8 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-        "content": "sha256:c1edcb8dea7221a1bcdfcbd0f3a9181b009a9fb10dd05b43c57cf7ef76f16d42",
+        "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+        "content": "sha256:17421a93584e23adf98e2ddc43f43c23f443ca6ff9acdbbb6c6de862a934722b",
         "locator": {
           "kind": "symbol",
           "name": "compile_site"
@@ -16,18 +16,54 @@
         "handoffEntry": "RH-R05@v1 §2.2",
         "leaf": "05"
       },
-      "rationale": "Orchestrates fail-closed validation, in-memory page/backlink compilation, atomic temporary-file staging, and managed-directory stale pruning without touching .vitepress/.",
+      "rationale": "Orchestrates fail-closed validation (including validate_svg_assets), in-memory page/index/backlink compilation with base-safe asset rewriting, atomic temporary-file staging, and managed-directory stale pruning without touching .vitepress/.",
       "role": "primary-authority"
+    },
+    {
+      "anchor": {
+        "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+        "content": "sha256:17421a93584e23adf98e2ddc43f43c23f443ca6ff9acdbbb6c6de862a934722b",
+        "locator": {
+          "kind": "symbol",
+          "name": "compile_site"
+        }
+      },
+      "id": "RLZ-K2X7TD",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      },
+      "rationale": "compile_site re-runs the same SVG gate over docs/assets before writing and fails closed with a summary, so rh-build-site refuses an illegible or malformed asset even when validation was not invoked first.",
+      "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+        "content": "sha256:3180858bafa7e7f1e930779424d2d284410ba9c797bdbb432d436d2d4f43c888",
+        "locator": {
+          "kind": "symbol",
+          "name": "_compile_all_outputs"
+        }
+      },
+      "id": "RLZ-X2X3DF",
+      "invariant": "INV-MVT85F",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.1",
+        "leaf": "14a"
+      },
+      "rationale": "_compile_all_outputs now rewrites assets on the generated index.md and concepts/index.md as well as stage and concept pages, so the landing flagship resolves under a non-root base_url.",
+      "role": "enforcement"
     }
   ],
   "references": {
     "1": {
-      "note": "`compile_site` validates base URL, audit/DAG commit parity, Concept Card and explainer gates, Stage 00 overview presence, asset containment and `visual_ref` existence in memory before touching `out_docs_dir`.",
+      "note": "`compile_site` validates base URL, audit/DAG commit parity, Concept Card, explainer and XML SVG asset gates, Stage 00 overview presence, asset containment and `visual_ref` existence in memory before touching `out_docs_dir`.",
       "targets": [
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-            "content": "sha256:c1edcb8dea7221a1bcdfcbd0f3a9181b009a9fb10dd05b43c57cf7ef76f16d42",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:17421a93584e23adf98e2ddc43f43c23f443ca6ff9acdbbb6c6de862a934722b",
             "locator": {
               "kind": "symbol",
               "name": "compile_site"
@@ -37,24 +73,22 @@
         },
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-            "content": "sha256:6ecb84c78a9b52a507037b0a36c94f10d4d08854b97c5d1dea88a6244b8950a0",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:0760a638d3d60f2bebd035af453060f579f0446d1ae528089411b14f4f1d3945",
             "locator": {
-              "end": 157,
-              "kind": "line_range",
-              "start": 76
+              "kind": "symbol",
+              "name": "_load_verification_and_dag"
             }
           },
           "kind": "code"
         },
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
             "content": "sha256:57d2eda17090fd92723a4786e4099b431afd515c0bea52a7ce91feeeb443ce28",
             "locator": {
-              "end": 356,
-              "kind": "line_range",
-              "start": 343
+              "kind": "symbol",
+              "name": "_validate_corpus"
             }
           },
           "kind": "code"
@@ -62,11 +96,11 @@
       ]
     },
     "2": {
-      "note": "`_rewrite_assets` normalizes Markdown and HTML asset URLs outside code spans to `/assets/...` while rejecting traversal or missing files, and `_compile_all_outputs` dual-emits assets under `assets/` and `public/assets/`.",
+      "note": "`_rewrite_assets` normalizes Markdown and HTML asset URLs outside code spans to `/assets/...` while rejecting traversal or missing files, and `_compile_all_outputs` rewrites generated `index.md` and `concepts/index.md` assets and dual-emits assets under `assets/` and `public/assets/`.",
       "targets": [
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
             "content": "sha256:8f6e71f7418037f3fcb9e73ff5fc8f525022b5eca79a7bd3751489f8f2c9a3b6",
             "locator": {
               "kind": "symbol",
@@ -77,12 +111,11 @@
         },
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-            "content": "sha256:6884b325ba5128f2b945ab5de8e421f63d97d1cab88c5c6c7d01cf14134ad9ae",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:3180858bafa7e7f1e930779424d2d284410ba9c797bdbb432d436d2d4f43c888",
             "locator": {
-              "end": 440,
-              "kind": "line_range",
-              "start": 420
+              "kind": "symbol",
+              "name": "_compile_all_outputs"
             }
           },
           "kind": "code"
@@ -90,12 +123,12 @@
       ]
     },
     "3": {
-      "note": "`_compile_stage_pages` and `_compile_concept_pages` compose directive expansion, stage markers, zoom tabs, banners, glossaries, backtick-preserving titles and deterministic Stage-before-Concept backlinks.",
+      "note": "`_compile_stage_pages`, `_compile_concept_pages`, `_asset_titles`, `_concept_first_stage`, `_concept_alts` and `_build_render_context` extract SVG titles, compute deterministic first-use stages, thread resolved hover alts, and compose directive expansion, stage markers, zoom tabs, banners, glossaries, backtick-preserving titles and deterministic Stage-before-Concept backlinks.",
       "targets": [
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-            "content": "sha256:a2423b12eeb271487053edebb01cade99a5ded103f209bc4154d8b2efcff20ea",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:fd525daaa950e4dd6722ec7ab69604a2a985a8020352bd32a2d92fc238f6aae5",
             "locator": {
               "kind": "symbol",
               "name": "_compile_stage_pages"
@@ -105,12 +138,33 @@
         },
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
-            "content": "sha256:4ca2b7847edf9ce9fcfcd37b53e554b977e4f1c501d6b682cc3b46bc49df897c",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:774ed1ab564f2016f4a02106afb6a9c74630df30a3fffc8730171c86b4d0bb38",
             "locator": {
-              "end": 286,
-              "kind": "line_range",
-              "start": 247
+              "kind": "symbol",
+              "name": "_asset_titles"
+            }
+          },
+          "kind": "code"
+        },
+        {
+          "anchor": {
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:c68c532cd832cbfb4e0e881b15c99ef20fcdc133d3e4d98ae7120ec860cef613",
+            "locator": {
+              "kind": "symbol",
+              "name": "_concept_first_stage"
+            }
+          },
+          "kind": "code"
+        },
+        {
+          "anchor": {
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:696ff4dba009a13bc65f581c2d703d7a03e2bd1b49a75a7b92b53937720cbc6b",
+            "locator": {
+              "kind": "symbol",
+              "name": "_concept_alts"
             }
           },
           "kind": "code"
@@ -122,7 +176,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
             "content": "sha256:9b2f6088689df42a911cd913953191e9a55458e52ae0ae28457d561d5d666d33",
             "locator": {
               "kind": "symbol",

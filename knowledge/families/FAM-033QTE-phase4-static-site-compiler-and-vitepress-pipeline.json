@@ -3,16 +3,19 @@
     "criteria": [
       "joint_guarantee"
     ],
-    "justification": "Delivering a deterministic, script-off-readable, verified static VitePress site requires fail-closed Markdown transforms, atomic compiler rendering, width-budgeted stage mini-maps, MathJax 3 editorial light components and dual-repo CI/Pages isolation to hold together."
+    "justification": "End-to-end deterministic static-site compilation, path-keyed VitePress navigation, shared concept-figure/hover alt text, archival-monograph token compliance, MathJax 3 rendering and dual-repo CI/Pages deployment hold only when compiler, renderer, transform, theme, DESIGN.md and workflow invariants operate together."
   },
-  "guarantee": "Invoking rh-build-site and VitePress against validated stage docs, Concept Cards, SVG assets, audit snapshots and DAG data deterministically produces a script-off-readable, build-time MathJax 3 editorial light static site with width-budgeted unique-ID stage mini-maps and ZoomTabs outline/hash/history navigation without mutating .vitepress/, guarded on every code PR by quality.yml site-build-check and deployed from ar-rh-proof-skeleton.",
+  "guarantee": "Invoking rh-build-site and VitePress against validated stage docs, Concept Cards, XML-validated SVG assets, audit snapshots and DAG data deterministically produces a script-off-readable, build-time MathJax 3 archival-monograph static site aligned with DESIGN.md, with path-keyed multi-sidebar navigation isolating stage and concept journeys, conditional base-rewritten landing flagship and deterministic first-use-stage Concept Index, shared visual_alt/SVG-title alt resolution, width-budgeted unique-ID stage mini-maps, narrow-viewport scrollable diagram frames, and ZoomTabs outline/hash/history navigation without mutating .vitepress/, guarded on every code PR by quality.yml site-build-check and deployed from ar-rh-proof-skeleton.",
   "id": "FAM-033QTE",
   "members": [
+    "INV-4QG397",
+    "INV-GXDXCT",
     "INV-HK005W",
     "INV-V207JN",
     "INV-VGNZKV",
-    "INV-GXDXCT",
-    "INV-4QG397"
+    "INV-MVT85F",
+    "INV-AWJRQ7",
+    "INV-MFT343"
   ],
   "origin": {
     "handoff": {
@@ -22,21 +25,21 @@
     "leaf": "05",
     "task": "261123-RH"
   },
-  "revision": 3,
+  "revision": 4,
   "routes": [
     "."
   ],
   "schema": "ar-family/v1",
   "title": "Phase 4 deterministic static-site compiler, VitePress theme and dual-repo CI",
   "writer": {
-    "at": "2026-11-28T15:16:29+01:00",
+    "at": "2026-12-01T18:40:17+01:00",
     "by": "agent",
     "effort": "high",
     "harness": "antigravity-acp",
-    "leaf": "12",
+    "leaf": "14a",
     "model": "gemini-4-neon-high",
     "role": "curator",
-    "seat": "b2c89647-29d5-4c22-997c-d4b619480cf6",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
     "task": "261126-EXP"
   }
 }

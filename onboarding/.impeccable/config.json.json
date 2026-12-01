@@ -1,0 +1,22 @@
+{
+  "path": ".impeccable/config.json",
+  "realizes": [],
+  "references": {
+    "1": {
+      "note": "Enables Impeccable hook execution with empty global ignores and three narrowly scoped `detector.ignoreValues` entries for hidden MathJax assistive MathML and verbatim Lean code lines.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "3f46e5e75280c2d07066e4a665b931e9dd0d5519",
+            "content": "sha256:86de2d0f1b734b6f83be6528902f9fcd459e0152c0ff2c8d7f35342b42cf25e6",
+            "locator": {
+              "kind": "file"
+            }
+          },
+          "kind": "code"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}

@@ -1,0 +1,303 @@
+{
+  "path": "tests/unit/test_validate_svg.py",
+  "proves": [
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_style_element_class_and_element_rules"
+        }
+      },
+      "facet": "Verifies <style> .class rules override bare element rules and reject sub-10.5px text.",
+      "id": "PRF-8QN87N",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_group_inherited_font_size_and_tspan_override"
+        }
+      },
+      "facet": "Verifies ancestor <g> font-size inheritance and nested <tspan> overrides below 10.5px emit svg-font-size.",
+      "id": "PRF-8QPVG7",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_corpus_without_allowlisted_files_reports_all_missing"
+        }
+      },
+      "facet": "Verifies a live corpus carrying _LIVE_CORPUS_MARKER reports all fifteen missing allowlist keys as svg-allowlist-stale.",
+      "id": "PRF-9JK64F",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_compound_element_class_selector"
+        }
+      },
+      "facet": "Verifies compound element.class CSS selectors in <style> resolve below-floor font sizes instead of falling back to 16.0px.",
+      "id": "PRF-A5Z8NB",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:a79b482dafdf2964caf7cef46d9bbd8714d1c801380dec0e9837c4a190b5da70",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_allowlist_matches_exact_asset_key_not_basename"
+        }
+      },
+      "facet": "Verifies SVG_ALLOWLIST matches exact docs-relative assets/<filename>.svg keys and rejects nested files sharing a basename.",
+      "id": "PRF-FTEJ7A",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:1091a18f45f62ccd1887d9d00e5de7285173a5d5a1e794382d32c0129de8232d",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_allowlist_stale_when_entry_passes_or_goes_missing"
+        }
+      },
+      "facet": "Verifies allowlisted entries emit hard svg-allowlist-stale findings once they reach 10.5px or disappear from a live corpus.",
+      "id": "PRF-JXR16W",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_inline_style_and_attribute_cascade"
+        }
+      },
+      "facet": "Verifies inline style overrides font-size attribute and enforces the 10.5px minimum floor.",
+      "id": "PRF-P6AGH0",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_missing_title_desc_viewbox_and_duplicate_ids"
+        }
+      },
+      "facet": "Verifies missing <title>, missing <desc>, invalid viewBox, and duplicate id attributes each emit their canonical finding.",
+      "id": "PRF-VVGZR7",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      }
+    }
+  ],
+  "realizes": [],
+  "references": {
+    "1": {
+      "note": "Verifies metadata extraction, `16.0px` default, inline `style` > `font-size` attribute cascade, `<style>` `.class`/compound `tag.class`/`tag` rules (namespaced and un-namespaced), and `<g>`/`<tspan>` inheritance.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:43bb1cec60e31318367207bef445f69b434ada920e6cd8970dfa18799f8df7f3",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_parse_svg_reports_metadata_and_default_font_size"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_inline_style_and_attribute_cascade"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_style_element_class_and_element_rules"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_group_inherited_font_size_and_tspan_override"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:14620a86994717af700c2a6e09fbcab33eff526dd8526e8813ffe4d54498514c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_style_element_applies_in_un_namespaced_svg"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compound_element_class_selector"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "2": {
+      "note": "Verifies structural `svg-title`, `svg-desc`, `svg-viewbox`, `svg-duplicate-id` and `svg-parse` findings plus `extract_svg_title` fallback behavior.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_missing_title_desc_viewbox_and_duplicate_ids"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:34da1141a7fbd2aba5fb05cc64b5ed6d2a954581f3823d061981db03ba1b0f16",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_invalid_xml_is_a_parse_finding"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "3": {
+      "note": "Verifies exact `assets/<file>.svg` allowlist matching, hard `svg-allowlist-stale` findings for passing or missing live-corpus entries, synthetic-fixture silence without `_LIVE_CORPUS_MARKER`, and pinned floor/default/allowlist counts.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:a79b482dafdf2964caf7cef46d9bbd8714d1c801380dec0e9837c4a190b5da70",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_allowlist_matches_exact_asset_key_not_basename"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:1091a18f45f62ccd1887d9d00e5de7285173a5d5a1e794382d32c0129de8232d",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_allowlist_stale_when_entry_passes_or_goes_missing"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_corpus_without_allowlisted_files_reports_all_missing"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:2b1ed76a5cb2198acfc707f126453224ed69a8bfeead84dfaff4a76640ed1995",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_missing_allowlist_entries_are_ignored_without_live_corpus"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "content": "sha256:87ec3a23b3d708ba0e8691e9cbaca7b3c67e93a0d44e979524ff355589bfbe75",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_floor_constant_matches_requirement"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}

@@ -3,7 +3,43 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
+        "content": "sha256:9c295eaf2e4537ea41bd1011264b31df35afbe788f8347b025dd3c35681394f1",
+        "locator": {
+          "kind": "symbol",
+          "name": "resolve_visual_alt"
+        }
+      },
+      "id": "RLZ-4AAVVX",
+      "invariant": "INV-AWJRQ7",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.3",
+        "leaf": "14a"
+      },
+      "rationale": "resolve_visual_alt owns the ordered fallback from explicit visual_alt to the SVG title map to the generated fallback, and _render_concept_figure uses it for the figure alt and caption.",
+      "role": "primary-authority"
+    },
+    {
+      "anchor": {
+        "blob": "0601754727434b413f091186074b9cc912754c34",
+        "content": "sha256:298e6ac6b9e77715713c9459a887ff402608ebe7a50375efed959c1447aac0f2",
+        "locator": {
+          "kind": "symbol",
+          "name": "render_landing_index"
+        }
+      },
+      "id": "RLZ-64HE0Y",
+      "invariant": "INV-MVT85F",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.1",
+        "leaf": "14a"
+      },
+      "rationale": "render_landing_index owns the conditional flagship embed, the proof roadmap, the dependency map, the Start here callout, and the Concept Index link that replace the flattened landmark and concept walls.",
+      "role": "primary-authority"
+    },
+    {
+      "anchor": {
+        "blob": "0601754727434b413f091186074b9cc912754c34",
         "content": "sha256:7f386dc5ee432b55cd05de540c1cf546220ae94661b8efe39ac851f689331e48",
         "locator": {
           "kind": "symbol",
@@ -21,7 +57,7 @@
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
         "content": "sha256:cda080f72617237bafa441de4df041f05b0f0cc70e3426c4d712a1b99ddd9cac",
         "locator": {
           "kind": "symbol",
@@ -39,8 +75,8 @@
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
-        "content": "sha256:4954cff86aa2322253bf5d7b75f17c569deaec20d71e832070b4a1b66c0f0e4c",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
+        "content": "sha256:298e6ac6b9e77715713c9459a887ff402608ebe7a50375efed959c1447aac0f2",
         "locator": {
           "kind": "symbol",
           "name": "render_landing_index"
@@ -52,12 +88,12 @@
         "handoffEntry": "rh-r08-inv-v207jn",
         "leaf": "02"
       },
-      "rationale": "Conditionally emits the Proof Journey intro link only when present in stage_titles, excludes featured pages from Landmark Pages and invokes _render_proof_roadmap for the DAG-backed 8-pillar roadmap.",
+      "rationale": "Conditionally emits the Proof Journey intro link and flagship proof-architecture SVG, omits removed Landmark Pages and full concept walls in favor of a compact Concept Index summary with Start here links, and invokes _render_proof_roadmap for the DAG-backed 8-pillar roadmap.",
       "role": "enforcement"
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
         "content": "sha256:9eda09b18a724c7dce755b5a099fbfc984e176af43edc1987ebb3420733857d6",
         "locator": {
           "kind": "symbol",
@@ -75,7 +111,7 @@
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
         "content": "sha256:01a2e1885b00d7a1d7fa9669023562af89534220e432e7d004f48ccf2e2506b2",
         "locator": {
           "kind": "symbol",
@@ -93,8 +129,8 @@
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
-        "content": "sha256:61f79cfb2372902b7b84a85312abf25ea220ccc574c119e46efbb5b0315e98ea",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
+        "content": "sha256:1184203767ef47dd46dcb3beee7b37639dfe327bb4701997edbdbb4923262bea",
         "locator": {
           "kind": "symbol",
           "name": "render_concept_page"
@@ -111,7 +147,7 @@
     },
     {
       "anchor": {
-        "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+        "blob": "0601754727434b413f091186074b9cc912754c34",
         "content": "sha256:f04a0de89792cd54200694b91c33dcfaef0a375b2ea4ce1442e3a608c57ee291",
         "locator": {
           "kind": "symbol",
@@ -134,7 +170,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:9eda09b18a724c7dce755b5a099fbfc984e176af43edc1987ebb3420733857d6",
             "locator": {
               "kind": "symbol",
@@ -145,7 +181,7 @@
         },
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:e539dfe126f68cd4b6b31fba7dc15660bfbbdc9bd022b219babad023d2024a49",
             "locator": {
               "kind": "symbol",
@@ -161,7 +197,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:9624da6008c03709349afcfc54a4188716127b946fbd16f52bd936a957f3c5cc",
             "locator": {
               "kind": "symbol",
@@ -173,12 +209,23 @@
       ]
     },
     "3": {
-      "note": "`render_concept_page` deduplicates leading body H1s, resolves `lean_anchors` against `dag/dag.json`, omits self-references from the page glossary and renders analogy callouts, backlinks and sources.",
+      "note": "`resolve_visual_alt` resolves `card.visual_alt` > SVG `<title>` > fallback and `render_concept_page` uses it for concept figures while deduplicating leading body H1s, resolving `lean_anchors` against `dag/dag.json`, omitting self-references from the page glossary and rendering analogy callouts, backlinks and sources.",
       "targets": [
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
-            "content": "sha256:61f79cfb2372902b7b84a85312abf25ea220ccc574c119e46efbb5b0315e98ea",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:9c295eaf2e4537ea41bd1011264b31df35afbe788f8347b025dd3c35681394f1",
+            "locator": {
+              "kind": "symbol",
+              "name": "resolve_visual_alt"
+            }
+          },
+          "kind": "code"
+        },
+        {
+          "anchor": {
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:1184203767ef47dd46dcb3beee7b37639dfe327bb4701997edbdbb4923262bea",
             "locator": {
               "kind": "symbol",
               "name": "render_concept_page"
@@ -189,11 +236,22 @@
       ]
     },
     "4": {
-      "note": "`render_concepts_index`, `_render_proof_roadmap` and `render_landing_index` emit deterministic alphabetical concept listings and the landing page with conditional `proof-journey` intro surfacing, an ordered `## 8-Pillar Proof Roadmap` with extracted landmark counts and unpublished-stage status fallbacks, deduplicated `## Landmark Pages`, the `00_statement` minimap and pinned upstream commit.",
+      "note": "`render_concepts_index`, `_render_proof_roadmap` and `render_landing_index` emit deterministic first-use-stage concept groupings (falling back to `General`) and the decluttered landing page with conditional `proof-journey` intro, conditional `assets/proof-architecture-8-pillars.svg` flagship, ordered `## 8-Pillar Proof Roadmap`, `00_statement` minimap, compact `## Concept Index` with `**Start here:**` links and pinned upstream commit.",
       "targets": [
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:24bfa788f9954a969d7ab5047a730d2f67a428395919704273b71a6cc4dcd3af",
+            "locator": {
+              "kind": "symbol",
+              "name": "render_concepts_index"
+            }
+          },
+          "kind": "code"
+        },
+        {
+          "anchor": {
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:f04a0de89792cd54200694b91c33dcfaef0a375b2ea4ce1442e3a608c57ee291",
             "locator": {
               "kind": "symbol",
@@ -204,8 +262,8 @@
         },
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
-            "content": "sha256:4954cff86aa2322253bf5d7b75f17c569deaec20d71e832070b4a1b66c0f0e4c",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:298e6ac6b9e77715713c9459a887ff402608ebe7a50375efed959c1447aac0f2",
             "locator": {
               "kind": "symbol",
               "name": "render_landing_index"
@@ -220,7 +278,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:cda080f72617237bafa441de4df041f05b0f0cc70e3426c4d712a1b99ddd9cac",
             "locator": {
               "kind": "symbol",
@@ -231,7 +289,7 @@
         },
         {
           "anchor": {
-            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "blob": "0601754727434b413f091186074b9cc912754c34",
             "content": "sha256:7f386dc5ee432b55cd05de540c1cf546220ae94661b8efe39ac851f689331e48",
             "locator": {
               "kind": "symbol",

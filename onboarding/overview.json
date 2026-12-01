@@ -90,11 +90,11 @@
       ]
     },
     "6": {
-      "note": "The rh-validate CLI composes repository schema validation with optional Concept Card, Lean-anchor and Level-1 jargon checks under docs/.",
+      "note": "The rh-validate CLI composes repository schema validation with optional Concept Card, Lean-anchor, Level-1 jargon and XML-parsed SVG asset checks under docs/.",
       "targets": [
         {
           "anchor": {
-            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+            "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
             "content": "sha256:f9b5409424744947d9726e22944421c34d64403b8a1e350f42d72003d29ce75c",
             "locator": {
               "kind": "symbol",

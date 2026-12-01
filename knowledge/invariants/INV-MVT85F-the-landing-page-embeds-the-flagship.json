@@ -1,0 +1,47 @@
+{
+  "admission": {
+    "criteria": [
+      "spans_locations",
+      "guarded_by_test",
+      "family_guarantee"
+    ],
+    "justification": "Spans render_landing_index in src/rh_pipeline/site/renderers.py and _compile_all_outputs in src/rh_pipeline/site/compiler.py, is guarded by landing flagship and Concept Index grouping tests, and keeps synthetic CI builds safe while decluttering the live site."
+  },
+  "applicability": "Generated landing index (index.md) and Concept Index (concepts/index.md) rendering and asset rewriting in src/rh_pipeline/site/{compiler,renderers}.py.",
+  "conditions": [
+    "render_landing_index embeds assets/proof-architecture-8-pillars.svg via _render_landing_flagship only when that exact key is present in ctx.asset_keys, omits the removed Landmark Pages section and inline concept bullet wall, and emits a compact Concept Index callout with up to six Start here entry links.",
+    "_compile_all_outputs runs generated index.md and concepts/index.md through _rewrite_assets (matching stage and concept pages) so asset URLs normalize to root-relative /assets/... for VitePress base-path prefixing.",
+    "compiler._concept_first_stage computes deterministic first-use stages in DAG stage order and render_concepts_index groups all cards by first-use stage with unreferenced cards under General."
+  ],
+  "exclusions": [
+    "Synthetic fixtures omitting assets/proof-architecture-8-pillars.svg render index.md without a flagship image so single-stage CI builds succeed cleanly."
+  ],
+  "id": "INV-MVT85F",
+  "origin": {
+    "handoff": {
+      "evidence": [
+        "role-reports/worker/455233e3-4c15-4ed4-8a71-8e5118a3bf35/expanded-evidence-attempt-2.md#f5-p2-evidence-gap-rv-1--inaccurate-round-1-evidence-claims"
+      ],
+      "path": "14a-knowledge-handoff.json"
+    },
+    "handoffEntry": "RH-R20a@v1 R1.1",
+    "leaf": "14a",
+    "task": "261126-EXP"
+  },
+  "revision": 1,
+  "schema": "ar-invariant/v1",
+  "statement": "The landing page embeds the flagship proof-architecture asset only when that exact asset key exists and both landing and Concept Index pages pass through the same base-URL asset rewriting as stage and concept pages, while the duplicate Landmark Pages wall is removed and unreferenced cards fall back deterministically in the Concept Index grouping.",
+  "supersedes": [],
+  "title": "Conditional base-safe landing flagship and first-use-stage Concept Index",
+  "writer": {
+    "at": "2026-12-01T18:40:17+01:00",
+    "by": "agent",
+    "effort": "high",
+    "harness": "antigravity-acp",
+    "leaf": "14a",
+    "model": "gemini-4-neon-high",
+    "role": "curator",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+    "task": "261126-EXP"
+  }
+}
