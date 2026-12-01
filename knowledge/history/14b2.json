@@ -1,0 +1,584 @@
+{
+  "closed": true,
+  "leaf": "14b2",
+  "review": {
+    "handedOverBy": {
+      "at": "2026-12-01T23:35:33+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "14b2",
+      "model": "gemini-4-neon-high",
+      "role": "curator",
+      "seat": "1aff7a7d-5313-4526-95ac-458749bc4b95",
+      "task": "261126-EXP"
+    },
+    "reviewer": {
+      "at": "2026-12-01T23:35:33+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "14b2",
+      "model": "gemini-4-neon-high",
+      "role": "reviewer",
+      "seat": "045a679b-56ce-42bf-a64e-05695bce64f0",
+      "task": "261126-EXP"
+    },
+    "round": 1,
+    "tree": "4dbb1e795d3dd8213572aae8f2245c1172d65d7d",
+    "verdictRef": "notes/reports/reviewer/045a679b-56ce-42bf-a64e-05695bce64f0/14b2-memory-review-verdict-r1.md"
+  },
+  "rows": [
+    {
+      "disposition": "no_impact",
+      "id": "ROW-13650Z",
+      "items": [
+        "sha256:157227ffebe53b34452d6c75a8aca5ffe0169b1609fdd2cd51905c54ecbd6c04"
+      ],
+      "reason": "Reviewed onboarding/tests/unit/test_site_compiler.py.md against the removal of obsolete SVG_ALLOWLIST import and dummy fixture seeding in test_landing_flagship_conditional_and_base_safe; the card never described the temporary allowlist and its prose remains accurate unchanged, with sidecar reference anchors refreshed via citation_fix.",
+      "sources": [
+        {
+          "blob": "096009fea406aeaee71f43739ea2b02c335895db",
+          "path": "tests/unit/test_site_compiler.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_site_compiler.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-4AFDF0",
+      "items": [
+        "sha256:40e799601bcafa8dec3b3b5d26d53d4267f880231837bae12b52a8d61fb40cf5"
+      ],
+      "reason": "Delete-only hunk in src/rh_pipeline/validate/svg.py deleting the _stale_allowlist_findings helper function as part of permanent 100% enforcement governed by INV-QDCDJD revision 3.",
+      "subject": "hunk:sha256:40e799601bcafa8dec3b3b5d26d53d4267f880231837bae12b52a8d61fb40cf5"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R20b2",
+          "packet": "RH-R20b2-v1-dense-svg-redesign-stages-06-07-and-svg-gate.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "covers": [
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:a21dcb0f55910b38304d7f0a2388aca411665a1b332ca8815d429b6af46f2d7c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_nested_paths_are_checked_without_exemption"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": "absent",
+          "id": "PRF-30M7K6"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:47f73e8d3537525be761b944539fb19b438fc452e1eef8405295af0c62434c19",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_former_allowlist_keys_are_strictly_enforced"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": "absent",
+          "id": "PRF-5M8MWZ"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_style_element_class_and_element_rules"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_style_element_class_and_element_rules"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-8QN87N"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_group_inherited_font_size_and_tspan_override"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_group_inherited_font_size_and_tspan_override"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-8QPVG7"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:343ff8cb9d334b5fed8564dbec477574cd288c5f19290c3c2910b2c9a958ae2e",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_validator_exposes_no_allowlist_symbol"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": "absent",
+          "id": "PRF-9PB4MA"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compound_element_class_selector"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compound_element_class_selector"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-A5Z8NB"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:940cdaf18acbf36ad2cf21bde675e9dc5cba76022b84f7af083c84ce74b0b23c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_floor_constant_matches_requirement"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": "absent",
+          "id": "PRF-BJYV2R"
+        },
+        {
+          "after": {
+            "blob": "096009fea406aeaee71f43739ea2b02c335895db",
+            "content": "sha256:ce7161daec0236db1eedddd1e4a545a2018598a0a38a2a06f8084476a6fd5d6c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compile_site_fails_closed_on_sub_floor_svg"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:ce7161daec0236db1eedddd1e4a545a2018598a0a38a2a06f8084476a6fd5d6c",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_compile_site_fails_closed_on_sub_floor_svg"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-CSE7H0"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:6ba3246d08caffe4ba47d5ea6e7e09e37b843979518b6a42befbaa9c8adcd32e",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_allowlist_matches_exact_asset_key_not_basename"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-FTEJ7A"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_corpus_without_allowlisted_files_reports_all_missing"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-JM0RC5"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:1091a18f45f62ccd1887d9d00e5de7285173a5d5a1e794382d32c0129de8232d",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_allowlist_stale_when_entry_passes_or_goes_missing"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-JXR16W"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_inline_style_and_attribute_cascade"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_inline_style_and_attribute_cascade"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-P6AGH0"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:9ac793992a204c16c90f177e9eae918229cc9cbd8e02300b060c555841c5560a",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_floor_constant_matches_requirement"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-SQ15BD"
+        },
+        {
+          "after": {
+            "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+            "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_missing_title_desc_viewbox_and_duplicate_ids"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "before": {
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_missing_title_desc_viewbox_and_duplicate_ids"
+            },
+            "path": "tests/unit/test_validate_svg.py"
+          },
+          "id": "PRF-VVGZR7"
+        },
+        {
+          "after": {
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
+            "content": "sha256:928d7e36b69b6eba3b84652dea920d46b8bfcecab7b1da425436335ab61b8988",
+            "locator": {
+              "kind": "symbol",
+              "name": "validate_svg_assets"
+            },
+            "path": "src/rh_pipeline/validate/svg.py"
+          },
+          "before": {
+            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "content": "sha256:05e6c4a9ecc1fb8146a7ca8a3884ad9c0762d1b026939ec78c45337031466cf9",
+            "locator": {
+              "kind": "symbol",
+              "name": "validate_svg_assets"
+            },
+            "path": "src/rh_pipeline/validate/svg.py"
+          },
+          "id": "RLZ-2VT7TV"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "strengthen",
+      "id": "ROW-4MPFED",
+      "items": [
+        "sha256:6bd27af6e458f8024c550228901ae485239ec4e57c87918d39ca200aefa04099"
+      ],
+      "reason": "Strengthened INV-QDCDJD for RH-R20b2@v1 R2: deleted SVG_ALLOWLIST, _LIVE_CORPUS_MARKER, and _stale_allowlist_findings from src/rh_pipeline/validate/svg.py so 100% (27/27) of docs/assets/**/*.svg files are hard-enforced at the 10.5px authored floor with zero exemptions; re-anchored RLZ-2VT7TV with updated rationale and all carried proof entries, retired obsolete allowlist proofs (PRF-FTEJ7A, PRF-JM0RC5, PRF-JXR16W) and stale-facet PRF-SQ15BD, and added zero-exemption and pinned-constant proofs. Evidence (14b2-update-inv-qdcdjd): role-reports/worker/0203c3c3-59bd-4d12-8fba-4da4fb97064c/report-r2.md#checks; role-reports/reviewer/045a679b-56ce-42bf-a64e-05695bce64f0/14b2-code-review-verdict-r1.md#round-2-fix-verification-delta-2026-12-01t2316",
+      "revision": 3,
+      "subject": "INV-QDCDJD"
+    },
+    {
+      "disposition": "no_impact",
+      "id": "ROW-4XKQX7",
+      "items": [
+        "sha256:8b47f0b9ecb6e77f637a78b5164abf0f66758e9fa465db8765c351fd4e961848"
+      ],
+      "reason": "Reviewed onboarding/overview.md against src/rh_pipeline/validate/svg.py, tests/unit/test_validate_svg.py, and tests/unit/test_site_compiler.py changes; the overview describes XML-parsed SVG asset validation at package and CLI level without allowlist exemptions and remains accurate unchanged.",
+      "sources": [
+        {
+          "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
+          "path": "src/rh_pipeline/validate/svg.py"
+        },
+        {
+          "blob": "096009fea406aeaee71f43739ea2b02c335895db",
+          "path": "tests/unit/test_site_compiler.py"
+        },
+        {
+          "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+          "path": "tests/unit/test_validate_svg.py"
+        }
+      ],
+      "subject": "onboarding:overview"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-50974Y",
+      "items": [
+        "sha256:0a62fff4c0f2630c6f39968453d6deb061e1637eab160bb1a1c4ad92173de300",
+        "sha256:34ae0ae1f458234d2d0a20b552f6578458102ac31305527912b851d7b3944c21",
+        "sha256:39f2dfdfe4554557beaec2c0aaf029fa65a84102baca1402efa343e647b5b36e",
+        "sha256:d48205814084cc0fdce205dfd302f7b3081fdc0d50c09790bfb486599a18b740"
+      ],
+      "reason": "Updated Purpose, Code Commentary, and Evidence [3] and refreshed all sidecar anchors [1]-[3] to reflect zero-exemption tests across all six former Stage 06-07 allowlist keys, nested paths, and absence of SVG_ALLOWLIST.",
+      "sources": [
+        {
+          "blob": "b97cc72e7ded70214f1b483a41a8c8098795df67",
+          "path": "tests/unit/test_validate_svg.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_validate_svg.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-576GRX",
+      "items": [
+        "sha256:8104316dac260d819bcd7143b2ded4ece2ffac9cc6a632ed188b64eb796e575e"
+      ],
+      "reason": "Delete-only hunk in src/rh_pipeline/validate/svg.py removing 'SVG_ALLOWLIST' from __all__ as part of complete allowlist removal governed by INV-QDCDJD revision 3.",
+      "subject": "hunk:sha256:8104316dac260d819bcd7143b2ded4ece2ffac9cc6a632ed188b64eb796e575e"
+    },
+    {
+      "disposition": "changed",
+      "effect": "strengthen",
+      "examined": [
+        {
+          "id": "INV-9NDAGK",
+          "revision": 2
+        },
+        {
+          "id": "INV-CDQEJK",
+          "revision": 1
+        },
+        {
+          "id": "INV-D1FB14",
+          "revision": 1
+        },
+        {
+          "id": "INV-EWYG1N",
+          "revision": 1
+        },
+        {
+          "id": "INV-H9CTX9",
+          "revision": 1
+        },
+        {
+          "id": "INV-QDCDJD",
+          "revision": 3
+        },
+        {
+          "id": "INV-T2XTNN",
+          "revision": 1
+        },
+        {
+          "id": "INV-ZN8F2W",
+          "revision": 1
+        }
+      ],
+      "id": "ROW-ADQ8PQ",
+      "items": [
+        "sha256:1fcf2f55c59f4f12a7f9cc156b1681105724be2b50b38efeb60c12786960001a"
+      ],
+      "reason": "Examined all eight members of FAM-S1B3TM after strengthening INV-QDCDJD under RH-R20b2@v1: the other seven members are untouched and remain accurate, and FAM-S1B3TM's guarantee now reflects permanent 100% SVG font-floor enforcement with zero allowlist exemptions while keeping route ['.'] unchanged.",
+      "revision": 5,
+      "subject": "FAM-S1B3TM"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-CG4Q6K",
+      "items": [
+        "sha256:94468a88df37ec055821879003c928e4b67d8a6f9818e24c662b49803936c533"
+      ],
+      "reason": "Updated Purpose, Code Commentary, and Evidence [3] and refreshed all sidecar anchors [1]-[3] to reflect permanent 100% SVG validation with SVG_ALLOWLIST, _LIVE_CORPUS_MARKER, and _stale_allowlist_findings removed.",
+      "sources": [
+        {
+          "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
+          "path": "src/rh_pipeline/validate/svg.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/validate/svg.py"
+    },
+    {
+      "disposition": "no_impact",
+      "examined": [
+        {
+          "id": "INV-4QG397",
+          "revision": 1
+        },
+        {
+          "id": "INV-AWJRQ7",
+          "revision": 1
+        },
+        {
+          "id": "INV-GXDXCT",
+          "revision": 2
+        },
+        {
+          "id": "INV-HK005W",
+          "revision": 1
+        },
+        {
+          "id": "INV-MFT343",
+          "revision": 1
+        },
+        {
+          "id": "INV-MVT85F",
+          "revision": 1
+        },
+        {
+          "id": "INV-V207JN",
+          "revision": 4
+        },
+        {
+          "id": "INV-VGNZKV",
+          "revision": 8
+        }
+      ],
+      "id": "ROW-G1HSA4",
+      "items": [
+        "sha256:3fe5b644385c5f7ed9bbc425500a564fd478203bf2f65d3ae44ed4e8f008cad9"
+      ],
+      "reason": "Examined all eight members of FAM-033QTE after re-anchoring PRF-SRV0EY on INV-MVT85F: all eight members and FAM-033QTE's guarantee remain accurate unchanged because removing temporary SVG_ALLOWLIST fixture seeding from test_landing_flagship_conditional_and_base_safe does not alter site compilation or landing flagship behavior.",
+      "revision": 4,
+      "subject": "FAM-033QTE"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "096009fea406aeaee71f43739ea2b02c335895db",
+            "content": "sha256:1b017e6f84ae3c11a8d7ec40dee4a64524b55b32a5c6dcfe306d6a9ec267d3a7",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_concepts_index_groups_by_deterministic_first_stage"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:1b017e6f84ae3c11a8d7ec40dee4a64524b55b32a5c6dcfe306d6a9ec267d3a7",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_concepts_index_groups_by_deterministic_first_stage"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-EZB7ZQ"
+        },
+        {
+          "after": {
+            "blob": "096009fea406aeaee71f43739ea2b02c335895db",
+            "content": "sha256:f0a2f1f198155468f8faf3c8163c4d35e222fa3eeb2b9ea0b1bb77c05dc9e3f5",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_landing_flagship_conditional_and_base_safe"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:10c8e850d2bb18539f2cd39ab7b3f0258c5fdf55cb2734bea4a2e4f3803f517b",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_landing_flagship_conditional_and_base_safe"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-SRV0EY"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-H3JE1B",
+      "items": [
+        "sha256:0f3bb8bb957cb39fd25c21f16a709aacc1400addd4a3d9023ad70d5b816881b2"
+      ],
+      "reason": "Re-anchored PRF-SRV0EY (test_landing_flagship_conditional_and_base_safe) and carried PRF-EZB7ZQ in tests/unit/test_site_compiler.py after removing the obsolete SVG_ALLOWLIST import and dummy allowlist fixture seeding; INV-MVT85F meaning and site-compiler flagship/Concept Index behavior are unchanged.",
+      "revision": 1,
+      "subject": "INV-MVT85F"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-PK4E9C",
+      "items": [
+        "sha256:d64d46146b17721e0ef9cd4f21f8defa3bdb58112d478f97a9f0efd848cba9bb"
+      ],
+      "reason": "Delete-only hunk in src/rh_pipeline/validate/svg.py deleting the _LIVE_CORPUS_MARKER and SVG_ALLOWLIST constant block as part of permanent 100% enforcement governed by INV-QDCDJD revision 3.",
+      "subject": "hunk:sha256:d64d46146b17721e0ef9cd4f21f8defa3bdb58112d478f97a9f0efd848cba9bb"
+    }
+  ],
+  "schema": "ar-history/v1",
+  "written": [
+    {
+      "contentDigest": "sha256:1ab1cf274602fbe324553d27a06ec4c6009696c2c916e366e746c08990b7db93",
+      "record": "FAM-S1B3TM",
+      "revision": 5,
+      "writer": {
+        "at": "2026-12-01T23:28:20+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14b2",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "1aff7a7d-5313-4526-95ac-458749bc4b95",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:65feb769670a962fbad44ab0d74dcbc867e8be7066423b0fee1dd0d5f5b253ea",
+      "record": "INV-QDCDJD",
+      "revision": 3,
+      "writer": {
+        "at": "2026-12-01T23:28:20+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14b2",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "1aff7a7d-5313-4526-95ac-458749bc4b95",
+        "task": "261126-EXP"
+      }
+    }
+  ]
+}

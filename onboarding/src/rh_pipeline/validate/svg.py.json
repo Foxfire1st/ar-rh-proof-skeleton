@@ -3,8 +3,8 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
-        "content": "sha256:05e6c4a9ecc1fb8146a7ca8a3884ad9c0762d1b026939ec78c45337031466cf9",
+        "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
+        "content": "sha256:928d7e36b69b6eba3b84652dea920d46b8bfcecab7b1da425436335ab61b8988",
         "locator": {
           "kind": "symbol",
           "name": "validate_svg_assets"
@@ -16,7 +16,7 @@
         "handoffEntry": "RH-R20a@v1 R4.1",
         "leaf": "14a"
       },
-      "rationale": "validate_svg_assets is the XML-parsed gate: it parses each asset, resolves font size through the inline/style/class/ancestor cascade with a 16.0px default, and returns findings plus stale-allowlist findings keyed by exact assets/<file>.svg keys.",
+      "rationale": "validate_svg_assets is the XML-parsed gate: it parses every docs/assets/**/*.svg file, resolves font size through the inline/style/class/ancestor cascade with a 16.0px default, and emits findings below 10.5px with zero allowlist exemptions.",
       "role": "primary-authority"
     }
   ],
@@ -26,7 +26,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:84d8cd408193043f11e77483a8b97ad3220ae111d112aefb8c10c71cb1f6a327",
             "locator": {
               "kind": "symbol",
@@ -37,7 +37,7 @@
         },
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:0a798f90da3bba2c7e5543382fe18aab2f7bca920bf2b1ffec38293e34e14d2f",
             "locator": {
               "kind": "symbol",
@@ -53,7 +53,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:49c7641d6746c0a6385f928c1ff4ce17396229d221886c5cda1aaca829e8e488",
             "locator": {
               "kind": "symbol",
@@ -64,7 +64,7 @@
         },
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:7e770ef474921d1cd4be7f79fd08f363766a29de78f4e72274016e33fa9e56bd",
             "locator": {
               "kind": "symbol",
@@ -75,7 +75,7 @@
         },
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:f0269dcd5ce3325a352f1c0b5aabd57311ac76eec4071a32796e59ab30527a8b",
             "locator": {
               "kind": "symbol",
@@ -87,23 +87,12 @@
       ]
     },
     "3": {
-      "note": "`validate_svg_assets`, `_document_findings` and `_stale_allowlist_findings` enforce `svg-read`, `svg-parse`, `svg-viewbox`, `svg-title`, `svg-desc`, `svg-duplicate-id`, `svg-font-size` (`10.5px` floor) and hard `svg-allowlist-stale` findings against the exact-keyed 6-entry Stage 06-07 `SVG_ALLOWLIST` guarded by `_LIVE_CORPUS_MARKER`.",
+      "note": "`validate_svg_assets` and `_document_findings` enforce `svg-read`, `svg-parse`, `svg-viewbox`, `svg-title`, `svg-desc`, `svg-duplicate-id`, and `svg-font-size` (`10.5px` floor) across every `docs/assets/**/*.svg` file with zero exemptions.",
       "targets": [
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
-            "content": "sha256:7c82572dbeadd647d0ac50d8cbd222fded618b5b4ac3cb52603d26db58966ad7",
-            "locator": {
-              "kind": "symbol",
-              "name": "SVG_ALLOWLIST"
-            }
-          },
-          "kind": "code"
-        },
-        {
-          "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
-            "content": "sha256:05e6c4a9ecc1fb8146a7ca8a3884ad9c0762d1b026939ec78c45337031466cf9",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
+            "content": "sha256:928d7e36b69b6eba3b84652dea920d46b8bfcecab7b1da425436335ab61b8988",
             "locator": {
               "kind": "symbol",
               "name": "validate_svg_assets"
@@ -113,22 +102,11 @@
         },
         {
           "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
+            "blob": "6de43c19a8edfed7fef6c54ffb6283a9accb9fce",
             "content": "sha256:99be77992485f27e0b445a74990fb0afc5c9e45dacba5f17c9902076ece080c8",
             "locator": {
               "kind": "symbol",
               "name": "_document_findings"
-            }
-          },
-          "kind": "code"
-        },
-        {
-          "anchor": {
-            "blob": "9b3195bfd0f6373e4728c19d1c16df3d99f17b75",
-            "content": "sha256:0bd991e89ed01df7e8c9b9a01bca4dbbc3abdba13a652486ab032b0788d25e7c",
-            "locator": {
-              "kind": "symbol",
-              "name": "_stale_allowlist_findings"
             }
           },
           "kind": "code"
