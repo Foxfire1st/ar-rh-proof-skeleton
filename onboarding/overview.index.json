@@ -105,6 +105,7 @@
     "tests/unit/test_audit_provenance.py",
     "tests/unit/test_audit_static_scan.py",
     "tests/unit/test_check_upstream.py",
+    "tests/unit/test_concept_corpus_alignment.py",
     "tests/unit/test_extract_cli.py",
     "tests/unit/test_file_size_gate.py",
     "tests/unit/test_lean_parser.py",
@@ -120,10 +121,11 @@
   ],
   "coverageCounts": {
     "sourceFilesInScope": 97,
-    "fileSidecars": 107,
+    "fileSidecars": 108,
     "childRoutes": 0
   },
   "routingTerms": [
+    "alignment",
     "and",
     "archimedean",
     "archimedean_size",
@@ -143,11 +145,13 @@
     "columns",
     "compiler",
     "components",
+    "concept",
     "concepthover",
     "conceptreveal",
     "concepts",
     "config",
     "congruences",
+    "corpus",
     "count",
     "criterion",
     "crystalline",
@@ -200,10 +204,7 @@
     "import_projection",
     "index",
     "inequality",
-    "init",
-    "init__",
-    "integral",
-    "integral_vacuum"
+    "init"
   ],
   "hotPath": {
     "summary": "",

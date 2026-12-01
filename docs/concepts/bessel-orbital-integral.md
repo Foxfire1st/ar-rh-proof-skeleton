@@ -2,10 +2,13 @@
 slug: bessel-orbital-integral
 term: Bessel orbital integral
 aliases: ["amplitude block", "Bessel translate", "cut Bessel function", "unipotent covolume", "induced unipotent character"]
-inline_glimpse: "An archimedean correlation integral ∫ β_c(y) β_{c'}(γ⁻¹ y) W(y) ⊗ W(γ⁻¹ y)* dy unfolding Petersson inner products P* ρ(s) P into class-indexed amplitude blocks."
+inline_glimpse: "An archimedean overlap integral measuring how two shifted wave packets correlate after Petersson unfolding breaks an inner product of Poincaré maps into class-indexed matrix blocks."
 visual_ref: assets/stage04-unfolding-block-anatomy.svg
-where_analogy_breaks: "Picturing P_s = P* ρ(s) P as a block matrix whose entries are ordinary overlap integrals of translated wave packets captures why the identity regime looks diagonal and why distant elements γ oscillate away, but omits the two-step truncation at infinity: the actual Poincaré map unfolds to the full discrete-series Bessel vector (`.full`), whereas both the main-term sieve and remaining-term bounds require compact support modulo the Bessel subgroup via the cut Bessel function (`.cut`), linked back to `.full` through `CutTailBound.lean` and `SchurBound.lean`."
+where_analogy_breaks: "Picturing the unfolded overlap operator as a matrix of ordinary wave-packet correlations captures why diagonal terms dominate and distant orbits oscillate away, but omits a two-step truncation at infinity: the Poincaré map unfolds to a full discrete-series Bessel vector, while the sieve and remaining-term bounds require a compactly supported cut version controlled by explicit tail estimates."
 sources:
+  - title: "Analytic Number Theory"
+    citation: "H. Iwaniec and E. Kowalski, AMS Colloquium Publications Vol. 53 (2004), Chapter 14."
+    kind: book
   - title: "Über die Entwicklungskoeffizienten der automorphen Formen"
     citation: "H. Petersson, Acta Math. 58 (1932), 169–215."
     kind: paper
@@ -23,6 +26,7 @@ lean_anchors:
   - 04_spanning/moments.lean#New.Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le
 child_concepts:
   - seesaw-duality
+  - poincare-map
   - hilbert-schmidt-norm
   - central-idempotent
   - kloosterman-sieve
@@ -33,23 +37,23 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-In Stage 03, {{concept:seesaw-duality|dual-pair adjunction between lifts and restrictions}} showed that the Poincaré map $\mathcal{P}$ converts a source form on the definite space $X_0$ into an automorphic form on the indefinite space $Y_0$ representing the Bessel period. To prove Theorem B in Stage 04, we need to measure how much two shifted copies $P$ and $\rho(s) P$ of the scaled Poincaré map overlap—that is, we need the entries and {{concept:hilbert-schmidt-norm|root-sum-of-squares Frobenius size}} of the operator $P_s = P^* \rho(s) P$ on the source space.
+In Stage 03, {{concept:seesaw-duality|dual-pair adjunction between lifts and restrictions}} showed that the {{concept:poincare-map|linear averaging bridge sending definite source forms on $X_0$ to automorphic forms on $Y_0$}} carries upper bounds faithfully from the definite ladder to the target space. To prove Theorem B in Stage 04, we must check that shifted copies $P$ and $\rho(s) P$ of the scaled {{term:poincare-map}} neither collapse to zero nor pile onto one another—meaning we need the entries and {{concept:hilbert-schmidt-norm|root-sum-of-squares Frobenius size}} of the overlap operator $P_s = P^* \rho(s) P$ on the source space.
 
-Because $P$ is built by averaging a local Bessel test function $W$ over rational group elements, pairing $\rho(s) P$ against $P$ unfolds by Petersson's formula into a sum over rational elements $\gamma \in G(E)$ whose finite-prime reduction matches $s$. Each individual $\gamma$ contributes an archimedean correlation integral
+How do you compute the inner product of two functions that were each built by averaging a localized wave packet $W$ over a discrete group of rational symmetries? Whenever you integrate an averaged function against another invariant function over the quotient space, you can "unfold" the outer sum against the domain of integration, turning a complicated integral over a quotient into a sum over relative rational shifts $\gamma \in G(E)$ of direct overlap integrals on the unwrapped space. That classic trick—Petersson unfolding—splits each entry of $P_s$ into a sum over rational elements $\gamma$ whose finite-prime reduction matches $s$, where each shift $\gamma$ contributes an archimedean correlation integral
 $$A_\gamma = \int \beta_c(y)\,\beta_{c'}(\gamma^{-1} y)\, W(y) \otimes W(\gamma^{-1} y)^*\, dy,$$
-called a **Bessel orbital integral**. Grouping the source space by double-coset classes $c, c'$ turns the operator $P_s$ into a grid of matrices whose $(c, c')$ **amplitude block** is the complex conjugate of $\nu^{-1} \sum_{\gamma} A_\gamma$, where $\nu$ is the **unipotent covolume** of the class cutoff (`HasAmplitudeBlocks`).
+called a **Bessel orbital integral**. Grouping the source space by double-coset classes $c, c'$ turns $P_s$ into a grid of matrices whose $(c, c')$ **amplitude block** is the complex conjugate of $\nu^{-1} \sum_{\gamma} A_\gamma$, where $\nu$ is the **unipotent covolume** of the class cutoff.
 
 Once $P_s$ is unfolded into **amplitude blocks**, every rational element $\gamma$ falls into one of three cleanly separated regimes:
 
-1. **The Bessel subgroup $\bar{R}_0$ (`besselTranslate`):** Terms $\gamma$ lying inside the Bessel subgroup itself do not mix across distant orbits; their normalized block sum forms an explicit unitary **Bessel translate** operator $r_\psi(s)$ on the source space with $r_\psi(1) = 1$. Whenever $s$ matches $\bar{R}_0$ at one of the two level primes, all remaining terms outside the Bessel subgroup contribute at most $b^{-12} \mathcal{D}_{\mathrm{id}}$, forcing $P^* P \approx 1$ (`hilbertSchmidtNorm_sub_one_sq_le`) and letting Stage 04 bound the {{concept:central-idempotent|bad-type projection loss}} via the **induced unipotent character** mean $\psi_U^\natural$ (`sum_norm_reducedCharMean_sq_le`).
+1. **The Bessel subgroup $\bar{R}_0$:** Terms $\gamma$ lying inside the Bessel subgroup itself do not mix across distant orbits; their normalized block sum forms an explicit unitary **Bessel translate** operator $r_\psi(s)$ on the source space with $r_\psi(1) = 1$. Whenever $s$ matches $\bar{R}_0$ at one of the two level primes, all remaining terms outside the Bessel subgroup contribute at most $b^{-12} \mathcal{D}_{\mathrm{id}}$, forcing $P^* P \approx 1$ and letting Stage 04 bound the {{concept:central-idempotent|bad-type projection loss}} via the **induced unipotent character** mean $\psi_U^\natural$.
 2. **Open big-cell terms:** Terms lying in the generic cell where all leading frame minors are nonzero feed into the {{concept:kloosterman-sieve|one-sided Poisson summation sieve pairing archimedean band-limited kernels with finite Kloosterman densities}}, contributing the main second moment $(1 + b^{-4})\mathcal{D}_{\mathrm{main}}$.
 3. **Remaining degenerate and cross-link terms:** Non-generic terms and pairs of orbits whose {{concept:link-lattice|common-link sublattices}} differ or meet modulo the level are suppressed far below the main term using Siegel's lemma and a weighted Schur test.
 
-To make the second and third estimates work with compactly supported integrands, Stage 04 also replaces the full discrete-series Bessel vector $W$ (`.full`) by a **cut Bessel function** $W^\flat$ (`.cut`) supported on bounded Bessel length $b^{6n+2}$, controlling the truncation tail explicitly in $L^2$.
+To make the second and third estimates work with compactly supported integrands, Stage 04 also replaces the full discrete-series Bessel vector $W$ by a **cut Bessel function** $W^\flat$ supported on bounded Bessel length $b^{6n+2}$, controlling the truncation tail explicitly in $L^2$.
 
 ### Limits of the intuition
 
-Picturing $P_s = P^* \rho(s) P$ as a block matrix of overlap integrals of shifted wave packets captures why the identity regime collapses to $r_\psi(s)$ and why off-diagonal blocks decay, but omits the two-layer archimedean machinery sitting behind `HasAmplitudeBlocks`. First, the Poincaré map unfolds verbatim to the *full* discrete-series Bessel vector (`amplitude .full`), whereas both `EnergyEstimate.lean` and `RemainingTerms/Sum.lean` operate on the compactly supported **cut Bessel function** (`amplitude .cut`), bridged back to `.full` by the explicit $L^2$ tail and derivative bounds in upstream `Bessel/{LargeFunction,SchurBound,CutTailBound}.lean` and the Laplace-method period lower bound in `src/New/Appendix/DiscreteSeries/Periods.lean`. Second, `HasAmplitudeBlocks` encodes an exact complex-conjugate block convention (`star (A(c, s, c') / ν)`) whose equivariance laws `P_{st} = P_s r_ψ(t)` and `P_{ts} = r_ψ(t) P_s` are essential to collapse the near-$\bar{R}_0$ sum into a bound on $P^* P - 1$.
+Picturing $P_s = P^* \rho(s) P$ as a block matrix of overlap integrals of shifted wave packets captures why the identity regime collapses to $r_\psi(s)$ and why off-diagonal blocks decay, but omits two technical layers at infinity. First, the {{term:poincare-map}} unfolds verbatim to the *full* discrete-series Bessel vector, whereas both the main-term sieve and the remaining-term bounds operate on the compactly supported **cut Bessel function**, bridged back to the full vector by explicit $L^2$ tail, derivative, and Laplace-method period lower bounds. Second, the **amplitude blocks** follow a strict complex-conjugate convention whose two-sided equivariance laws $P_{st} = P_s r_\psi(t)$ and $P_{ts} = r_\psi(t) P_s$ are essential to collapse the near-$\bar{R}_0$ sum into a bound on $P^* P - 1$.
 
 ## Level 2 — Undergrad Bridge
 

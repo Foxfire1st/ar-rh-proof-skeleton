@@ -1,11 +1,14 @@
 ---
 slug: link-lattice
 term: link lattice
-aliases: ["common link", "pair discriminant", "frame-meeting norm", "weighted Schur test", "Siegel's lemma"]
+aliases: ["common link", "pair discriminant", "frame-meeting norm", "weighted Schur test"]
 inline_glimpse: "The Hermitian sublattice shared by two rational filling terms over one reduction block, whose discriminant and Bombieri–Vaaler Siegel's lemma counts crush cross-link and non-open terms via a weighted Schur test."
 visual_ref: assets/stage04-sieve-vs-link-lattice-split.svg
-where_analogy_breaks: "Picturing two rational terms γ, γ' with different links as almost orthogonal vectors whose cross-term cancels ignores that `RemainingTerms/Sum.lean` does NOT get cancellation in the cross-terms: it bounds every cross-link pair by absolute value (`termSize γ * termSize γ'`), winning purely from arithmetic sparsity—because forcing γ and γ' to share the same mod-M reduction `s` shrinks the common-link discriminant by `(2 / M)^{2if}`, which after raising to the `k`-th power beats the entire height zeta sum over sublattices of corank at most `n³`."
+where_analogy_breaks: "Picturing two rational terms with different links as nearly orthogonal vectors whose cross-term cancels by oscillation is misleading: Stage 04 gets no phase cancellation between distinct links and bounds every pair in absolute value, winning solely from arithmetic sparsity as mod-$M$ congruence constraints compress the common-link discriminant."
 sources:
+  - title: "Heights in Diophantine Geometry"
+    citation: "E. Bombieri and W. Gubler, Cambridge University Press (2006), Chapter 2."
+    kind: book
   - title: "On Siegel's lemma"
     citation: "E. Bombieri & J. D. Vaaler, Invent. Math. 73 (1983), 11–32."
     kind: paper
@@ -34,19 +37,19 @@ child_concepts:
 
 The {{concept:kloosterman-sieve|one-sided Poisson summation sieve on the big Bruhat cell}} handles the main term of Stage 04 only one *link* at a time and only on generic open reductions. When we square the full sum of {{concept:bessel-orbital-integral|archimedean overlap amplitudes}} over all rational elements $\gamma$ outside the Bessel subgroup, two extra families of terms appear:
 
-1. **Cross-terms and degenerate terms ($\neg\,\mathrm{InSameLinkClass}$):** Pairs $(\gamma, \gamma')$ whose links differ—or for which the term discriminant $\mathsf{g} = |\Delta|^2 - N^2 |\Delta'|^2$ vanishes—must be shown to add almost nothing when we expand $\|\sum_\gamma A_\gamma\|^2$.
-2. **Non-open reductions ($\mathrm{meetNorm}\ s \ge z$):** Reductions $s \in \bar{G}$ where the frame span and its image under $s$ collide modulo some prime above the level $M$ (so $s$ fails to lie in the big cell), quantified by the **frame-meeting norm** $S.\mathrm{meetNorm}\ s$.
+1. **Cross-terms and degenerate terms:** Pairs $(\gamma, \gamma')$ whose links differ—or for which the term discriminant $\mathsf{g} = |\Delta|^2 - N^2 |\Delta'|^2$ vanishes—must be shown to add almost nothing when we expand $\|\sum_\gamma A_\gamma\|^2$.
+2. **Non-open reductions:** Reductions $s \in \bar{G}$ where the frame span and its image under $s$ collide modulo some prime above the level $M$ (so $s$ fails to lie in the big cell), quantified by the **frame-meeting norm** $z$.
 
-To crush both families, Stage 04 attaches to every rational element $\gamma$ its *link* $\Lambda_\gamma$: the linear graph of pairs $(t, \gamma^{-1} t)$ in the middle quotient $X^\perp / X$ for vectors $t$ orthogonal to both the isotropic span $X$ and $\gamma X$. Intersecting $\Lambda_\gamma$ with the integral adelic lattice produces a Hermitian **link lattice**, and for any pair $(\gamma, \gamma')$ sitting over the same block $(c, s, c')$, the intersection $\Lambda_\gamma \cap \Lambda_{\gamma'}$ is their **common link**, carrying a **pair discriminant** $d = S.\mathrm{pairDiscriminant}\ c\ c'\ \gamma\ \gamma'$ (measuring its {{concept:gram-determinant|squared fundamental volume}}).
+To crush both families, Stage 04 attaches to every rational element $\gamma$ its *link* $\Lambda_\gamma$: the linear graph of pairs $(t, \gamma^{-1} t)$ in the middle quotient $X^\perp / X$ for vectors $t$ orthogonal to both the isotropic span $X$ and $\gamma X$. Intersecting $\Lambda_\gamma$ with the integral adelic lattice produces a Hermitian **link lattice**, and for any pair $(\gamma, \gamma')$ sitting over the same block $(c, s, c')$, the intersection $\Lambda_\gamma \cap \Lambda_{\gamma'}$ is their **common link**, carrying a **pair discriminant** $d$ (measuring its {{concept:gram-determinant|squared fundamental volume}}).
 
 Why does a pair of terms over the same block stay tiny? Two mechanisms multiply together:
 
-- **Analytic bound (weighted Schur test):** Applying Cauchy–Schwarz with an asymmetric geometric weight that inverts when $\gamma$ and $\gamma^{-1}$ trade places—a **weighted Schur test**—bounds the amplitude of each orbit by an explicit `termSize` decaying like $G^{-k/2}$ in the level gauge $G$ of $\gamma$.
-- **Arithmetic sparsity (Siegel's lemma):** Because $\gamma$ and $\gamma'$ reduce to the *same* matrix $s \pmod M$, their **common link** satisfies congruence constraints that compress its **pair discriminant** by $(2/M)^{2if}$ whenever the links intersect in codimension $i \ge 1$, or by the **frame-meeting norm** $z$ when both terms share a non-degenerate link over a meeting reduction $s$. Counting all Hermitian sublattices of bounded discriminant via **Siegel's lemma**—which cuts out every codimension-$s$ subspace by $s$ short integral vectors—forces the entire sum of `termSize γ * termSize γ'` over all cross-link pairs to fall below $b^{-kf} \mathcal{D}_{\mathrm{id}}$ and over all same-link meeting pairs to fall below $(b^{2f}/z)^k \mathcal{D}_{\mathrm{main}}$, controlled by {{concept:arithmetic-height|the global balance between discriminant size and congruence level}}.
+- **Analytic bound (weighted Schur test):** Applying Cauchy–Schwarz with an asymmetric geometric weight that inverts when $\gamma$ and $\gamma^{-1}$ trade places—a **weighted Schur test**—bounds the amplitude of each orbit by an explicit term size decaying like $G^{-k/2}$ in the level gauge $G$ of $\gamma$.
+- **Arithmetic sparsity (Siegel's lemma):** Because $\gamma$ and $\gamma'$ reduce to the *same* matrix $s \pmod M$, their **common link** satisfies congruence constraints that compress its **pair discriminant** by $(2/M)^{2if}$ whenever the links intersect in codimension $i \ge 1$, or by the **frame-meeting norm** $z$ when both terms share a non-degenerate link over a meeting reduction $s$. Counting all Hermitian sublattices of bounded discriminant via Siegel's lemma—which cuts out every codimension-$s$ subspace by $s$ short integral vectors—forces the entire sum of pair sizes over all cross-link pairs to fall below $b^{-kf} \mathcal{D}_{\mathrm{id}}$ and over all same-link meeting pairs to fall below $(b^{2f}/z)^k \mathcal{D}_{\mathrm{main}}$, controlled by {{concept:arithmetic-height|the global balance between discriminant size and congruence level}}.
 
 ### Limits of the intuition
 
-Picturing pairs $(\gamma, \gamma')$ with distinct links as nearly orthogonal terms whose cross-products cancel by oscillation is misleading. `RemainingTerms/Sum.lean` obtains *zero* phase cancellation between distinct links: `enorm_amplitudeSum_mul_le` applies the triangle inequality and bounds each pair by the positive product `termSize γ * termSize γ'`. The huge saving $b^{-kf} \mathcal{D}_{\mathrm{id}}$ comes entirely from counting lattice pairs—specifically, the congruence saving $(2/M)^{2if}$ in `pairDiscriminant_sq_le` raised to the large power $k/2$, which overwhelms the height-weighted sum of Hermitian sublattices summed over all coranks $l \le n^3$.
+Picturing pairs $(\gamma, \gamma')$ with distinct links as nearly orthogonal terms whose cross-products cancel by oscillation is misleading. Stage 04 obtains *zero* phase cancellation between distinct links: it applies the triangle inequality and bounds each pair in absolute value by the positive product of individual orbit sizes. The huge saving $b^{-kf} \mathcal{D}_{\mathrm{id}}$ comes entirely from counting lattice pairs—specifically, the congruence saving $(2/M)^{2if}$ on the **pair discriminant** raised to the large power $k/2$, which overwhelms the height-weighted sum of Hermitian sublattices summed over all coranks $l \le n^3$.
 
 ## Level 2 — Undergrad Bridge
 

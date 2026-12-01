@@ -19,6 +19,7 @@ lean_anchors: []
 child_concepts:
   - infinite-series
   - riemann-zeta-function
+  - riemann-hypothesis
 ---
 
 # Prime Number
@@ -27,7 +28,7 @@ child_concepts:
 
 Take any whole number greater than $1$, such as $12$ or $17$. You can split $12$ into smaller factors ($12 = 2 \times 2 \times 3$), whereas $17$ admits no split other than $1 \times 17$. A whole number greater than $1$ that cannot be broken into a product of two smaller positive whole numbers is a **prime number**. The sequence begins $2, 3, 5, 7, 11, 13, 17, 19, \dots$ and never ends: Euclid proved that any finite list of primes leaves out at least one prime dividing their product plus $1$.
 
-Two facts make prime numbers central to the Riemann Hypothesis. First, every integer $n \ge 2$ factors into primes in a single way once you ignore the order of factors (the Fundamental Theorem of Arithmetic). Second, primes thin out as numbers grow, yet their exact count $\pi(x)$ up to a threshold $x$ oscillates irregularly around the smooth estimate $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$. Because unique factorization turns multiplicative sums over all integers into products over primes, tracking $\pi(x)$ reduces to studying {{concept:infinite-series|sums with infinitely many terms added according to a rule}}—most directly {{concept:riemann-zeta-function|the master function built by summing $n^{-s}$ over all positive integers $n$}}.
+Two facts make prime numbers central to the {{concept:riemann-hypothesis|conjecture pinning every nontrivial zero of $\zeta(s)$ to the midline $\operatorname{Re}(s) = 1/2$}}. First, every integer $n \ge 2$ factors into primes in a single way once you ignore the order of factors (the Fundamental Theorem of Arithmetic). Second, primes thin out as numbers grow, yet their exact count $\pi(x)$ up to a threshold $x$ oscillates irregularly around the smooth estimate $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$. Because unique factorization turns multiplicative sums over all integers into products over primes, tracking $\pi(x)$ reduces to studying {{concept:infinite-series|sums with infinitely many terms added according to a rule}}—most directly {{concept:riemann-zeta-function|the master function built by summing $n^{-s}$ over all positive integers $n$}}.
 
 ### Limits of the intuition
 

@@ -23,6 +23,8 @@ child_concepts:
   - critical-strip
   - riemann-zeta-function
   - dirichlet-l-function
+  - riemann-hypothesis
+  - infinite-series
 ---
 
 # Critical Line
@@ -31,7 +33,7 @@ child_concepts:
 
 Inside {{concept:complex-plane|the two-dimensional grid of real and imaginary coordinates}}, {{concept:critical-strip|the vertical band $0 < \operatorname{Re}(s) < 1$}} is symmetric left-to-right around its center. The vertical line running down that exact center—all points $s = \frac{1}{2} + it$ with real coordinate $\frac{1}{2}$ and arbitrary vertical coordinate $t$—is the **critical line**.
 
-The reflection $s \mapsto 1 - s$ flips points across the critical line while keeping every point on the critical line fixed in real part ($\operatorname{Re}(1 - (\frac{1}{2} + it)) = \frac{1}{2}$). Both the Riemann Hypothesis for {{concept:riemann-zeta-function|the global function built from $\sum n^{-s}$}} and the Generalized Riemann Hypothesis for every {{concept:dirichlet-l-function|twisted periodic sum $L(\chi, s)$}} assert that no nontrivial zero ever leaves this midline. In terms of primes, every zero at horizontal coordinate $\sigma$ contributes an error wave of size $x^{\sigma}$ to the prime count up to $x$; forcing every zero onto $\sigma = 1/2$ means prime fluctuations stay as small as random square-root cancellation allows ($O(x^{1/2} \log^2 x)$).
+The reflection $s \mapsto 1 - s$ flips points across the critical line while keeping every point on the critical line fixed in real part ($\operatorname{Re}(1 - (\frac{1}{2} + it)) = \frac{1}{2}$). Both the {{concept:riemann-hypothesis|conjecture pinning all nontrivial zeros to $\operatorname{Re}(s) = 1/2$}} for {{concept:riemann-zeta-function|the global function built from $\sum n^{-s}$}} and the {{term:riemann-hypothesis|Generalized Riemann Hypothesis}} for every {{concept:dirichlet-l-function|twisted periodic sum $L(\chi, s)$}} assert that no nontrivial zero ever leaves this midline. In terms of primes, every zero at horizontal coordinate $\sigma$ contributes an error wave of size $x^{\sigma}$ to the prime count up to $x$; forcing every zero onto $\sigma = 1/2$ means prime fluctuations stay as small as random square-root cancellation allows ($O(x^{1/2} \log^2 x)$).
 
 ### Limits of the intuition
 

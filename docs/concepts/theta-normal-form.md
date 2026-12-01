@@ -22,6 +22,7 @@ lean_anchors:
   - 02_derivatives/theta_products.lean#New.Parameters.exists_hasNormalForm
   - 02_derivatives/count.lean#New.Parameters.norm_jet_minorProd_le_of_charges
 child_concepts:
+  - prime-number
   - formal-group-law
   - elliptic-theta-function
   - tight-frame

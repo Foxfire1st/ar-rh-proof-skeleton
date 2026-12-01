@@ -1,0 +1,336 @@
+{
+  "closed": true,
+  "leaf": "13a",
+  "review": {
+    "handedOverBy": {
+      "at": "2026-12-01T13:15:13+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "13a",
+      "model": "gemini-4-neon-high",
+      "role": "curator",
+      "seat": "de70c510-3275-45c6-88c6-f31abcca3f18",
+      "task": "261126-EXP"
+    },
+    "reviewer": {
+      "at": "2026-12-01T13:15:13+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "13a",
+      "model": "gemini-4-neon-high",
+      "role": "reviewer",
+      "seat": "42613519-2f21-4ee8-bb1c-cf62000c595e",
+      "task": "261126-EXP"
+    },
+    "round": 1,
+    "tree": "94396a6c68b852b5a0759f256b377bd85facbdf2",
+    "verdictRef": "notes/reports/reviewer/42613519-2f21-4ee8-bb1c-cf62000c595e/role-launch/13a-memory-review-verdict-round-1.md"
+  },
+  "rows": [
+    {
+      "disposition": "no_impact",
+      "examined": [
+        {
+          "id": "INV-9NDAGK",
+          "revision": 2
+        },
+        {
+          "id": "INV-CDQEJK",
+          "revision": 1
+        },
+        {
+          "id": "INV-D1FB14",
+          "revision": 1
+        },
+        {
+          "id": "INV-EWYG1N",
+          "revision": 1
+        },
+        {
+          "id": "INV-H9CTX9",
+          "revision": 1
+        },
+        {
+          "id": "INV-T2XTNN",
+          "revision": 1
+        },
+        {
+          "id": "INV-ZN8F2W",
+          "revision": 1
+        }
+      ],
+      "id": "ROW-0HG14K",
+      "items": [
+        "sha256:ddac631c48f984e6f9234fde8cd4f42601310ca8f8c0f010b0f82826c4e29b82"
+      ],
+      "reason": "Examined all seven members of FAM-S1B3TM (INV-T2XTNN rev 1 extended with three regression proofs in tests/unit/test_concept_corpus_alignment.py without changing meaning; INV-9NDAGK rev 2, INV-CDQEJK rev 1, INV-D1FB14 rev 1, INV-EWYG1N rev 1, INV-H9CTX9 rev 1, and INV-ZN8F2W rev 1 untouched). The joint deterministic explainer, Concept Card and artifact schema validator suite guarantee and root route '.' remain accurate.",
+      "revision": 2,
+      "subject": "FAM-S1B3TM"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:f5fb055496b3589eed9fd49e35115c54a4e672247ee5316a079f4b1280774146",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_validate_concept_corpus_flags_alias_and_term_collisions"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-BQCAA3"
+        },
+        {
+          "after": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-CNXVCV"
+        },
+        {
+          "after": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:7a270fdd846ac592908e1919b79b938467cf2d7bf0fea610b607c4a9c4cf2c44",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_validate_concept_corpus_passes_clean_non_colliding_fixture"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-PTTGZC"
+        }
+      ],
+      "disposition": "extended",
+      "id": "ROW-1TZESG",
+      "items": [],
+      "reason": "Attached regression proof coverage from tests/unit/test_concept_corpus_alignment.py (synthetic collision, clean fixture, and live-corpus zero-collision tests) to INV-T2XTNN under RH-R19a@v1 §R4 without changing invariant meaning. Evidence (rh-r19a-inv-t2xtnn-alignment-proofs): RH-R19a@v1 §R4 (curator-handoff-list.json, handoff-check: clean); RH_MEMORY_ROOT=<memoryRoot> scripts/check-quality.sh -> exit 0 (277 passed); standalone scripts/check-quality.sh -> exit 0 (277 passed); post-pass-final-checks.md",
+      "revision": 1,
+      "subject": "INV-T2XTNN"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R19a",
+          "packet": "RH-R19a-v1-level1-clarity-stages-02-04-and-cards.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "covers": [
+        {
+          "after": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-7RVEGZ"
+        },
+        {
+          "after": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:805497f96498c1b4a0dcf212f0ac1e6d7eb07a2f307f73d9777b82c19baf3a65",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_vitepress_sidebar_concept_links_unique_and_include_new_cards"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-TMG6RH"
+        },
+        {
+          "after": {
+            "blob": "13169db090d96e6fb0df97d916b4387d0ebb2f5a",
+            "content": "sha256:66237e33915726c484b94397348ec0bbab18226ca4be4397e689a2edd4f4f8ee",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/config.mts"
+          },
+          "before": {
+            "blob": "f6379ff5e8969ca33de171dad8810e955f17a425",
+            "content": "sha256:01a7891fa5cdc568b90b0dbfbeaa95e77442331e42de9c18655eb86e85293276",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/config.mts"
+          },
+          "id": "RLZ-CRCTC9"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "strengthen",
+      "id": "ROW-4DAC0W",
+      "items": [
+        "sha256:34c21ac1fcf022eb04f7bc627b86eb075acde70827dc656102fae3924d48a09b"
+      ],
+      "reason": "Strengthened INV-VGNZKV under RH-R19a@v1 §R3 to require unique Foundational Concepts /concepts/<slug> sidebar links in site/docs/.vitepress/config.mts aligned 1:1 with live docs/concepts/*.md, re-anchored RLZ-CRCTC9 at candidate code tree e726c44f03b0d5b54cc19568d5482dcf9dd7222d with updated 56-slug rationale (adding riemann-hypothesis and poincare-map), and attached regression proofs from tests/unit/test_concept_corpus_alignment.py. Evidence (rh-r19a-inv-vgnzkv-sidebar): RH-R19a@v1 §R3 (curator-handoff-list.json, handoff-check: clean); RH_MEMORY_ROOT=<memoryRoot> scripts/check-quality.sh -> exit 0 (277 passed, rh-validate 0 findings); post-pass-final-checks.md",
+      "revision": 7,
+      "subject": "INV-VGNZKV"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R19a",
+          "packet": "RH-R19a-v1-level1-clarity-stages-02-04-and-cards.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "clarify",
+      "id": "ROW-837BA8",
+      "items": [],
+      "reason": "Refreshed reconsider_on anchor on site/docs/.vitepress/config.mts at candidate code tree e726c44f03b0d5b54cc19568d5482dcf9dd7222d after confirming rejected alternative 1 of DEC-0XZ8V5 remains still_rejected.",
+      "revision": 11,
+      "subject": "DEC-0XZ8V5"
+    },
+    {
+      "disposition": "no_impact",
+      "id": "ROW-AAVTE3",
+      "items": [
+        "sha256:7e1e4fb65df97dacd872491224b7bf618d0c8a7cee0418e20a0059f9ecccb72f"
+      ],
+      "reason": "Reviewed onboarding/overview.md and onboarding/overview.json against the two sidebar additions in site/docs/.vitepress/config.mts and the new regression test file tests/unit/test_concept_corpus_alignment.py; overview prose does not enumerate individual unit test files or concept slug counts, already describes site/docs/.vitepress/config.mts and validate/concepts.py accurately, and all 8 sidecar references point to untouched files and remain current.",
+      "sources": [
+        {
+          "blob": "13169db090d96e6fb0df97d916b4387d0ebb2f5a",
+          "path": "site/docs/.vitepress/config.mts"
+        },
+        {
+          "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+          "path": "tests/unit/test_concept_corpus_alignment.py"
+        }
+      ],
+      "subject": "onboarding:overview"
+    },
+    {
+      "disposition": "still_rejected",
+      "id": "ROW-EKH7Q8",
+      "items": [
+        "sha256:385f921b838035a5225ac6ed580e9458b5e6f22f0d6ea2d77375e31d7a667034"
+      ],
+      "reason": "site/docs/.vitepress/config.mts only added two Foundational Concepts sidebar links (/concepts/riemann-hypothesis and /concepts/poincare-map, 54 -> 56 slugs). VitePress defineConfig, markdown.math: true, cleanUrls: true, appearance: false, VITEPRESS_BASE defaulting to /ar-rh-proof-skeleton/, and dual-repo GitHub Pages ownership in ar-rh-proof-skeleton/.github/workflows/pages.yml are unchanged; neither reconsider_when condition (switching away from VitePress or moving public explainer docs back into the code repository) is met, so rejected alternative 1 remains rejected.",
+      "subject": "reconsider:DEC-0XZ8V5#1"
+    },
+    {
+      "disposition": "no_impact",
+      "examined": [
+        {
+          "id": "INV-4QG397",
+          "revision": 1
+        },
+        {
+          "id": "INV-GXDXCT",
+          "revision": 2
+        },
+        {
+          "id": "INV-HK005W",
+          "revision": 1
+        },
+        {
+          "id": "INV-V207JN",
+          "revision": 3
+        },
+        {
+          "id": "INV-VGNZKV",
+          "revision": 7
+        }
+      ],
+      "id": "ROW-Q7GJ2F",
+      "items": [
+        "sha256:9a56211f834fa44436ef13d3c4f2edf3023f8421cb620fd1e07c80ca519f667b"
+      ],
+      "reason": "Examined all five members of FAM-033QTE (INV-VGNZKV strengthened to revision 7 with re-anchored RLZ-CRCTC9 for 56 unique Foundational Concepts sidebar slugs and two regression proofs; INV-4QG397 rev 1, INV-GXDXCT rev 2, INV-HK005W rev 1, and INV-V207JN rev 3 untouched). The joint Phase 4 static-site compilation, editorial light VitePress shell and dual-repo CI/Pages guarantee and root route '.' remain accurate.",
+      "revision": 3,
+      "subject": "FAM-033QTE"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-RR80RP",
+      "items": [
+        "sha256:f4719397e6b363779447e3510ef9feaa1c0c89f340cee305e1fe99c37a26bc44"
+      ],
+      "reason": "Updated Code Commentary, Relationships and Evidence [3] (54 -> 56 unique Foundational Concepts routes including riemann-hypothesis and poincare-map, cross-linked to test_concept_corpus_alignment.py) and refreshed sidecar references [1]-[3] via citation_fix.",
+      "sources": [
+        {
+          "blob": "13169db090d96e6fb0df97d916b4387d0ebb2f5a",
+          "path": "site/docs/.vitepress/config.mts"
+        }
+      ],
+      "subject": "onboarding:site/docs/.vitepress/config.mts"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-S1WA8K",
+      "items": [
+        "sha256:c763cd2852b9188731f975b0a8854fa523ea878698c9e702d1008d0987d80267"
+      ],
+      "reason": "Authored new test file card and sidecar references [1]-[4] via citation_fix covering VitePress sidebar uniqueness/new-card checks, synthetic collision/clean fixtures, and live-corpus alignment.",
+      "sources": [
+        {
+          "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+          "path": "tests/unit/test_concept_corpus_alignment.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_concept_corpus_alignment.py"
+    }
+  ],
+  "schema": "ar-history/v1",
+  "written": [
+    {
+      "contentDigest": "sha256:7f38ed9db45a168d402f4af2de9e6268ea1dbead4d1071d2be877d02c4a9cfd1",
+      "record": "DEC-0XZ8V5",
+      "revision": 11,
+      "writer": {
+        "at": "2026-12-01T13:06:31+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "13a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "de70c510-3275-45c6-88c6-f31abcca3f18",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:86f03eac0ad5cdf71f40fbeb0cc00f938d158f818acc89cbe12f6c96700b1729",
+      "record": "INV-VGNZKV",
+      "revision": 7,
+      "writer": {
+        "at": "2026-12-01T13:06:31+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "13a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "de70c510-3275-45c6-88c6-f31abcca3f18",
+        "task": "261126-EXP"
+      }
+    }
+  ]
+}

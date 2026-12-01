@@ -22,6 +22,7 @@ child_concepts:
   - analytic-continuation
   - critical-strip
   - critical-line
+  - riemann-hypothesis
 ---
 
 # Complex Plane
@@ -30,7 +31,7 @@ child_concepts:
 
 Every point on the familiar number line is fixed by one coordinate. Extend that line into a flat two-dimensional grid by adding a vertical axis measured in multiples of the imaginary unit $i$, defined by $i^2 = -1$. A point $s = \sigma + it$ (with real numbers $\sigma$ and $t$) is a **complex number**, and the full two-dimensional grid of all such points is the **complex plane**. Here $\sigma = \operatorname{Re}(s)$ is the horizontal coordinate (real part) and $t = \operatorname{Im}(s)$ is the vertical coordinate (imaginary part).
 
-Why does a question about whole numbers move into two dimensions? In $n^{-s} = n^{-\sigma} \cdot n^{-it} = n^{-\sigma} e^{-it \ln n}$, the two coordinates play cleanly separated roles: the horizontal coordinate $\sigma$ controls how fast the term shrinks, while the vertical coordinate $t$ spins the term around the unit circle at frequency $\ln n$. When we add these rotating arrows inside {{concept:infinite-series|an unending sum of terms weighted by $n^{-s}$}} and extend the resulting function across the plane by {{concept:analytic-continuation|the unique smooth extension of a complex function beyond its initial domain}}, the zeros that control prime fluctuations sit inside {{concept:critical-strip|the vertical band between horizontal coordinates $0$ and $1$}}, and the Riemann Hypothesis predicts they all align on {{concept:critical-line|the vertical midline at horizontal coordinate $1/2$}}.
+Why does a question about whole numbers move into two dimensions? In $n^{-s} = n^{-\sigma} \cdot n^{-it} = n^{-\sigma} e^{-it \ln n}$, the two coordinates play cleanly separated roles: the horizontal coordinate $\sigma$ controls how fast the term shrinks, while the vertical coordinate $t$ spins the term around the unit circle at frequency $\ln n$. When we add these rotating arrows inside {{concept:infinite-series|an unending sum of terms weighted by $n^{-s}$}} and extend the resulting function across the plane by {{concept:analytic-continuation|the unique smooth extension of a complex function beyond its initial domain}}, the zeros that control prime fluctuations sit inside {{concept:critical-strip|the vertical band between horizontal coordinates $0$ and $1$}}, and the {{concept:riemann-hypothesis|conjecture placing all nontrivial zeros on that symmetry axis}} predicts they all align on {{concept:critical-line|the vertical midline at horizontal coordinate $1/2$}}.
 
 ### Limits of the intuition
 
