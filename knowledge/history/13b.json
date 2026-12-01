@@ -1,0 +1,115 @@
+{
+  "closed": true,
+  "leaf": "13b",
+  "review": {
+    "handedOverBy": {
+      "at": "2026-12-01T15:19:05+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "13b",
+      "model": "gemini-4-neon-high",
+      "role": "curator",
+      "seat": "d2c1e031-ac17-4c84-bae7-eb8c736561ff",
+      "task": "261126-EXP"
+    },
+    "reviewer": {
+      "at": "2026-12-01T15:19:05+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "13b",
+      "model": "gemini-4-neon-high",
+      "role": "reviewer",
+      "seat": "59d67187-26f2-4c97-8e56-45512c14eaae",
+      "task": "261126-EXP"
+    },
+    "round": 1,
+    "tree": "04db3f5e847377b0d3604d1a5725a839b5b179da",
+    "verdictRef": "notes/reports/reviewer/59d67187-26f2-4c97-8e56-45512c14eaae/role-launch/13b-memory-review-verdict.md"
+  },
+  "rows": [
+    {
+      "disposition": "no_impact",
+      "id": "ROW-26XM9V",
+      "items": [
+        "sha256:c6ae3c551f683a111a0a7ec2c1db66a9aea2dad3b5cfdf7496a3a3641100ce06"
+      ],
+      "reason": "Reviewed onboarding/overview.md and onboarding/overview.json against the run_memory_checks wrapper in src/rh_pipeline/cli/validate.py and the new test file tests/unit/test_post_13b_corpus_invariants.py; overview prose does not enumerate individual unit test files or internal CLI test wrappers, already describes rh-validate accurately, and reference [6] (validate.py::main) required only a mechanical blob refresh via citation_fix.",
+      "sources": [
+        {
+          "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+          "path": "src/rh_pipeline/cli/validate.py"
+        },
+        {
+          "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+          "path": "tests/unit/test_post_13b_corpus_invariants.py"
+        }
+      ],
+      "subject": "onboarding:overview"
+    },
+    {
+      "considered": [
+        "FAM-S1B3TM",
+        "FAM-033QTE"
+      ],
+      "disposition": "no_family",
+      "id": "ROW-E2VT85",
+      "items": [
+        "sha256:db905faec5ec18c733f7d8f51cede210659a55eeae76ccba2925f8cd17e6b196"
+      ],
+      "reason": "Considered FAM-S1B3TM (rh-validate suite) and FAM-033QTE (Phase 4 static-site shell); neither family's guarantee alone governs Stage 05-07 explainer prose ledger tokens and thesis-spine anchors alongside live validation and VitePress sidebar equality, so INV-PGRGZP stays standalone.",
+      "revision": 1,
+      "subject": "membership:INV-PGRGZP"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-KEF8T7",
+      "items": [
+        "sha256:1a693125696a820e129cbe2dbf22a468e212eb1ff654ace4a6e9c202a0bb0771"
+      ],
+      "reason": "Authored new unit test file card and sidecar references [1]-[5] via citation_fix covering live memory-root resolution/skip behavior, full run_memory_checks validation, Stage 05-07 thesis-spine anchoring, Stage 05-07 quantitative ledger tokens and VitePress sidebar alignment.",
+      "sources": [
+        {
+          "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+          "path": "tests/unit/test_post_13b_corpus_invariants.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_post_13b_corpus_invariants.py"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-VWKM1M",
+      "items": [
+        "sha256:112db8f675503c621f2689b0090120019c361a3027e3dc55aa3501ac0a8f80d0"
+      ],
+      "reason": "Updated Code Commentary, Relationships and Evidence [3] to document the public run_memory_checks wrapper and cross-link tests/unit/test_post_13b_corpus_invariants.py.md, and refreshed sidecar references [1]-[2] and authored [3] via citation_fix.",
+      "sources": [
+        {
+          "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+          "path": "src/rh_pipeline/cli/validate.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/cli/validate.py"
+    }
+  ],
+  "schema": "ar-history/v1",
+  "written": [
+    {
+      "contentDigest": "sha256:76b83f9c5e6aeaa9ec6d24280d41eb9cf09b2865272b9ed43321ac942656be0e",
+      "record": "INV-PGRGZP",
+      "revision": 1,
+      "writer": {
+        "at": "2026-12-01T15:08:22+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "13b",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "d2c1e031-ac17-4c84-bae7-eb8c736561ff",
+        "task": "261126-EXP"
+      }
+    }
+  ]
+}

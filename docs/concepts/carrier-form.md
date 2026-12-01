@@ -2,9 +2,9 @@
 slug: carrier-form
 term: carrier form
 aliases: ["exchange pair", "Hecke value product", "three-exchange reduction"]
-inline_glimpse: "The fixed, nonzero, full-level holomorphic theta lift of 1 from U(0, m) to U(2m, m) onto which the first two Siegel–Weil exchanges collapse a twisted class sum, letting a third exchange turn the entire twist dependence into a scalar c(theta) controlled by the raw Hecke value product Gamma_j(theta)."
+inline_glimpse: "A fixed, full-level theta lift of the constant function, onto which two exchanges collapse a twisted class sum so the twist survives only as one scalar."
 visual_ref: assets/stage06-three-exchanges-and-gluing.svg
-where_analogy_breaks: "Thinking of the carrier form as a single reusable template that simply factors a twist out of an integral hides two technical constraints: first, the Hecke value product Gamma_j(theta) is the raw unnormalized product of lValueProd over the three exchange pairs (not yet divided by Gamma_j(1)); second, the three exchanges leave the scalar c(theta) with squared modulus C / Gamma_j(theta) where C could still be zero until GluingMaps proves periodLift_injective and invokes Stage 04 finrank_targetForms_ne_zero."
+where_analogy_breaks: "Reading the carrier form as a single reusable template that simply factors a twist out of an integral hides two technical constraints: first, the Hecke value product Gamma_j(theta) is the raw unnormalized product of partial L-values over the three exchange pairs (not yet divided by its untwisted value); second, the three exchanges leave the scalar c(theta) with squared modulus C / Gamma_j(theta) where C could still be zero until the gluing step proves injectivity and invokes Stage 04's non-vanishing of the target space."
 sources:
   - title: "Non-vanishing theorems for the cohomology of certain arithmetic quotients"
     citation: "J.-S. Li, J. Reine Angew. Math. 428 (1992), 177–217."
@@ -15,6 +15,9 @@ sources:
   - title: "Theta liftings and Hecke L-functions"
     citation: "T. Yang, J. Reine Angew. Math. 485 (1997), 25–53."
     kind: paper
+  - title: "L-functions and the Oscillator Representation"
+    citation: "S. Rallis, Lecture Notes in Mathematics 1245, Springer, 1987."
+    kind: book
 lean_anchors:
   - 06_one_lift/three_exchanges.lean#New.Rows.exists_mul_stdClassSum_eq_carrierForm
   - 06_one_lift/three_exchanges.lean#New.Rows.carrierForm_mem_rapidOfLevel_and_isAdelicHol
@@ -34,23 +37,23 @@ child_concepts:
 
 In Stage 06, we want to compare a twisted theta lift against an untwisted one without losing track of where the twist character $\vartheta$ sits. Directly pairing two twisted forms spreads $\vartheta$ across matrices, level subgroups, and finite-prime sums. **Three-exchange reduction** strips $\vartheta$ out of all those moving parts in three consecutive applications of {{concept:siegel-weil-exchange|the complementary-rank swap that equates two theta integrals up to a scalar controlled by partial L-values}}, until nothing remains of $\vartheta$ except a single scalar multiplier $c(\vartheta)$.
 
-The bridge in the middle of that reduction is the **carrier form** $\varphi^\circ = \mathrm{carrierForm}\ E\ m$. Inside {{concept:theta-correspondence|the unitary dual-pair lifting mechanism}}, $\varphi^\circ$ is the theta lift of the constant function $1$ from the compact definite group $U(0, m)$ to the indefinite unitary group $U(2m, m)$. It has three decisive properties:
-1. **Twist-free and full level:** $\varphi^\circ$ depends only on the CM field $E$ and the even integer $m$, never on the twist $\vartheta$. It is rapidly decreasing and invariant under the full congruence structure at every level (`carrierForm_mem_rapidOfLevel_and_isAdelicHol`).
-2. **Holomorphic and nonzero:** $\varphi^\circ$ is adelically holomorphic for a positive-first basis order, and it is strictly nonzero (`carrierForm_ne_zero`).
-3. **Target of the first two exchanges:** Evaluating a twisted class sum of {{term:theta-correspondence|theta kernels}} on $U(2m, m)$ against an explicit coefficient function produces a scalar multiple of $\varphi^\circ$ (`exists_mul_stdClassSum_eq_carrierForm`).
+The bridge in the middle of that reduction is the **carrier form** $\varphi^\circ$. Inside {{concept:theta-correspondence|the unitary dual-pair lifting mechanism}}, it is the theta lift of the constant function $1$ from the compact definite group $U(0, m)$ to the indefinite unitary group $U(2m, m)$. It has three decisive properties:
+1. **Twist-free and full level:** $\varphi^\circ$ depends only on the CM field $E$ and the even integer $m$, never on the twist $\vartheta$. It is rapidly decreasing and invariant under the full congruence structure at every level.
+2. **Holomorphic and nonzero:** $\varphi^\circ$ is adelically holomorphic for a positive-first basis order, and it is strictly nonzero.
+3. **Target of the first two exchanges:** Evaluating a twisted class sum of {{term:theta-correspondence|theta kernels}} on $U(2m, m)$ against an explicit coefficient function produces a scalar multiple of $\varphi^\circ$.
 
-Once the twist has been pushed into a scalar in front of $\varphi^\circ$, the third exchange integrates $\varphi^\circ$ against a theta kernel on the enlarged space $W' = W_j \oplus (E^j)^- \oplus E^{3m-j} \oplus W^\flat$ to produce twist-free functions $\mathsf{F}_i = \mathrm{choiceFn}\ j\ i$ on $U(W_j)$. Across all three exchanges, the combined scalar $c(\vartheta)$ obeys
+Once the twist has been pushed into a scalar in front of $\varphi^\circ$, the third exchange integrates $\varphi^\circ$ against a theta kernel on the enlarged space $W' = W_j \oplus (E^j)^- \oplus E^{3m-j} \oplus W^\flat$ to produce twist-free functions on $U(W_j)$. Across all three exchanges, the combined scalar obeys
 $$\|c(\vartheta)\|^2 = \frac{C}{\Gamma_j(\vartheta)},$$
-where $\Gamma_j(\vartheta) = \mathrm{heckeValueProd}\ j\ \vartheta$ is the **Hecke value product** over three **exchange pairs** (`New.Data.exchangePair j i` for $i \in \{\mathrm{some}\,(-1), \mathrm{some}\,1, \mathrm{none}\}$):
-- **First exchange ($i = \mathrm{some}\,(-1)$):** a flat pair $\nu_{-1} = \upsilon^{-m/2}\chi^{-j}$ evaluated up to $z_{-1} = m/2$ with twist sign $-1$.
-- **Second exchange ($i = \mathrm{some}\,1$):** a flat pair $\nu_{+1} = \upsilon^{-m}\chi^{j}$ evaluated up to $z_{+1} = m$ with twist sign $+1$.
-- **Third exchange ($i = \mathrm{none}$):** the main-chain character $\nu_j = \mu_j^0 \upsilon^n$ (with $n = j + (t - 11m - 1)/2$) evaluated up to $z_* = 7(m/2) + k/2$ with twist sign $+1$.
+where $\Gamma_j(\vartheta)$ is the **Hecke value product** over three **exchange pairs**:
+- **First exchange:** a flat pair $\nu_{-1} = \upsilon^{-m/2}\chi^{-j}$ evaluated up to $z_{-1} = m/2$ with twist sign $-1$.
+- **Second exchange:** a flat pair $\nu_{+1} = \upsilon^{-m}\chi^{j}$ evaluated up to $z_{+1} = m$ with twist sign $+1$.
+- **Third exchange:** the main-chain character $\nu_j = \mu_j^0 \upsilon^n$ (with $n = j + (t - 11m - 1)/2$) evaluated up to $z_* = 7(m/2) + k/2$ with twist sign $+1$.
 
-Each factor in $\Gamma_j(\vartheta)$ is an unnormalized product of squared {{concept:hecke-l-value-ratio|partial Hecke L-values}} and conductor-norm powers at the chosen places and the twist places $Q$. Dividing $\Gamma_j(\vartheta)$ by $\Gamma_j(1)$ happens later, once the comparison operator compares the twisted lift against the untwisted lift.
+Each factor in $\Gamma_j(\vartheta)$ is an unnormalized product of squared {{concept:hecke-l-value-ratio|partial Hecke L-values}} and conductor-norm powers at the chosen places and the twist places $Q$. Dividing by the untwisted value $\Gamma_j(1)$ happens later, once the comparison operator compares the twisted lift against the untwisted one.
 
 ### Limits of the intuition
 
-Calling the **carrier form** a "twist-free receptacle" makes the three exchanges look like an automatic algebraic factorization. Two caveats matter in the formal proof. First, `heckeValueProd j ϑ` is the *raw* product $\Gamma_j(\vartheta)$, not a normalized ratio—dividing by $\Gamma_j(1)$ occurs only when `TwistedValueHeights` and `LiftVolumeHeight` form $\rho_\vartheta = \Gamma_j(\vartheta)/\Gamma_j(1)$. Second, `exists_mul_thirdExchangeLeftSide_eq_choiceFn` produces a constant $C \in \mathbb{C}$ with $\|c(\vartheta)\|^2 = C / \Gamma_j(\vartheta)$ without yet ruling out $C = 0$; non-vanishing of the scalar (and hence of $C$) is proved only downstream in `GluingMaps.lean` (`twistFactor_ne_zero`).
+Calling the carrier form a "twist-free receptacle" makes the three exchanges look like an automatic algebraic factorization. Two caveats matter in the formal proof. First, the Hecke value product is the *raw* product $\Gamma_j(\vartheta)$, not a normalized ratio — dividing by $\Gamma_j(1)$ occurs only when the twisted value heights and the lift-volume height form $\rho_\vartheta = \Gamma_j(\vartheta)/\Gamma_j(1)$. Second, the third exchange produces a constant $C \in \mathbb{C}$ with $\|c(\vartheta)\|^2 = C / \Gamma_j(\vartheta)$ without yet ruling out $C = 0$; non-vanishing of the scalar (and hence of $C$) is proved only downstream, in the gluing step.
 
 ## Level 2 — Undergrad Bridge
 

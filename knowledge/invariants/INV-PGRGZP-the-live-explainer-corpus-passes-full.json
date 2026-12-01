@@ -1,0 +1,47 @@
+{
+  "admission": {
+    "criteria": [
+      "spans_locations",
+      "guarded_by_test",
+      "prevents_costly_mistake"
+    ],
+    "justification": "Realized across src/rh_pipeline/cli/validate.py::run_memory_checks and tests/unit/test_post_13b_corpus_invariants.py and guarded by four regression tests, preventing silent prose drift in Stage 05-07 Theorem C quantitative ledgers, broken thesis-spine links, validator regressions or VitePress sidebar desynchronization."
+  },
+  "applicability": "Paired-memory live explainer corpus regression checks across src/rh_pipeline/cli/validate.py::run_memory_checks and tests/unit/test_post_13b_corpus_invariants.py against ar-rh-proof-skeleton/docs/{concepts,stages}/ and site/docs/.vitepress/config.mts.",
+  "conditions": [
+    "When RH_MEMORY_ROOT or a sibling memory-* directory containing docs/concepts/ is present, run_memory_checks(REPO_ROOT, memory_root) returns zero findings across Concept Card schemas, term/alias collisions and Level-1 jargon order.",
+    "Stages 05-07 (05_determinant, 06_one_lift, 07_congruences) each reveal at least two thesis anchors and collectively reveal riemann-hypothesis, critical-line and dirichlet-l-function while retaining exact Stage 05 completion-cost, Stage 06 idle-direction and Stage 07 Vandiver-box LaTeX tokens.",
+    "site/docs/.vitepress/config.mts /concepts/<slug> sidebar links match the live docs/concepts/*.md stem set with zero missing or extra slugs."
+  ],
+  "exclusions": [
+    "Standalone code-repository CI runs without RH_MEMORY_ROOT or a sibling memory-* directory containing docs/concepts/ skip these four live-corpus tests via pytest.skip."
+  ],
+  "id": "INV-PGRGZP",
+  "origin": {
+    "handoff": {
+      "evidence": [
+        "RH_MEMORY_ROOT=<memoryRoot> scripts/check-quality.sh -> exit 0 (281 passed, rh-validate 0 findings); rh-validate -> 0 findings; report 13b-worker-34bc1b7d-280e-4bd8-9437-0ec45b76afd2.md §Post-PASS Final Checks"
+      ],
+      "path": "curator-ingest-13b.json"
+    },
+    "handoffEntry": "RH-R19b@v1 §R5",
+    "leaf": "13b",
+    "task": "261126-EXP"
+  },
+  "revision": 1,
+  "schema": "ar-invariant/v1",
+  "statement": "The live explainer corpus passes full memory validation (concept schema, term/alias collisions and Level-1 jargon order) with zero findings, Stages 05-07 keep their thesis anchors and exact Level-1 ledger tokens, and the VitePress sidebar stays aligned with all 56 Concept Cards.",
+  "supersedes": [],
+  "title": "Live explainer corpus validation, Stage 05-07 ledgers and sidebar alignment",
+  "writer": {
+    "at": "2026-12-01T15:08:22+01:00",
+    "by": "agent",
+    "effort": "high",
+    "harness": "antigravity-acp",
+    "leaf": "13b",
+    "model": "gemini-4-neon-high",
+    "role": "curator",
+    "seat": "d2c1e031-ac17-4c84-bae7-eb8c736561ff",
+    "task": "261126-EXP"
+  }
+}

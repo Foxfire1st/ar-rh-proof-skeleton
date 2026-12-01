@@ -5,7 +5,7 @@ This page explains the two representation-theoretic and twisting landmarks of St
 ## Level 1 — First-Principles
 
 Before Stage 07 can clear congruence denominators by Ribet's method, it must solve two global problems at each {{concept:prime-number|prime}} $\ell$ and embedding $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$:
-1. Identify the *finitely many* twist-independent Galois representations whose Selmer groups govern all congruences of theta lifts across every twist $\vartheta$.
+1. Identify the *finitely many* twist-independent Galois representations whose Selmer groups govern all congruences of theta lifts across every twist $\vartheta$. (A Selmer group is the bookkeeping group that measures how many Galois-compatible liftings exist; its length is the obstruction that must be kept small.)
 2. Find a single {{concept:regular-twist-family|m-fold twist}} $\tau$ whose first $m$ powers $\xi = \tau^j$ ($1 \le j \le m$) simultaneously make *all* of those Selmer groups short **and** keep *all* {{concept:hecke-l-value-ratio|ramified partial Hecke L-value ratios}} barely divisible by $\ell$.
 
 ![Pipeline diagram showing how good Hecke eigenforms on W_m (rank r) and rank-1 critical pairs produce finitely many twist-independent Galois blocks R_a and R_{1,b}, paired with Stage 06 integral twist measures from three_exchanges via ClassSums inside exists_mFoldTwist_hasDivisibleSelmerLengthLe to choose one m-fold twist tau bounded by twistError](assets/stage07-main-summand-twisting-pipeline.svg)

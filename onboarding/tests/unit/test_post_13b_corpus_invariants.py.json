@@ -1,0 +1,241 @@
+{
+  "path": "tests/unit/test_post_13b_corpus_invariants.py",
+  "proves": [
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:1ba8a7077659e6d0e28fda2dd52812438046355976ce63679ae9ee0dc5c99c83",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_corpus_passes_full_validate_memory_checks"
+        }
+      },
+      "facet": "Demonstrates run_memory_checks(REPO_ROOT, memory_root) returns zero Concept Card schema, collision, $-in-attribute and Level-1 jargon findings on the live paired memory corpus.",
+      "id": "PRF-5JK5JJ",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:833dc030cde738242d6afddec8f5e20058edd488e6ca804aca136823c84ea0da",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_stage_05_07_threads_the_thesis_spine"
+        }
+      },
+      "facet": "Demonstrates Stages 05-07 each reveal at least two thesis anchors and collectively reveal riemann-hypothesis, critical-line and dirichlet-l-function.",
+      "id": "PRF-MT32B0",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:a6bcdb908d3425fd13e99f4dd963b3575c946b0a70996cdec922bb7f996de050",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_vitepress_sidebar_matches_final_card_corpus"
+        }
+      },
+      "facet": "Demonstrates site/docs/.vitepress/config.mts /concepts/<slug> sidebar links equal the live docs/concepts/*.md stem set with zero drift.",
+      "id": "PRF-S8CBZN",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:6a3f2f94caf5baef979cf5b03c1313d4d1c2fa21385439568c3e0b367bb205f3",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_stage_05_07_level1_ledgers_keep_exact_quantitative_tokens"
+        }
+      },
+      "facet": "Demonstrates Stages 05-07 retain exact completion-cost, idle-direction and Vandiver-box quantitative LaTeX tokens.",
+      "id": "PRF-WRJAS4",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      }
+    }
+  ],
+  "realizes": [
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:833dc030cde738242d6afddec8f5e20058edd488e6ca804aca136823c84ea0da",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_stage_05_07_threads_the_thesis_spine"
+        }
+      },
+      "id": "RLZ-6NHEQJ",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      },
+      "rationale": "Enforces that each of Stages 05-07 links back to at least two thesis anchors and that the block collectively reveals riemann-hypothesis, critical-line and dirichlet-l-function.",
+      "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:1ba8a7077659e6d0e28fda2dd52812438046355976ce63679ae9ee0dc5c99c83",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_corpus_passes_full_validate_memory_checks"
+        }
+      },
+      "id": "RLZ-SJCCKX",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      },
+      "rationale": "Enforces that the live memory corpus returns zero validation findings (no $-in-attribute, term/alias collision or jargon-before-reveal defects) whenever the paired memory tree is present.",
+      "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:a6bcdb908d3425fd13e99f4dd963b3575c946b0a70996cdec922bb7f996de050",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_vitepress_sidebar_matches_final_card_corpus"
+        }
+      },
+      "id": "RLZ-SK3FW1",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      },
+      "rationale": "Enforces 100% bidirectional equality between site/docs/.vitepress/config.mts sidebar concept links and the live docs/concepts/*.md corpus.",
+      "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+        "content": "sha256:6a3f2f94caf5baef979cf5b03c1313d4d1c2fa21385439568c3e0b367bb205f3",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_stage_05_07_level1_ledgers_keep_exact_quantitative_tokens"
+        }
+      },
+      "id": "RLZ-WJWWJE",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      },
+      "rationale": "Pins the exact Stage 05 completion-cost ledger tokens, the Stage 06 idle-direction ledger tokens and the Stage 07 Vandiver-box tokens so a prose edit cannot silently drift the mathematics.",
+      "role": "enforcement"
+    }
+  ],
+  "references": {
+    "1": {
+      "note": "`_resolve_live_memory_root` and `_live_memory_root` locate `RH_MEMORY_ROOT` or a sibling `memory-*` directory with `docs/concepts/` and skip cleanly via `pytest.skip` when no live memory corpus is available.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:3d87573a63f1b08122ac33fb8045786cf199d77294868dabb5375b57cec93884",
+            "locator": {
+              "kind": "symbol",
+              "name": "_resolve_live_memory_root"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:3cc70e3f5a365ff2d125d74716fa4198a9537138d3193d3011b8f2f9cd1c9930",
+            "locator": {
+              "kind": "symbol",
+              "name": "_live_memory_root"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "2": {
+      "note": "Verifies the live paired memory corpus passes `run_memory_checks(REPO_ROOT, memory_root)` with zero validation findings.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:1ba8a7077659e6d0e28fda2dd52812438046355976ce63679ae9ee0dc5c99c83",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_corpus_passes_full_validate_memory_checks"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "3": {
+      "note": "Verifies Stages 05–07 each reveal at least two thesis anchors and collectively reveal `riemann-hypothesis`, `critical-line` and `dirichlet-l-function`.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:833dc030cde738242d6afddec8f5e20058edd488e6ca804aca136823c84ea0da",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_stage_05_07_threads_the_thesis_spine"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "4": {
+      "note": "Verifies Stages 05–07 retain exact completion-cost, idle-direction and Vandiver-box quantitative LaTeX tokens.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:6a3f2f94caf5baef979cf5b03c1313d4d1c2fa21385439568c3e0b367bb205f3",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_stage_05_07_level1_ledgers_keep_exact_quantitative_tokens"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "5": {
+      "note": "Verifies `site/docs/.vitepress/config.mts` `/concepts/<slug>` sidebar links match the live `docs/concepts/*.md` stem set with zero missing or extra slugs.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9c957e563fb78da2cb10a27667f398824b8c4c2a",
+            "content": "sha256:a6bcdb908d3425fd13e99f4dd963b3575c946b0a70996cdec922bb7f996de050",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_vitepress_sidebar_matches_final_card_corpus"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}

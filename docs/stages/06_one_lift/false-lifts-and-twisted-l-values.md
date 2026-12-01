@@ -44,6 +44,8 @@ Projecting $\Xi$ and its conjugate-place partner $\Xi'$ onto $\mathbb{C}\cdot \v
 Summing the four factors cancels $D.\mathrm{directionAmount} = \sum_\tau (\mathrm{jetSize}(\mathrm{weight}\,\tau) - \mathrm{primeSum}(\mathrm{weight}\,\tau, \tau))$ cleanly to prove **`heightLe_inv_ratio`**:
 $$\mathrm{HeightLe}\bigl(6\,\mathrm{denominatorBudget} - D.\mathrm{directionAmount}\bigr) \quad\text{on}\quad \bigl(p.\mathrm{ratio}(\theta(\iota)^j)\bigr)^{-1}.$$
 
+For Stage 06 as a whole, this negative main-pair height is the raw material of {{concept:idle-direction-repayment|idle-direction repayment}}: each of the $k = r + 1 - m$ idle directions must ultimately be repaid by a credit of $D.\mathrm{directionAmount}$, and the $6\,\mathrm{denominatorBudget} - D.\mathrm{directionAmount}$ above is exactly the per-main-pair credit that makes that repayment possible.
+
 Finally, factoring $\Gamma_j(\vartheta)/\Gamma_j(1)$ over the three exchange pairs (`heckeValueProd_eq_mul_prod_ratio_sq`, `exists_heckeValueProd_eq_mul_prod_ratio`) splits the squared ratios into **exact pair counts**:
 - **`#A = k / 2` main pairs** ($2\cdot \#A = D.k$), running over $7(m/2) < z \le 7(m/2) + k/2$ on `i = none` with sign $s = +1$, squared to yield **$k$ copies** of $6\,\mathrm{denominatorBudget} - D.\mathrm{directionAmount}$;
 - **`#B = 5 * D.m` ramified pairs** ($m/2$ at `some (-1)` with sign $-1$, $m$ at `some 1` with sign $+1$, and $7(m/2)$ at `none` with sign $+1$), squared to yield **$10m$ copies** of $x_1$.

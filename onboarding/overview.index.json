@@ -110,6 +110,7 @@
     "tests/unit/test_file_size_gate.py",
     "tests/unit/test_lean_parser.py",
     "tests/unit/test_markdown_mask.py",
+    "tests/unit/test_post_13b_corpus_invariants.py",
     "tests/unit/test_quality_scripts.py",
     "tests/unit/test_site_compiler.py",
     "tests/unit/test_stage_map.py",
@@ -121,10 +122,11 @@
   ],
   "coverageCounts": {
     "sourceFilesInScope": 97,
-    "fileSidecars": 108,
+    "fileSidecars": 109,
     "childRoutes": 0
   },
   "routingTerms": [
+    "13b",
     "alignment",
     "and",
     "archimedean",
@@ -203,8 +205,7 @@
     "import",
     "import_projection",
     "index",
-    "inequality",
-    "init"
+    "inequality"
   ],
   "hotPath": {
     "summary": "",

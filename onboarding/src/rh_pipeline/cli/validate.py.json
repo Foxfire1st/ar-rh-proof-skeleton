@@ -3,7 +3,7 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "ead5bd5c0618a16e9d8796b2569812c23adb11aa",
+        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
         "content": "sha256:f9b5409424744947d9726e22944421c34d64403b8a1e350f42d72003d29ce75c",
         "locator": {
           "kind": "symbol",
@@ -21,7 +21,7 @@
     },
     {
       "anchor": {
-        "blob": "ead5bd5c0618a16e9d8796b2569812c23adb11aa",
+        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
         "content": "sha256:7006989037e7468ab2f22fca79f74a0f85df858e824fdd446413e4e962c66174",
         "locator": {
           "kind": "symbol",
@@ -36,6 +36,24 @@
       },
       "rationale": "Skips jargon matching after concept-term-collision findings so rh-validate exits cleanly with validation findings rather than an unhandled ValueError.",
       "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+        "content": "sha256:69dc62ddf48edd97129ab393d5d20e4282752dc1f15c51e8065676f25ea565f3",
+        "locator": {
+          "kind": "symbol",
+          "name": "run_memory_checks"
+        }
+      },
+      "id": "RLZ-Y91MXP",
+      "invariant": "INV-PGRGZP",
+      "origin": {
+        "handoffEntry": "RH-R19b@v1 §R5",
+        "leaf": "13b"
+      },
+      "rationale": "Public validation entry point that runs the concept-corpus schema/collision checks and the Level-1 jargon-order checks over the paired memory docs; the regression tests call it directly instead of shelling out to the CLI.",
+      "role": "primary-authority"
     }
   ],
   "references": {
@@ -44,7 +62,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "ead5bd5c0618a16e9d8796b2569812c23adb11aa",
+            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
             "content": "sha256:f9b5409424744947d9726e22944421c34d64403b8a1e350f42d72003d29ce75c",
             "locator": {
               "kind": "symbol",
@@ -60,11 +78,27 @@
       "targets": [
         {
           "anchor": {
-            "blob": "ead5bd5c0618a16e9d8796b2569812c23adb11aa",
+            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
             "content": "sha256:7006989037e7468ab2f22fca79f74a0f85df858e824fdd446413e4e962c66174",
             "locator": {
               "kind": "symbol",
               "name": "_run_memory_checks"
+            }
+          },
+          "kind": "code"
+        }
+      ]
+    },
+    "3": {
+      "note": "`run_memory_checks` exposes a public delegating wrapper over `_run_memory_checks` so regression tests can validate the paired memory corpus directly without invoking the CLI subprocess.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+            "content": "sha256:69dc62ddf48edd97129ab393d5d20e4282752dc1f15c51e8065676f25ea565f3",
+            "locator": {
+              "kind": "symbol",
+              "name": "run_memory_checks"
             }
           },
           "kind": "code"

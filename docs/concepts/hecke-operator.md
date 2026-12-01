@@ -27,6 +27,7 @@ child_concepts:
   - elementary-divisor
   - frobenius-cycle
   - arithmetic-height
+  - galois-main-summand
 ---
 
 # Hecke Operator
@@ -40,7 +41,7 @@ How do we list every neighbor cleanly? If you change the basis of a rank-$k$ lat
 Why does Stage 03 need **Hecke operators** at all? In the upper-bound proof, Stage 03 passes source forms through an $m$-step {{concept:theta-correspondence|integral-kernel transform pairing automorphic forms between two dual symmetry groups}} and measures how strongly the output is divisible by $p$ using a {{concept:weyl-gauge|non-archimedean local size bound tracking divisibility at every adelic point}}, contributing to the global {{concept:arithmetic-height|balance between ordinary magnitude and prime-by-prime divisibility}}. At most primes, the chain of $m$ lifts delivers its full target divisibility directly. At an exceptional small non-split prime $p < x_1$, however, paired infinite places collide, threatening to erode that divisibility on every single lift. Stage 03 repairs those collisions by selecting a *full mark* $\Lambda$—one prime of the field $E$ above $p$ from each conjugate pair induced by the long-row $a$-places—and multiplying each local **Hecke operator** at $l \in \Lambda$ by an explicit prime power $p^{A_l}$, creating a **scaled Hecke operator**. Taking the $m$-th power $Y^m$ of their product $Y$ across $\Lambda$ achieves a crucial two-sided balance:
 
 1. **Divisibility restoration:** Applying $Y^m$ before the $m$-step lift cancels the collision penalty and restores the output's divisibility exponent up to $2\,\operatorname{loss}(p)$.
-2. **Small loss of room:** Enlarging the image of $Y^m$ by $p^{j_p}$ times all integral source forms leaves only a tiny index—measured via {{concept:elementary-divisor|prime-power invariant factors and determinant-divisibility index of a sublattice}}—bounded by $\operatorname{loss}(p)\cdot \dim(\text{SourceForm})$, proved by reducing the **edge Hecke operator** to a {{concept:frobenius-cycle|cyclic system of prime-power twisted embeddings with alternating actions}}.
+2. **Small loss of room:** Enlarging the image of $Y^m$ by $p^{j_p}$ times all integral source forms leaves only a tiny index—measured via {{concept:elementary-divisor|prime-power invariant factors and determinant-divisibility index of a sublattice}}—bounded by $\operatorname{loss}(p)\cdot \dim(\text{SourceForm})$, proved by reducing the **edge Hecke operator** to a {{concept:frobenius-cycle|cyclic system of prime-power twisted embeddings with alternating actions}}. The resulting split-place Hecke eigenvalues are exactly the data Stage 07 later reads to extract a {{concept:galois-main-summand|Galois main summand}} from a theta lift.
 
 ### Limits of the intuition
 

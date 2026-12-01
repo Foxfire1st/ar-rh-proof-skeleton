@@ -2,7 +2,7 @@
 slug: auxiliary-spanning-form
 term: auxiliary spanning form
 aliases: ["auxiliary form", "two-grid path", "diagonal turn", "last-path period", "delta form", "completion cost"]
-inline_glimpse: "A target form whose m-step lifts stay p-integral (after a shared twist scalar) and bounded in archimedean norm by exp(2*x_1^2*b^2), completing an almost-spanning family to a full basis of Y_0 at total cost at most d*b."
+inline_glimpse: "A target form whose m-step lifts stay p-integral after a twist scalar and bounded in archimedean norm by exp(2*x_1^2*b^2), completing an almost-spanning family to a full basis of Y_0 at cost at most d*b."
 visual_ref: assets/stage05-triangle-and-two-grid-turns.svg
 where_analogy_breaks: "Thinking of auxiliary spanning forms as just picking any cheap basis vectors on Y_0 misses the fundamental obstacle: Y_0 is indefinite, so you cannot read off short integral forms directly on Y_0 or control their lifts across every twist. Stage 05 must pull back short deep-level forms from the definite space Ytilde^m_0 and push their pairings across m^2 off-diagonal and diagonal turns of two square grids—paying a tiny factor b^{-2} times x_1^2 b^2 per missing basis vector only because Theorem B already leaves at most 4d/b^2 dimensions uncovered."
 sources:
@@ -28,6 +28,7 @@ child_concepts:
   - seesaw-duality
   - hecke-l-value-ratio
   - central-idempotent
+  - arithmetic-height
 ---
 
 # Auxiliary Spanning Form

@@ -2,9 +2,9 @@
 slug: hecke-l-value-ratio
 term: Hecke L-value ratio
 aliases: ["critical pair", "ramified pair", "main pair", "quotient ratio", "turn ratio", "partial Hecke L-value"]
-inline_glimpse: "The ratio |L^S(z, (nu * theta^s)^-1)| / |L^S(z, nu^-1)| of twisted to untwisted partial Hecke L-values at a critical pair (nu, z), tracking how Siegel–Weil exchange constants scale under twisting across chain quotients and grid turns."
+inline_glimpse: "The ratio of a twisted partial Hecke L-value to its untwisted counterpart at a critical pair, measuring how exchange constants change under a twist."
 visual_ref: assets/stage05-theorem-c-blueprint.svg
-where_analogy_breaks: "Treating a Hecke L-value ratio as a quotient of two ordinary Dirichlet L-values at the same Euler product hides an asymmetric omission of Euler factors: the denominator omits the chosen places and their conjugates, whereas the numerator omits BOTH the chosen places and the twist places Q (and their conjugates). Moreover, Stage 05 never bounds the ratio at a single prime in isolation; it bounds the global arithmetic height of the INVERSE ratio across all prime embeddings iota via HasSmallRatios."
+where_analogy_breaks: "Treating a Hecke L-value ratio as a quotient of two ordinary Dirichlet L-values at the same Euler product hides an asymmetric omission of Euler factors: the denominator omits the chosen places and their conjugates, whereas the numerator omits BOTH the chosen places and the twist places Q (and their conjugates). Moreover, Stage 05 never bounds the ratio at a single prime in isolation; it bounds the global arithmetic height of the INVERSE ratio across all prime embeddings iota."
 sources:
   - title: "The special values of the zeta functions associated with Hilbert modular forms"
     citation: "G. Shimura, Duke Math. J. 45 (1978), 637–679."
@@ -15,6 +15,9 @@ sources:
   - title: "On the conjecture of Birch and Swinnerton-Dyer"
     citation: "J. Coates & A. Wiles, Invent. Math. 39 (1977), 223–251."
     kind: paper
+  - title: "Introduction to the Arithmetic Theory of Automorphic Functions"
+    citation: "G. Shimura, Princeton University Press, 1971."
+    kind: book
 lean_anchors:
   - 05_determinant/fit_twists.lean#New.Data.CriticalPair.ratio
   - 05_determinant/fit_twists.lean#New.Data.CriticalPair.IsRamified
@@ -34,21 +37,21 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-Earlier in the proof, Stage 00 introduced {{concept:dirichlet-l-function|global $L$-functions built from periodic multiplicative characters over the rational numbers}}. Over the cyclotomic CM field $E$, the same role is played by a **partial Hecke L-value** $L^S(z, \nu)$, built from an automorphic character $\nu$ of $U(1)$ evaluated at a positive integer $z$ while omitting Euler factors at a finite set of places $S$ and their complex conjugates. Whenever Stage 05 applies {{concept:siegel-weil-exchange|complementary-rank exchange}} to commute two theta lifts, the proportionality scalar $c$ changes by a product of **partial Hecke L-values** $|L^S(z, \nu)|$ evaluated at the twist character.
+Earlier in the proof, Stage 00 introduced {{concept:dirichlet-l-function|global $L$-functions built from periodic multiplicative characters over the rational numbers}}. Over the cyclotomic CM field $E$, the same role is played by a **partial Hecke L-value** $L^S(z, \nu)$, built from an automorphic character $\nu$ of $U(1)$ evaluated at a positive integer $z$ while omitting Euler factors at a finite set of places $S$ and their complex conjugates. Whenever Stage 05 applies {{concept:siegel-weil-exchange|complementary-rank exchange}} to commute two theta lifts, the proportionality scalar changes by a product of such partial Hecke L-values at the twist character.
 
 To isolate how a twist $\vartheta$ alters those scalars without ever computing the untwisted archimedean period constants, Stage 05 takes a **Hecke L-value ratio**. Fix a **critical pair** $p = (\nu, z)$ consisting of an integer $1 \le z \le t$ and a character $\nu$ of weight $-c$ (with $z \le c(v) \le 4b$ at every infinite place) whose tame ramification lives on the chosen places. For a tame character $\vartheta$ with ramified place set $Q$ and a sign $s \in \{\pm 1\}$ (default $s = 1$), the ratio is
 $$p.\mathrm{ratio}(\vartheta, s) = \frac{\bigl|L^{\mathrm{chosen} \cup Q}\bigl(z, (\nu \vartheta^s)^{-1}\bigr)\bigr|}{\bigl|L^{\mathrm{chosen}}\bigl(z, \nu^{-1}\bigr)\bigr|}.$$
-Two subclasses of **critical pairs** govern Theorem C:
-- **Ramified pairs (`IsRamified`):** Those whose tame part is nontrivial at *every* chosen place (and trivial off the chosen places). Under {{concept:regular-twist-family|a regular twist family}}, every **ramified pair**'s inverse ratio at $\theta(\iota)^{\pm j}$ ($1 \le j \le m$) has {{concept:arithmetic-height|global arithmetic height}} at most $x_1$.
-- **Main pairs (`IsMainPair j`):** A sharper subset for each lift $1 \le j \le m$ with $m < z \le r$, tame part equal to $\omega^j$ (so every **main pair** is automatically a **ramified pair**, `IsMainPair.isRamified`), and weight close to the $j$-th lift weight. These are the pairs whose rank-one theta lifts into a definite space of rank $2z$ control the $L$-value heights in Stage 06.
+Two subclasses of critical pairs govern Theorem C:
+- **Ramified pairs:** those whose tame part is nontrivial at *every* chosen place (and trivial off the chosen places). Under {{concept:regular-twist-family|a regular twist family}}, every ramified pair's inverse ratio at $\theta(\iota)^{\pm j}$ ($1 \le j \le m$) has {{concept:arithmetic-height|global arithmetic height}} at most $x_1$.
+- **Main pairs:** a sharper subset for each lift $1 \le j \le m$, with $m < z \le r$, tame part equal to a fixed power of the chosen local character (so every main pair is automatically ramified), and weight close to the $j$-th lift weight. These are the pairs whose rank-one theta lifts into a definite space of rank $2z$ control the $L$-value heights in Stage 06.
 
-Why do these ratios appear twice in Stage 05?
-1. **Quotient ratios in `NormOfChain.lean`:** Sliding $m$ lifts past descents in the {{concept:rallis-inner-product|triangle of lifts}} multiplies $\binom{m}{2} \le m^2$ **quotient ratios** `D.quotientRatio i j` ($1 \le i < j \le m$), each a product of $t$ critical ratios for $\chi_j / \chi_i$ at $\vartheta^{j-i}$. Their inverse product has height at most $m^2 t x_1 \le b$.
-2. **Turn ratios in `LongForms.lean` / `SpanningForms.lean`:** Moving periods across $m^2$ squares of the {{concept:auxiliary-spanning-form|two-grid path}} multiplies $m^2$ **turn ratios** `D.turnRatio i j` ($0 \le i, j < m$). Their inverse product also has height at most $m^2 t x_1$, and after squaring ($2 m^2 t x_1 \le b$) contributes at most $b$ to each auxiliary form's completion cost.
+The ratio appears twice in Stage 05:
+1. **Quotient ratios in the chain factorization:** Sliding $m$ lifts past descents across the {{concept:rallis-inner-product|triangle of lifts}} multiplies $\binom{m}{2} \le m^2$ **quotient ratios**, each a product of $t$ critical ratios for the quotient of two twist characters at a power of $\vartheta$. Their inverse product has height at most $m^2 t x_1 \le b$.
+2. **Turn ratios in the two-grid construction:** Moving periods across the $m^2$ squares of the {{concept:auxiliary-spanning-form|two-grid path}} multiplies $m^2$ **turn ratios**. Their inverse product also has height at most $m^2 t x_1$; after squaring ($2 m^2 t x_1 \le b$) it contributes at most $b$ to each auxiliary form's completion cost.
 
 ### Limits of the intuition
 
-Calling `CriticalPair.ratio` a simple ratio of two values of the same $L$-function misses two critical details. First, the omitted Euler sets are *not* identical: the numerator omits both the chosen places and the twist places $Q$ (and their conjugates), while the denominator omits only the chosen places (and their conjugates), matching the exact partial $L$-values produced by `lValueProd`. Second, Stage 05 bounds the height of the *inverse* ratio $(p.\mathrm{ratio})^{-1}$—never the ratio itself—because $Z(1)/Z(\vartheta)$ and $|\gamma(\vartheta)|^{-2}$ place the twisted scalars in the denominator inside `TwistedLattice.covolume_add_index_nonneg`.
+Calling the ratio a simple quotient of two values of the same $L$-function misses two critical details. First, the omitted Euler sets are *not* identical: the numerator omits both the chosen places and the twist places $Q$ (and their conjugates), while the denominator omits only the chosen places (and their conjugates) — matching the exact partial $L$-values the proof actually multiplies. Second, Stage 05 bounds the height of the *inverse* ratio, never the ratio itself, because the twisted scalars sit in the denominator inside the covolume-plus-index inequality.
 
 ## Level 2 — Undergrad Bridge
 

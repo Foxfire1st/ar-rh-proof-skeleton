@@ -2,9 +2,9 @@
 slug: galois-main-summand
 term: Galois main summand
 aliases: ["main summand", "lift trace decomposition", "inverse-cyclotomic string", "Hodge-Tate jump window", "Hodge–Tate jump window", "lift setting"]
-inline_glimpse: "The fixed, twist-independent rank-r (or rank-1) l-adic Galois representation R extracted from a Hecke eigensystem whose trace, after twisting by theta^(-1) and adding the inverse-cyclotomic string sum_{e < t} chi_cyc^(-e), matches every twisted theta lift."
+inline_glimpse: "The fixed, twist-independent Galois representation hiding inside every theta lift, whose trace plus a string of cyclotomic powers matches the lift after twisting."
 visual_ref: assets/stage07-main-summand-twisting-pipeline.svg
-where_analogy_breaks: "Picturing a Galois main summand as a single fixed direct summand inside a fixed matrix representation oversimplifies two subtleties: the decomposition is certified first at the level of Frobenius traces along a dense filter (mostFrobenii) up to normalizingAvatar V, and the full lift representation splits block-diagonally over an integral lattice only after Ribet's method and non-degeneracy of the trace form assemble a common lattice."
+where_analogy_breaks: "Imagining a Galois main summand as a single fixed direct summand inside a fixed matrix representation oversimplifies two subtleties: the decomposition is certified first at the level of Frobenius traces along a dense set of unramified places, after twisting by the normalizing character, and the full lift representation splits block-diagonally over an integral lattice only after Ribet's method and non-degeneracy of the trace form assemble a common lattice."
 sources:
   - title: "Langlands' functoriality and the Weil representation"
     citation: "S. Rallis, Amer. J. Math. 104 (1982), 469–515."
@@ -15,6 +15,9 @@ sources:
   - title: "Compatible systems of symplectic Galois representations and the inverse Galois problem III"
     citation: "S. Arias-de-Reyna, L. Dieulefait, S. W. Shin & G. Wiese, Math. Ann. 361 (2015), 909–925."
     kind: paper
+  - title: "Automorphic Forms and Representations"
+    citation: "D. Bump, Cambridge Studies in Advanced Mathematics 55, Cambridge University Press, 1997."
+    kind: book
 lean_anchors:
   - 07_congruences/rows_from_eigensystems.lean#New.Selmer.isMainSummandWeights_descentPair
   - 07_congruences/rows_from_eigensystems.lean#New.Selmer.isMainSummandWeights_mainPair
@@ -28,6 +31,7 @@ child_concepts:
   - theta-correspondence
   - regular-twist-family
   - prime-number
+  - hecke-l-value-ratio
 ---
 
 # Galois Main Summand
@@ -36,19 +40,17 @@ child_concepts:
 
 When Stage 07 studies congruences between lifted modular forms and non-lifted modular forms on the target unitary group $U(V_j)$, it translates each modular form's {{concept:hecke-operator|split-place averaging eigenvalues}} into a finite-dimensional matrix symmetry of the absolute Galois group $\operatorname{Gal}(\overline{\mathbb{Q}}/E)$ over a {{concept:prime-number|prime}} $\ell$. If every choice of {{concept:regular-twist-family|character twist}} $\vartheta$ produced an unrelated Galois representation, there would be infinitely many unrelated congruence problems to control at once.
 
-Instead, {{concept:theta-correspondence|the unramified dual-pair theta lift}} from a smaller unitary space $W_j$ (rank $r$) to $V_j$ (rank $r + t$, with $t = 5r$) leaves an unmistakable fingerprint on Hecke polynomials: at every split place $w$ off the level, the lifted Hecke polynomial factors as a fixed $q$-Pochhammer polynomial $\prod_{e=0}^{t-1}(1 - q^e \alpha X)$ times the original source Hecke polynomial rescaled by $\vartheta^{-1}$. Passing to Frobenius traces splits the normalized $\ell$-adic Galois representation attached to any lifted eigenform into two pieces—its **lift trace decomposition**:
-
+Instead, {{concept:theta-correspondence|the unramified dual-pair theta lift}} from a smaller unitary space $W_j$ (rank $r$) to $V_j$ (rank $r + t$, with $t = 5r$) leaves an unmistakable fingerprint on Hecke polynomials: at every split place $w$ off the level, the lifted Hecke polynomial factors as a fixed $q$-Pochhammer polynomial $\prod_{e=0}^{t-1}(1 - q^e \alpha X)$ times the original source Hecke polynomial rescaled by $\vartheta^{-1}$. Passing to Frobenius traces splits the normalized $\ell$-adic Galois representation attached to any lifted eigenform into two pieces — its **lift trace decomposition**:
 $$\operatorname{tr}\bigl(\rho_{\mathrm{lift}}^{\mathrm{norm}}(g)\bigr) \;=\; \psi_\vartheta(g)\,\operatorname{tr}\bigl(T(g)\bigr) \;+\; \sum_{e=0}^{t-1} \chi_{\mathrm{cyc}}^{-e}(g),$$
+where $\psi_\vartheta$ is the $\ell$-adic Galois avatar of $\vartheta^{-1}$ and $\sum_{e=0}^{t-1}\chi_{\mathrm{cyc}}^{-e}$ is the **inverse-cyclotomic string** of length $t$. The fixed rank-$r$ representation $T$ — often called a *row* upstream — is the **Galois main summand**. Crucially, $T$ does not depend on the twist $\vartheta$ at all: the finite-dimensional space of good forms on $W_m$, cut out by the {{concept:central-idempotent|good finite-field projection}}, yields only *finitely many* rank-$r$ main summands, and the finitely many rank-one {{concept:hecke-l-value-ratio|critical character-cutoff pairs}} contribute finitely many rank-one main summands.
 
-where $\psi_\vartheta$ is the $\ell$-adic Galois avatar of $\vartheta^{-1}$ and $\sum_{e=0}^{t-1}\chi_{\mathrm{cyc}}^{-e}$ is the **inverse-cyclotomic string** of length $t$. The fixed rank-$r$ representation $T$—often called a *row* in upstream `New/Congruences/`—is the **Galois main summand** (`New.Selmer.IsMainSummand`). Crucially, $T$ does not depend on the twist $\vartheta$ at all: the finite-dimensional space of good forms on $W_m$ (cut out by the {{concept:central-idempotent|good finite-field projection}} $e_0$) yields only *finitely many* rank-$r$ main summands $T$, and the finitely many rank-one {{concept:hecke-l-value-ratio|critical character-cutoff pairs}} contribute finitely many rank-$1$ main summands.
-
-To keep local $p$-adic lifting losses small later, Stage 07 also checks that every **Galois main summand** satisfies two structural constraints:
-1. **Admissible local labels (`IsLiftSetting`):** At the chosen places above the two level primes $p_0, p_1$, the local polynomial labels $c_i$ form a **lift setting**—degree-$r$ squarefree polynomials with at least one primitive label above each level prime and no twisted label vanishing at $1$.
-2. **Separated Hodge–Tate jump windows (`IsMainSummandWeights`):** At every complex embedding $\sigma$ of $E$ (with CM-type sign $\varepsilon = \pm 1$), each Hodge–Tate jump $u$ falls either in a narrow low band $\Delta/4 \le |u| \le 2m\Delta$ or inside a high **Hodge–Tate jump window** within distance $t$ of $-\varepsilon w_j$, with at most $rm/k$ small jumps and at most $r$ negative jumps across any conjugate pair $\{\sigma, \bar\sigma\}$.
+To keep local $p$-adic lifting losses small later, every main summand must satisfy two structural constraints:
+1. **Admissible local labels:** at the chosen places above the two level primes $p_0, p_1$, the local polynomial labels form a **lift setting** — degree-$r$ squarefree polynomials with at least one primitive label above each level prime and no twisted label vanishing at $1$.
+2. **Separated Hodge–Tate jump windows:** at every complex embedding $\sigma$ of $E$ (with CM-type sign $\varepsilon = \pm 1$), each Hodge–Tate jump $u$ falls either in a narrow low band $\Delta/4 \le |u| \le 2m\Delta$ or inside a high **Hodge–Tate jump window** within distance $t$ of $-\varepsilon w_j$, with at most $rm/k$ small jumps and at most $r$ negative jumps across any conjugate pair $\{\sigma, \bar\sigma\}$.
 
 ### Limits of the intuition
 
-Treating the **lift trace decomposition** as a ready-made direct-sum decomposition of matrices over the $\ell$-adic integers skips an important step. `RowsFromEigensystems.lean` establishes the identity first for Frobenius traces along the dense filter `mostFrobenii D.E` after scaling by `normalizingAvatar V`, and verifies that $T$ satisfies `IsMainSummandLike` (conjugate self-duality $T^c \cong T^\vee(1 - t)$, jump windows, large image, and controlled tame inertia above $p_0, p_1$). Separating the main block $T$ from the **inverse-cyclotomic string** on an integral lattice happens downstream in `FirstOrder/TraceRelations.lean` (`exists_blockDiagonal_lattice`).
+Treating the lift trace decomposition as a ready-made direct-sum decomposition of matrices over the $\ell$-adic integers skips an important step. The identity is established first for Frobenius traces along a dense set of unramified places, after scaling by the normalizing character, together with the structural properties of a main summand: conjugate self-duality $T^c \cong T^\vee(1 - t)$, separated jump windows, large image, and controlled tame inertia above $p_0, p_1$. Separating the main block $T$ from the inverse-cyclotomic string on an integral lattice happens downstream, when Ribet's method and non-degeneracy of the trace form assemble a common lattice.
 
 ## Level 2 — Undergrad Bridge
 

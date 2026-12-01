@@ -2,9 +2,9 @@
 slug: anticyclotomic-selmer-twisting
 term: anticyclotomic Selmer twisting
 aliases: ["divisible crystalline Selmer group", "twisting theorem", "Selmer datum", "Stickelberger system", "auxiliary twist modulus", "twist error"]
-inline_glimpse: "Choosing one finite-order anticyclotomic m-fold twist tau on auxiliary places Q so that all powers xi = tau^j (1 <= j <= m) simultaneously keep ramification, divisible crystalline Selmer lengths of finitely many main summands, and all ramified Hecke L-value ratio valuations within twistError l D = (4f + 3)r v_l(chosenGroupOrder) + 2^(-l)."
+inline_glimpse: "Choosing one anticyclotomic twist so that all its first m powers simultaneously keep auxiliary ramification, the obstruction-group lengths, and the L-value ratios below one explicit twist error."
 visual_ref: assets/stage07-main-summand-twisting-pipeline.svg
-where_analogy_breaks: "Thinking of anticyclotomic Selmer twisting as killing every Selmer group completely to zero is slightly too strong: local inertia at the chosen level primes p_0, p_1 leaves an irreducible floor bounded by (4f + 3) r v_l(D.chosenGroupOrder) (where chosenGroupOrder is the product over chosen places of |GL_{r*t}(k_w)|, not |GL_r|), plus an exponentially tiny tail 2^(-l), which is still tiny enough to be negligible when summed over all primes l."
+where_analogy_breaks: "Reading anticyclotomic Selmer twisting as killing every Selmer group completely to zero is slightly too strong: local inertia at the chosen level primes p_0, p_1 leaves an irreducible floor bounded by (4f + 3) r v_l(D.chosenGroupOrder) (where chosenGroupOrder is the product over chosen places of |GL_{r*t}(k_w)|, not |GL_r|), plus an exponentially tiny tail 2^(-l), which is still negligible when summed over all primes l."
 sources:
   - title: "Diophantine stability"
     citation: "B. Mazur & K. Rubin, Amer. J. Math. 140 (2018), 571–616."
@@ -15,6 +15,9 @@ sources:
   - title: "Non-vanishing modulo p of Hecke L-values"
     citation: "H. Hida, in Geometric Aspects of Dwork Theory, Vol. II, de Gruyter (2004), 735–784."
     kind: paper
+  - title: "Introduction to Cyclotomic Fields"
+    citation: "L. C. Washington, Graduate Texts in Mathematics 83, Springer, 1997."
+    kind: book
 lean_anchors:
   - 07_congruences/twisting_theorem.lean#New.Selmer.IsSmallTwist.isAuxTwist
   - 07_congruences/twisting_theorem.lean#New.Selmer.SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe
@@ -33,25 +36,21 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-For an untwisted theta lift, congruences between lifted forms and non-lifted forms can be large because the Galois cohomology group governing extensions between a {{concept:galois-main-summand|fixed Galois main summand}} $R$ and the trivial character might be arbitrarily long at some prime $\ell$. Yet in {{concept:regular-twist-family|a regular twist family}}, Stage 07 gets to *choose* a fresh {{term:regular-twist-family|m-fold twist}} $\tau$ separately for each prime $\ell$ and embedding $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$, as long as its first $m$ powers $\xi = \tau^j$ ($1 \le j \le m$) simultaneously control *both* the Galois extensions and all {{concept:hecke-l-value-ratio|ramified partial Hecke L-value ratios}}.
+**Twisting** here means multiplying a family of arithmetic objects — Galois representations and their $L$-values — by a well-chosen anticyclotomic character, using one power of it for each lift. The purpose is not decoration: a twist changes local behavior at the chosen primes, and with enough freedom in the choice it can make several bad quantities small at once.
 
-**Anticyclotomic Selmer twisting** (`New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe`) is the horizontal twisting engine that finds such a $\tau$. Given finitely many {{term:galois-main-summand|main summands}} $R_i$ (both the rank-$r$ descent-pair summands and the rank-$1$ main-pair summands), Stage 07 packages two families of arithmetic data at the bad places $S_0$ dividing $\ell p_0 p_1 N$:
+For an untwisted theta lift, congruences between lifted and non-lifted forms can be large, because the groups measuring how many Galois-compatible liftings exist (the **Selmer groups**) can have unstoppably long extensions between a {{concept:galois-main-summand|fixed Galois main summand}} and the trivial character at some prime $\ell$. But in {{concept:regular-twist-family|a regular twist family}}, Stage 07 is allowed to *choose* a fresh m-fold twist $\tau$ separately for each prime $\ell$ and embedding $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$, as long as its first $m$ powers $\xi = \tau^j$ ($1 \le j \le m$) simultaneously control three things:
 
-1. **A finite list of Selmer data (`SelmerDatum`):** Each **Selmer datum** fixes an integral lattice $T_i$ inside $R_i$ over a large coefficient ring $O$, unramified outside $\ell p_0 p_1$, equipped with crystalline local conditions above $\ell$ and a tame inertia generator $g_0$ at a chosen place $w_0 \nmid \ell$ acting by a scalar (`exists_selmerData_isTorsionLevel`).
-2. **A finite list of Stickelberger systems (`StickelbergerSystem`):** Using Stage 06's {{concept:carrier-form|three-exchange class-sum machinery}} (imported via `Selmer/ClassSums.lean`), each ramified critical pair $p = (\nu, z)$ is interpolated by an integral twist measure whose evaluations at tame twists produce a **Stickelberger system** of group-ring elements encoding the $\ell$-adic valuations of $p.\mathrm{ratio}(\xi, \pm 1)$.
+- **auxiliary ramification:** the twist is unramified above $\ell$ and its modulus avoids every bad place, with small total ramification;
+- **Selmer lengths:** every one of the finitely many {{term:galois-main-summand|main summands}}, after twisting, has short divisible Selmer group — the length of the lifting-obstruction group, measured with divisible coefficients;
+- **$L$-value ratios:** every {{concept:hecke-l-value-ratio|ramified partial Hecke L-value ratio}} $p.\mathrm{ratio}(\xi, \pm 1)$ stays barely divisible by $\ell$.
 
-Feeding both lists into the general horizontal **twisting theorem** (`Selmer/GeneralTheorem.lean`) chooses an **auxiliary twist modulus** $Q$—a finite set of prime-norm places disjoint from $\bar Q$ and from $S_0$—and an $m$-fold anticyclotomic character $\tau$ ramified on $Q$ so that every power $\xi = \tau^j$ ($1 \le j \le m$, with Galois avatar $\psi = \xi.\mathrm{invAvatar}$) satisfies three simultaneous bounds controlled by a single explicit **twist error**:
-
+How is the choice made? Stage 07 packages the finitely many summands as **Selmer data** (lattices with local conditions above $\ell$) and, using Stage 06's {{concept:carrier-form|three-exchange class-sum machinery}}, builds **Stickelberger systems** — integral measures that interpolate the $L$-value ratios. A horizontal twisting theorem then returns one m-fold twist satisfying all three requirements simultaneously, with a single explicit **twist error**
 $$e'_\ell \;=\; \mathrm{twistError}(\ell, D) \;=\; (4f + 3)\,r\,v_\ell(D.\mathrm{chosenGroupOrder}) + 2^{-\ell}.$$
-
-Specifically:
-- **Small auxiliary ramification (`IsAuxTwist`):** $\psi$ is trivial above $\ell$, its **auxiliary twist modulus** $Q$ avoids all bad places, and $\sum_{w \in Q} v_\ell(\psi(\gamma_w) - 1) \le e'_\ell$.
-- **Short divisible crystalline Selmer groups (`HasDivisibleSelmerLengthLe`):** For every $R_i$, there is an inertial element $\gamma$ away from $\ell$ acting by a scalar $\zeta$ ($\zeta - 1$ a unit) such that over every large coefficient ring $O$, the **divisible crystalline Selmer group** of $\psi R_i$—cocycles valued in $\mathrm{Frac}(O)/O$, unramified outside $\ell p_0 p_1 Q \bar Q$, crystalline above $\ell$, and vanishing at $\gamma$—has normalized length at most $e'_\ell$.
-- **Small $L$-value ratio valuations:** For every ramified pair $p$ and sign $s = \pm 1$, $v_\ell(\iota_\ell(p.\mathrm{ratio}(\xi, s))) \le e'_\ell$, so its inverse has $\ell$-adic norm at most $\ell^{e'_\ell}$, directly feeding `HasSmallRatios` in {{concept:arithmetic-height|global arithmetic height}} $\le x_1$.
+That error is the entire obstruction: it feeds the small-ratio hypothesis through the {{concept:arithmetic-height|global arithmetic height}} of the inverse ratios, and its sum over all primes is negligible.
 
 ### Limits of the intuition
 
-Calling this "killing the Selmer group by twisting" overstates what is proved and obscures where the **twist error** comes from. The constant $c = (4f + 3) r v_\ell(D.\mathrm{chosenGroupOrder})$ is *not* zero at primes $\ell$ dividing $D.\mathrm{chosenGroupOrder}$—the product over chosen places above $p_0, p_1$ of $|\mathrm{GL}_{r\cdot t}(k_w)|$ (note the rank $r \cdot t$, not merely $r$). Those finitely many primes contribute a nonzero floor $c$, plus $2^{-\ell}$ from the general twisting approximation, yet $\sum_\ell e'_\ell \log \ell \le D.x^{999} \le D.x_1$ stays overwhelmingly negligible inside Stage 07's final budget.
+Calling this "killing the Selmer group by twisting" overstates what is proved and obscures where the twist error comes from. The constant $c = (4f + 3) r v_\ell(D.\mathrm{chosenGroupOrder})$ is *not* zero at primes $\ell$ dividing $D.\mathrm{chosenGroupOrder}$ — the product over chosen places above $p_0, p_1$ of $|\mathrm{GL}_{r\cdot t}(k_w)|$ (note the rank $r \cdot t$, not merely $r$). Those finitely many primes contribute a nonzero floor $c$, plus $2^{-\ell}$ from the general twisting approximation, yet $\sum_\ell e'_\ell \log \ell \le D.x^{999} \le D.x_1$ stays overwhelmingly negligible inside Stage 07's final budget.
 
 ## Level 2 — Undergrad Bridge
 
