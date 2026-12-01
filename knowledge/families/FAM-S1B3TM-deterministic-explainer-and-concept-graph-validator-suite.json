@@ -5,7 +5,7 @@
     ],
     "justification": "End-to-end deterministic epistemic, Concept-First and SVG-legibility validation across local and CI runs requires pure finding/card models, shared plain-text LaTeX and concept_variants helpers, strict artifact schema checks, Concept Card and Lean-anchor verification, Level-1 jargon ordering, XML-parsed SVG asset validation and check-quality.sh CLI wiring to hold together."
   },
-  "guarantee": "Invoking rh-validate locally or through scripts/check-quality.sh deterministically enforces strict audit/DAG artifact schemas, sourced Concept Cards with resolved Lean skeleton anchors and optional visuals, plain-text LaTeX hygiene on card attributes and term display overrides, zero cross-card concept-variant collisions via one shared concept_variants helper, all-level directive resolution, Level-1 concept-first jargon order, and XML-parsed SVG asset quality (viewBox, title/desc, unique IDs, 10.5px authored font floor, and stale-checked temporary 15-file Stage 03-07 allowlist) strictly under <memory>/docs/{concepts,stages,assets}/ while leaving AR onboarding/ untouched and reporting canonically sorted diagnostics.",
+  "guarantee": "Invoking rh-validate locally or through scripts/check-quality.sh deterministically enforces strict audit/DAG artifact schemas, sourced Concept Cards with resolved Lean skeleton anchors and optional visuals, plain-text LaTeX hygiene on card attributes and term display overrides, zero cross-card concept-variant collisions via one shared concept_variants helper, all-level directive resolution, Level-1 concept-first jargon order, and XML-parsed SVG asset quality (viewBox, title/desc, unique IDs, 10.5px authored font floor, and stale-checked temporary 6-file Stage 06-07 allowlist) strictly under <memory>/docs/{concepts,stages,assets}/ while leaving AR onboarding/ untouched and reporting canonically sorted diagnostics.",
   "id": "FAM-S1B3TM",
   "members": [
     "INV-9NDAGK",
@@ -13,9 +13,9 @@
     "INV-D1FB14",
     "INV-EWYG1N",
     "INV-H9CTX9",
+    "INV-QDCDJD",
     "INV-T2XTNN",
-    "INV-ZN8F2W",
-    "INV-QDCDJD"
+    "INV-ZN8F2W"
   ],
   "origin": {
     "handoff": {
@@ -25,21 +25,21 @@
     "leaf": "04",
     "task": "261123-RH"
   },
-  "revision": 3,
+  "revision": 4,
   "routes": [
     "."
   ],
   "schema": "ar-family/v1",
   "title": "Deterministic explainer, Concept Card and artifact schema validator suite",
   "writer": {
-    "at": "2026-12-01T18:40:17+01:00",
+    "at": "2026-12-01T21:01:44+01:00",
     "by": "agent",
     "effort": "high",
     "harness": "antigravity-acp",
-    "leaf": "14a",
+    "leaf": "14b1",
     "model": "gemini-4-neon-high",
     "role": "curator",
-    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+    "seat": "2b6b1629-1fd3-44dd-a706-a8b658b39232",
     "task": "261126-EXP"
   }
 }

@@ -3,7 +3,7 @@
   "proves": [
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
         "locator": {
           "kind": "symbol",
@@ -20,7 +20,7 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
         "locator": {
           "kind": "symbol",
@@ -37,24 +37,7 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
-        "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
-        "locator": {
-          "kind": "symbol",
-          "name": "test_live_corpus_without_allowlisted_files_reports_all_missing"
-        }
-      },
-      "facet": "Verifies a live corpus carrying _LIVE_CORPUS_MARKER reports all fifteen missing allowlist keys as svg-allowlist-stale.",
-      "id": "PRF-9JK64F",
-      "invariant": "INV-QDCDJD",
-      "origin": {
-        "handoffEntry": "RH-R20a@v1 R4.1",
-        "leaf": "14a"
-      }
-    },
-    {
-      "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
         "locator": {
           "kind": "symbol",
@@ -71,8 +54,8 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
-        "content": "sha256:a79b482dafdf2964caf7cef46d9bbd8714d1c801380dec0e9837c4a190b5da70",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+        "content": "sha256:6ba3246d08caffe4ba47d5ea6e7e09e37b843979518b6a42befbaa9c8adcd32e",
         "locator": {
           "kind": "symbol",
           "name": "test_allowlist_matches_exact_asset_key_not_basename"
@@ -88,7 +71,24 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+        "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_corpus_without_allowlisted_files_reports_all_missing"
+        }
+      },
+      "facet": "Verifies a live corpus carrying _LIVE_CORPUS_MARKER reports all six missing Stage 06-07 allowlist keys as svg-allowlist-stale.",
+      "id": "PRF-JM0RC5",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "14b1-update-inv-qdcdjd",
+        "leaf": "14b1"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:1091a18f45f62ccd1887d9d00e5de7285173a5d5a1e794382d32c0129de8232d",
         "locator": {
           "kind": "symbol",
@@ -105,7 +105,7 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
         "locator": {
           "kind": "symbol",
@@ -122,7 +122,24 @@
     },
     {
       "anchor": {
-        "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+        "content": "sha256:9ac793992a204c16c90f177e9eae918229cc9cbd8e02300b060c555841c5560a",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_floor_constant_matches_requirement"
+        }
+      },
+      "facet": "Verifies MINIMUM_FONT_SIZE (10.5), DEFAULT_FONT_SIZE (16.0), and the exact six-entry Stage 06-07 SVG_ALLOWLIST cardinality.",
+      "id": "PRF-SQ15BD",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "14b1-update-inv-qdcdjd",
+        "leaf": "14b1"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
         "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
         "locator": {
           "kind": "symbol",
@@ -145,7 +162,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:43bb1cec60e31318367207bef445f69b434ada920e6cd8970dfa18799f8df7f3",
             "locator": {
               "kind": "symbol",
@@ -156,7 +173,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:34a4efbb7b53f79fdb765a00e8399949e36115970e6d8c7be97acfb32b927649",
             "locator": {
               "kind": "symbol",
@@ -167,7 +184,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:e8556784a88721dbe5a7cc667ef526f8b1038a19be0e46baad72c1d5e3ecee0c",
             "locator": {
               "kind": "symbol",
@@ -178,7 +195,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:952c9ab354b4810d3d5bc0450ee861a23cfcde50088fec0e2e7d5e6cacf22ee1",
             "locator": {
               "kind": "symbol",
@@ -189,7 +206,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:14620a86994717af700c2a6e09fbcab33eff526dd8526e8813ffe4d54498514c",
             "locator": {
               "kind": "symbol",
@@ -200,7 +217,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:3384b52ea66aae2a502c1e4f81dc0e9be8def4bbd542f658d7e770748ebdc6de",
             "locator": {
               "kind": "symbol",
@@ -216,7 +233,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:5c874966fe697927f77a71f3be6256b8a053f5fb6148fe5f5a84cc3c2a048381",
             "locator": {
               "kind": "symbol",
@@ -227,7 +244,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:34da1141a7fbd2aba5fb05cc64b5ed6d2a954581f3823d061981db03ba1b0f16",
             "locator": {
               "kind": "symbol",
@@ -239,12 +256,12 @@
       ]
     },
     "3": {
-      "note": "Verifies exact `assets/<file>.svg` allowlist matching, hard `svg-allowlist-stale` findings for passing or missing live-corpus entries, synthetic-fixture silence without `_LIVE_CORPUS_MARKER`, and pinned floor/default/allowlist counts.",
+      "note": "Verifies exact `assets/<file>.svg` allowlist matching, hard `svg-allowlist-stale` findings for passing or missing live-corpus entries, synthetic-fixture silence without `_LIVE_CORPUS_MARKER`, and pinned floor/default/6-entry Stage 06-07 allowlist counts.",
       "targets": [
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
-            "content": "sha256:a79b482dafdf2964caf7cef46d9bbd8714d1c801380dec0e9837c4a190b5da70",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:6ba3246d08caffe4ba47d5ea6e7e09e37b843979518b6a42befbaa9c8adcd32e",
             "locator": {
               "kind": "symbol",
               "name": "test_allowlist_matches_exact_asset_key_not_basename"
@@ -254,7 +271,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:1091a18f45f62ccd1887d9d00e5de7285173a5d5a1e794382d32c0129de8232d",
             "locator": {
               "kind": "symbol",
@@ -265,7 +282,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:67adee146b3780953f53c05bc3650dd00762cd8b7a230e4c0e1a595f71367fa3",
             "locator": {
               "kind": "symbol",
@@ -276,7 +293,7 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
             "content": "sha256:2b1ed76a5cb2198acfc707f126453224ed69a8bfeead84dfaff4a76640ed1995",
             "locator": {
               "kind": "symbol",
@@ -287,8 +304,8 @@
         },
         {
           "anchor": {
-            "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
-            "content": "sha256:87ec3a23b3d708ba0e8691e9cbaca7b3c67e93a0d44e979524ff355589bfbe75",
+            "blob": "96f89de23ab0b5612a2aac1aef70b89f2d765b26",
+            "content": "sha256:9ac793992a204c16c90f177e9eae918229cc9cbd8e02300b060c555841c5560a",
             "locator": {
               "kind": "symbol",
               "name": "test_floor_constant_matches_requirement"
