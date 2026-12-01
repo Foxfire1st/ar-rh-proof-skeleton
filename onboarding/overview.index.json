@@ -12,6 +12,8 @@
   "coveredFiles": [
     ".github/workflows/quality.yml",
     ".gitignore",
+    ".impeccable/config.json",
+    "DESIGN.md",
     "README.md",
     "audit/README.md",
     "audit/provenance.json",
@@ -101,6 +103,7 @@
     "src/rh_pipeline/validate/file_size.py",
     "src/rh_pipeline/validate/jargon.py",
     "src/rh_pipeline/validate/schemas.py",
+    "src/rh_pipeline/validate/svg.py",
     "tests/unit/test_audit_cli.py",
     "tests/unit/test_audit_provenance.py",
     "tests/unit/test_audit_static_scan.py",
@@ -108,6 +111,7 @@
     "tests/unit/test_concept_corpus_alignment.py",
     "tests/unit/test_extract_cli.py",
     "tests/unit/test_file_size_gate.py",
+    "tests/unit/test_impeccable_setup.py",
     "tests/unit/test_lean_parser.py",
     "tests/unit/test_markdown_mask.py",
     "tests/unit/test_post_13b_corpus_invariants.py",
@@ -118,11 +122,12 @@
     "tests/unit/test_validate_cli.py",
     "tests/unit/test_validate_concepts.py",
     "tests/unit/test_validate_jargon.py",
-    "tests/unit/test_validate_schemas.py"
+    "tests/unit/test_validate_schemas.py",
+    "tests/unit/test_validate_svg.py"
   ],
   "coverageCounts": {
-    "sourceFilesInScope": 97,
-    "fileSidecars": 109,
+    "sourceFilesInScope": 98,
+    "fileSidecars": 114,
     "childRoutes": 0
   },
   "routingTerms": [
@@ -166,6 +171,7 @@
     "denominator",
     "denominator_bound",
     "derivatives",
+    "design",
     "determinant",
     "divisibility",
     "divisor",
@@ -202,10 +208,9 @@
     "height",
     "heights",
     "identity",
+    "impeccable",
     "import",
-    "import_projection",
-    "index",
-    "inequality"
+    "import_projection"
   ],
   "hotPath": {
     "summary": "",
@@ -213,6 +218,9 @@
       "github/workflows",
       "github/workflows/quality.yml",
       "gitignore",
+      "impeccable",
+      "impeccable/config.json",
+      "DESIGN.md",
       "README.md",
       "audit",
       "audit/README.md",
@@ -230,15 +238,16 @@
       "site/docs/.vitepress/config.mts",
       "site/docs/.vitepress/theme/components",
       "site/docs/.vitepress/theme/components/ConceptHover.vue",
-      "site/docs/.vitepress/theme/components/ConceptReveal.vue",
-      "site/docs/.vitepress/theme/components/VerificationBanner.vue",
-      "site/docs/.vitepress/theme/components/ZoomTabs.vue",
-      "site/docs/.vitepress/theme"
+      "site/docs/.vitepress/theme/components/ConceptReveal.vue"
     ],
     "anchorHints": [
       "quality.yml",
       "quality",
       "gitignore",
+      "config.json",
+      "config",
+      "DESIGN.md",
+      "DESIGN",
       "README.md",
       "README",
       "provenance.json",
@@ -256,7 +265,6 @@
       "check-quality.sh",
       "check-quality",
       "config.mts",
-      "config",
       "ConceptHover.vue",
       "ConceptHover",
       "ConceptReveal.vue",
@@ -280,10 +288,7 @@
       "statements.lean",
       "statements",
       "criterion.lean",
-      "criterion",
-      "main_inequality.lean",
-      "main_inequality",
-      "new_main.lean"
+      "criterion"
     ]
   },
   "fallback": {

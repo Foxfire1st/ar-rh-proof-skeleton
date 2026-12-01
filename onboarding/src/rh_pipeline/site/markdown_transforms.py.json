@@ -3,8 +3,8 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
-        "content": "sha256:e57ca95d834fecce764b6a2a9e7714a08b458b8efd68404d117de54218345551",
+        "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+        "content": "sha256:e02d563467036c452d37264c908ef0c156fa4f83b48c13eec68d62c96b2b4411",
         "locator": {
           "kind": "symbol",
           "name": "expand_concept_directives"
@@ -21,7 +21,7 @@
     },
     {
       "anchor": {
-        "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+        "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
         "content": "sha256:a086390200f04757d726ca5e6dc4dd26c12d3be2589881ef9e6c0712ab56e41b",
         "locator": {
           "kind": "symbol",
@@ -39,8 +39,8 @@
     },
     {
       "anchor": {
-        "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
-        "content": "sha256:e57ca95d834fecce764b6a2a9e7714a08b458b8efd68404d117de54218345551",
+        "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+        "content": "sha256:e02d563467036c452d37264c908ef0c156fa4f83b48c13eec68d62c96b2b4411",
         "locator": {
           "kind": "symbol",
           "name": "expand_concept_directives"
@@ -57,7 +57,7 @@
     },
     {
       "anchor": {
-        "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+        "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
         "content": "sha256:8c4944034441b70e3d838a3723540659f3013d4fe8c2e664a31a4a54071c3b9b",
         "locator": {
           "kind": "symbol",
@@ -72,6 +72,24 @@
       },
       "rationale": "Emits the static script-off and print fallback glossary listing canonical inline_glimpse definitions for all referenced concepts on a page.",
       "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+        "content": "sha256:7d6b1b0ad23272b3e6a4cb99049c6d7009b9f70380e71311092601fff2c42729",
+        "locator": {
+          "kind": "symbol",
+          "name": "_render_concept_hover"
+        }
+      },
+      "id": "RLZ-X6MZ88",
+      "invariant": "INV-AWJRQ7",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.3",
+        "leaf": "14a"
+      },
+      "rationale": "_render_concept_hover forwards the resolved alt into the ConceptHover visual-alt prop, so inline term popovers and standalone cards share one alt resolution instead of two divergent strings.",
+      "role": "propagation-persistence"
     }
   ],
   "references": {
@@ -80,7 +98,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
             "content": "sha256:ad251c1d325b567c669c02ece44b4f04eb226536c2227f0c1d041f06072d8666",
             "locator": {
               "kind": "symbol",
@@ -92,15 +110,26 @@
       ]
     },
     "2": {
-      "note": "`expand_concept_directives` expands `{{concept:...}}` and `{{term:...}}` outside code and math into HTML-escaped `<ConceptReveal>` and `<ConceptHover />` tags while returning deduplicated first-seen slugs and failing closed on malformed or unknown tags.",
+      "note": "`expand_concept_directives` and `_render_concept_hover` expand `{{concept:...}}` and `{{term:...}}` outside code and math into HTML-escaped `<ConceptReveal>` and `<ConceptHover />` tags (threading `card.visual_alt` > `concept_alts` > generic fallback into `visual-alt`), returning deduplicated first-seen slugs and failing closed on malformed or unknown tags.",
       "targets": [
         {
           "anchor": {
-            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
-            "content": "sha256:e57ca95d834fecce764b6a2a9e7714a08b458b8efd68404d117de54218345551",
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+            "content": "sha256:e02d563467036c452d37264c908ef0c156fa4f83b48c13eec68d62c96b2b4411",
             "locator": {
               "kind": "symbol",
               "name": "expand_concept_directives"
+            }
+          },
+          "kind": "code"
+        },
+        {
+          "anchor": {
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+            "content": "sha256:7d6b1b0ad23272b3e6a4cb99049c6d7009b9f70380e71311092601fff2c42729",
+            "locator": {
+              "kind": "symbol",
+              "name": "_render_concept_hover"
             }
           },
           "kind": "code"
@@ -112,7 +141,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
             "content": "sha256:a086390200f04757d726ca5e6dc4dd26c12d3be2589881ef9e6c0712ab56e41b",
             "locator": {
               "kind": "symbol",
@@ -128,7 +157,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
             "content": "sha256:8c4944034441b70e3d838a3723540659f3013d4fe8c2e664a31a4a54071c3b9b",
             "locator": {
               "kind": "symbol",

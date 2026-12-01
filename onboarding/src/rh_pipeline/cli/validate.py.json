@@ -3,7 +3,7 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+        "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
         "content": "sha256:f9b5409424744947d9726e22944421c34d64403b8a1e350f42d72003d29ce75c",
         "locator": {
           "kind": "symbol",
@@ -21,8 +21,26 @@
     },
     {
       "anchor": {
-        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
-        "content": "sha256:7006989037e7468ab2f22fca79f74a0f85df858e824fdd446413e4e962c66174",
+        "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+        "content": "sha256:69dc62ddf48edd97129ab393d5d20e4282752dc1f15c51e8065676f25ea565f3",
+        "locator": {
+          "kind": "symbol",
+          "name": "run_memory_checks"
+        }
+      },
+      "id": "RLZ-F2NTRX",
+      "invariant": "INV-QDCDJD",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R4.1",
+        "leaf": "14a"
+      },
+      "rationale": "run_memory_checks appends the SVG gate findings to rh-validate output on both the concept-corpus and no-concept paths, so the CLI cannot silently skip the gate.",
+      "role": "enforcement"
+    },
+    {
+      "anchor": {
+        "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+        "content": "sha256:d02a1bca847dd9bf8fb420589d48732bfe50ee611d6b16c8a60cf5ce0aa0d53f",
         "locator": {
           "kind": "symbol",
           "name": "_run_memory_checks"
@@ -39,7 +57,7 @@
     },
     {
       "anchor": {
-        "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+        "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
         "content": "sha256:69dc62ddf48edd97129ab393d5d20e4282752dc1f15c51e8065676f25ea565f3",
         "locator": {
           "kind": "symbol",
@@ -62,7 +80,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+            "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
             "content": "sha256:f9b5409424744947d9726e22944421c34d64403b8a1e350f42d72003d29ce75c",
             "locator": {
               "kind": "symbol",
@@ -74,12 +92,12 @@
       ]
     },
     "2": {
-      "note": "`_run_memory_checks` handles omitted, missing, unpopulated and populated memory roots with explicit INFO notes, strict `docs/` scoping and clean short-circuiting on `concept-term-collision` before jargon matching.",
+      "note": "`_run_memory_checks` handles omitted, missing, unpopulated and populated memory roots with explicit INFO notes, runs `validate_svg_assets(docs_root)` across all valid-memory branches, enforces strict `docs/` scoping and short-circuits cleanly on `concept-term-collision` before jargon matching.",
       "targets": [
         {
           "anchor": {
-            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
-            "content": "sha256:7006989037e7468ab2f22fca79f74a0f85df858e824fdd446413e4e962c66174",
+            "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+            "content": "sha256:d02a1bca847dd9bf8fb420589d48732bfe50ee611d6b16c8a60cf5ce0aa0d53f",
             "locator": {
               "kind": "symbol",
               "name": "_run_memory_checks"
@@ -94,7 +112,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+            "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
             "content": "sha256:69dc62ddf48edd97129ab393d5d20e4282752dc1f15c51e8065676f25ea565f3",
             "locator": {
               "kind": "symbol",

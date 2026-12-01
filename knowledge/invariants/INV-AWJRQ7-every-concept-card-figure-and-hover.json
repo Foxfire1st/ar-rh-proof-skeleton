@@ -1,0 +1,46 @@
+{
+  "admission": {
+    "criteria": [
+      "spans_locations",
+      "guarded_by_test",
+      "family_guarantee"
+    ],
+    "justification": "Spans ConceptCard in models/concepts.py, resolve_visual_alt in site/renderers.py, and _render_concept_hover in site/markdown_transforms.py, is guarded by test_svg_titles_and_visual_alt_thread_into_figures_and_hovers, and prevents standalone figures and inline popovers from emitting divergent alt text."
+  },
+  "applicability": "Alt-text resolution for Concept Card figures and inline <ConceptHover> popovers across models/concepts.py, site/compiler.py, site/renderers.py, and site/markdown_transforms.py.",
+  "conditions": [
+    "ConceptCard accepts optional visual_alt: str | None = None and rejects empty or whitespace-only values when provided; parse_concept_card parses visual_alt via _parse_optional_str.",
+    "compiler._asset_titles extracts each SVG's <title> via extract_svg_title, renderers.resolve_visual_alt resolves card.visual_alt > asset_titles[visual_ref] > 'Diagram illustrating {card.term}', and both _render_concept_figure and markdown_transforms._render_concept_hover emit that resolved string."
+  ],
+  "exclusions": [
+    "Concept Cards with visual_ref = None emit neither a figure nor ConceptHover visual-src/visual-alt attributes."
+  ],
+  "id": "INV-AWJRQ7",
+  "origin": {
+    "handoff": {
+      "evidence": [
+        "role-reports/worker/455233e3-4c15-4ed4-8a71-8e5118a3bf35/expanded-evidence-attempt-1.md#rh-r20av1-r13--concept-alt-text"
+      ],
+      "path": "14a-knowledge-handoff.json"
+    },
+    "handoffEntry": "RH-R20a@v1 R1.3",
+    "leaf": "14a",
+    "task": "261126-EXP"
+  },
+  "revision": 1,
+  "schema": "ar-invariant/v1",
+  "statement": "Every Concept Card figure and hover popover carries meaningful alt text resolved from an explicit visual_alt frontmatter value, then the referenced SVG's own title, then a generic Diagram illustrating fallback, and the optional field is validated as non-empty when present.",
+  "supersedes": [],
+  "title": "Shared visual_alt and SVG title alt-text resolution for figures and hovers",
+  "writer": {
+    "at": "2026-12-01T18:40:17+01:00",
+    "by": "agent",
+    "effort": "high",
+    "harness": "antigravity-acp",
+    "leaf": "14a",
+    "model": "gemini-4-neon-high",
+    "role": "curator",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+    "task": "261126-EXP"
+  }
+}

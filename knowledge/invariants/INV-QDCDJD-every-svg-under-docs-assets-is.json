@@ -1,0 +1,47 @@
+{
+  "admission": {
+    "criteria": [
+      "spans_locations",
+      "guarded_by_test",
+      "family_guarantee"
+    ],
+    "justification": "Realized across src/rh_pipeline/validate/svg.py, src/rh_pipeline/cli/validate.py, and src/rh_pipeline/site/compiler.py, guarded by unit tests in tests/unit/test_validate_svg.py and tests/unit/test_site_compiler.py, and required to extend FAM-S1B3TM's validation guarantee over docs/assets/*.svg."
+  },
+  "applicability": "XML parsing and quality validation of <memory>/docs/assets/**/*.svg in src/rh_pipeline/validate/svg.py, enforced by both rh-validate (src/rh_pipeline/cli/validate.py) and rh-build-site (src/rh_pipeline/site/compiler.py).",
+  "conditions": [
+    "parse_svg parses namespaced or un-namespaced XML with an <svg> root, requiring a finite positive four-number viewBox, non-empty direct-child <title> and <desc>, and unique element id attributes.",
+    "_resolve_text_sizes resolves effective authored font-size on every <text> and <tspan> via inline style > font-size attribute > <style> .class/tag.class/tag rules > ancestor inheritance > 16.0px DEFAULT_FONT_SIZE, enforcing MINIMUM_FONT_SIZE = 10.5px on all SVGs outside SVG_ALLOWLIST.",
+    "SVG_ALLOWLIST holds fifteen exact docs-relative assets/<filename>.svg keys (never basenames) for dense Stage 03-07 figures (temporary allowlist expiring in Leaves 14b1-14b2); validate_svg_assets emits hard svg-allowlist-stale findings whenever an allowlisted entry meets 10.5px or is missing from a live corpus carrying _LIVE_CORPUS_MARKER (assets/proof-architecture-8-pillars.svg), and both rh-validate and compile_site fail closed on any finding."
+  ],
+  "exclusions": [
+    "Synthetic fixtures lacking _LIVE_CORPUS_MARKER do not emit missing-entry stale findings for absent allowlisted keys; SVGs without <text> or <tspan> skip font-size checks; only numeric/px font-size values and simple .class/tag.class/tag selectors are evaluated."
+  ],
+  "id": "INV-QDCDJD",
+  "origin": {
+    "handoff": {
+      "evidence": [
+        "role-reports/worker/455233e3-4c15-4ed4-8a71-8e5118a3bf35/expanded-evidence-attempt-1.md#rh-r20av1-r41--xml-svg-gate"
+      ],
+      "path": "14a-knowledge-handoff.json"
+    },
+    "handoffEntry": "RH-R20a@v1 R4.1",
+    "leaf": "14a",
+    "task": "261126-EXP"
+  },
+  "revision": 1,
+  "schema": "ar-invariant/v1",
+  "statement": "Every SVG under docs/assets is parsed as XML and must carry a finite positive viewBox, non-empty title and desc, unique ids, and an effective authored font size of at least 10.5px on every text and tspan node, except for the fifteen exact asset keys in the temporary Stage 03-07 allowlist whose entries also fail when stale.",
+  "supersedes": [],
+  "title": "XML-parsed SVG quality gate and stale-checked temporary allowlist",
+  "writer": {
+    "at": "2026-12-01T18:40:17+01:00",
+    "by": "agent",
+    "effort": "high",
+    "harness": "antigravity-acp",
+    "leaf": "14a",
+    "model": "gemini-4-neon-high",
+    "role": "curator",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+    "task": "261126-EXP"
+  }
+}

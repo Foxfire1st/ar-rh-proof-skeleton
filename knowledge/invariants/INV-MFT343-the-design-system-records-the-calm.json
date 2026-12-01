@@ -1,0 +1,46 @@
+{
+  "admission": {
+    "criteria": [
+      "spans_locations",
+      "guarded_by_test",
+      "family_guarantee"
+    ],
+    "justification": "Spans DESIGN.md and site/docs/.vitepress/theme/tokens.css, is guarded by tests/unit/test_impeccable_setup.py, and prevents design-doc drift, repeated left accent bars, and narrow-viewport diagram shrinking."
+  },
+  "applicability": "Visual design specification in DESIGN.md paired with VitePress light-monograph CSS rules in site/docs/.vitepress/theme/tokens.css.",
+  "conditions": [
+    "DESIGN.md records resolved archival-monograph tokens (never raw --rh-* CSS variable names) matching tokens.css on 64ch prose / 50ch code-interleaved list measure, 0.72em-0.76rem uppercase labels, 960px sidebar drawer / 640px mobile breakpoints, and 999px pill radius reserved for the ConceptHover trigger.",
+    "tokens.css styles callouts and figures with quiet 1px borders and tinted surfaces (no thick one-sided accent bars), normalizes clipped mjx-assistive-mml for DOM audits, and at <=640px wraps figures and asset paragraphs in overflow-x: auto frames with min-width: 52rem diagrams so authored type stays legible without page overflow."
+  ],
+  "exclusions": [
+    "Impeccable local hook state (.impeccable/config.local.json and .impeccable/hook.cache.json) stays gitignored; shared detector exceptions live in .impeccable/config.json."
+  ],
+  "id": "INV-MFT343",
+  "origin": {
+    "handoff": {
+      "evidence": [
+        "role-reports/worker/455233e3-4c15-4ed4-8a71-8e5118a3bf35/expanded-evidence-attempt-1.md#rh-r20av1-r51--design-token-cleanup"
+      ],
+      "path": "14a-knowledge-handoff.json"
+    },
+    "handoffEntry": "RH-R20a@v1 R5.1",
+    "leaf": "14a",
+    "task": "261126-EXP"
+  },
+  "revision": 1,
+  "schema": "ar-invariant/v1",
+  "statement": "The design system records the calm academic tokens in DESIGN.md and styles callouts with full borders or tinted surfaces rather than repeated left accent bars, with retina-scale diagram framing that scrolls inside its own container on narrow viewports instead of shrinking below legibility.",
+  "supersedes": [],
+  "title": "Archival-monograph DESIGN.md tokens, quiet borders and mobile diagram scroll",
+  "writer": {
+    "at": "2026-12-01T18:40:17+01:00",
+    "by": "agent",
+    "effort": "high",
+    "harness": "antigravity-acp",
+    "leaf": "14a",
+    "model": "gemini-4-neon-high",
+    "role": "curator",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+    "task": "261126-EXP"
+  }
+}

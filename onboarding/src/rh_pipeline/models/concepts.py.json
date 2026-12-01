@@ -3,7 +3,25 @@
   "realizes": [
     {
       "anchor": {
-        "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+        "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+        "content": "sha256:b0c83473b0f9b05d158eab64d8059483ba39fa7d42f9ff247829d5e9684733ed",
+        "locator": {
+          "kind": "symbol",
+          "name": "ConceptCard"
+        }
+      },
+      "id": "RLZ-23PM5R",
+      "invariant": "INV-AWJRQ7",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R1.3",
+        "leaf": "14a"
+      },
+      "rationale": "ConceptCard defines and validates the optional visual_alt field that is the first link in the alt fallback chain.",
+      "role": "support"
+    },
+    {
+      "anchor": {
+        "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
         "content": "sha256:ff16fa07fb0e311c5000f8f999194c0166ec52073d8f6df62b6cd15c52c7d5a6",
         "locator": {
           "kind": "symbol",
@@ -21,8 +39,8 @@
     },
     {
       "anchor": {
-        "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
-        "content": "sha256:780b49e111c132ba54b462cb134455d8c82a725199678bb1cfd5f9e3de01855a",
+        "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+        "content": "sha256:b0c83473b0f9b05d158eab64d8059483ba39fa7d42f9ff247829d5e9684733ed",
         "locator": {
           "kind": "symbol",
           "name": "ConceptCard"
@@ -39,8 +57,8 @@
     },
     {
       "anchor": {
-        "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
-        "content": "sha256:45f8305f5dfc4fd7c1258ea8fd7be3409590a6cf08dbcc40fd9c44a1e0edbd29",
+        "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+        "content": "sha256:8bf331be3caae6dbcb7428eb85174fe3518d789e0d5cfee89301de86549dcd2b",
         "locator": {
           "kind": "symbol",
           "name": "parse_concept_card"
@@ -57,7 +75,7 @@
     },
     {
       "anchor": {
-        "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+        "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
         "content": "sha256:5b85a51714cab15788b7b8b371793e8ded1eb85c4f39d9bd49b6abb5f883f958",
         "locator": {
           "kind": "symbol",
@@ -76,12 +94,12 @@
   ],
   "references": {
     "1": {
-      "note": "ConceptSource and ConceptCard enforce closed source kinds, strict slug regex, non-empty required text and safe docs-relative visual_ref invariants without filesystem I/O.",
+      "note": "`ConceptSource` and `ConceptCard` enforce closed source kinds, strict slug regex, non-empty required text, non-empty optional `visual_alt` when present, and safe docs-relative `visual_ref` invariants without filesystem I/O.",
       "targets": [
         {
           "anchor": {
-            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
-            "content": "sha256:780b49e111c132ba54b462cb134455d8c82a725199678bb1cfd5f9e3de01855a",
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+            "content": "sha256:b0c83473b0f9b05d158eab64d8059483ba39fa7d42f9ff247829d5e9684733ed",
             "locator": {
               "kind": "symbol",
               "name": "ConceptCard"
@@ -92,12 +110,12 @@
       ]
     },
     "2": {
-      "note": "parse_concept_card parses YAML frontmatter purely from text with exact required/optional keys, rejects YAML body_markdown and unknown keys, and returns exact body_line_offset.",
+      "note": "`parse_concept_card` parses YAML frontmatter purely from text with exact required/optional keys (including optional `visual_alt` via `_parse_optional_str`), rejects YAML `body_markdown` and unknown keys, and returns exact `body_line_offset`.",
       "targets": [
         {
           "anchor": {
-            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
-            "content": "sha256:45f8305f5dfc4fd7c1258ea8fd7be3409590a6cf08dbcc40fd9c44a1e0edbd29",
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+            "content": "sha256:8bf331be3caae6dbcb7428eb85174fe3518d789e0d5cfee89301de86549dcd2b",
             "locator": {
               "kind": "symbol",
               "name": "parse_concept_card"
@@ -112,7 +130,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
             "content": "sha256:ff16fa07fb0e311c5000f8f999194c0166ec52073d8f6df62b6cd15c52c7d5a6",
             "locator": {
               "kind": "symbol",
@@ -123,7 +141,7 @@
         },
         {
           "anchor": {
-            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
             "content": "sha256:5b85a51714cab15788b7b8b371793e8ded1eb85c4f39d9bd49b6abb5f883f958",
             "locator": {
               "kind": "symbol",

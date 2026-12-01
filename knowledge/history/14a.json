@@ -1,0 +1,1211 @@
+{
+  "closed": true,
+  "leaf": "14a",
+  "review": {
+    "handedOverBy": {
+      "at": "2026-12-01T19:16:18+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "14a",
+      "model": "gemini-4-neon-high",
+      "role": "curator",
+      "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+      "task": "261126-EXP"
+    },
+    "reviewer": {
+      "at": "2026-12-01T19:16:18+01:00",
+      "by": "agent",
+      "effort": "high",
+      "harness": "antigravity-acp",
+      "leaf": "14a",
+      "model": "gemini-4-neon-high",
+      "role": "reviewer",
+      "seat": "9f39ec91-75cb-4da9-83bd-f2959fc4b9db",
+      "task": "261126-EXP"
+    },
+    "round": 2,
+    "tree": "5da8b37046e75ce3eb66598e1a83ab4bade99e75",
+    "verdictRef": "notes/reports/reviewer/9f39ec91-75cb-4da9-83bd-f2959fc4b9db/14a-memory-review-verdict-round-1.md"
+  },
+  "rows": [
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-1ZZJ4D",
+      "items": [
+        "sha256:34f2833ecc16c39e95f15d656b592c99adf542b6b3123537063d03092e3d5114"
+      ],
+      "reason": "Internal _ExpandState.concept_alts dataclass field in src/rh_pipeline/site/markdown_transforms.py carrying resolved alts from expand_concept_directives to _render_concept_hover.",
+      "subject": "hunk:sha256:34f2833ecc16c39e95f15d656b592c99adf542b6b3123537063d03092e3d5114"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-30PY3H",
+      "items": [
+        "sha256:fd5b455a4621b61ab31fcddefa66a3c1f31bc8b551f2ad56e8d9eef070a6ef35"
+      ],
+      "reason": "Updated card and added citation [5] for test_vitepress_config_uses_path_keyed_multi_sidebar and updated test counts.",
+      "sources": [
+        {
+          "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+          "path": "tests/unit/test_concept_corpus_alignment.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_concept_corpus_alignment.py"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R20a",
+          "packet": "RH-R20a-v1-site-ux-navigation-and-stage00-02-svgs.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "clarify",
+      "id": "ROW-30Z2J5",
+      "items": [
+        "sha256:89e5585a39251d086c413d8ad332e606835f828fdeebf8b3fb37302c7d1ce43d"
+      ],
+      "reason": "Refreshed DEC-0XZ8V5 reconsider_on anchor on site/docs/.vitepress/config.mts to the Leaf 14a code candidate after confirming rejected alternative #1 (KaTeX + code-repo Pages) remains rejected; decision meaning unchanged.",
+      "revision": 12,
+      "subject": "DEC-0XZ8V5"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-3479E7",
+      "items": [
+        "sha256:c888d3a66023ca72be614db0eb0de00da82230eae0a5558845623d12df3e6fd8"
+      ],
+      "reason": "Updated card and citations [1]-[2] for optional visual_alt field validation on ConceptCard and _parse_optional_str in parse_concept_card.",
+      "sources": [
+        {
+          "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+          "path": "src/rh_pipeline/models/concepts.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/models/concepts.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-3HH9JY",
+      "items": [
+        "sha256:be2731020d79c483368fb6827fe3b4834954c4e0a262a6928b77fa6f0a5ed02d"
+      ],
+      "reason": "Stage-grouped render_concepts_index implementation in src/rh_pipeline/site/renderers.py invoked by _compile_all_outputs under the R1.1 invariant and documented in onboarding/src/rh_pipeline/site/renderers.py.md.",
+      "subject": "hunk:sha256:be2731020d79c483368fb6827fe3b4834954c4e0a262a6928b77fa6f0a5ed02d"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+            "content": "sha256:b0c83473b0f9b05d158eab64d8059483ba39fa7d42f9ff247829d5e9684733ed",
+            "locator": {
+              "kind": "symbol",
+              "name": "ConceptCard"
+            },
+            "path": "src/rh_pipeline/models/concepts.py"
+          },
+          "before": {
+            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+            "content": "sha256:780b49e111c132ba54b462cb134455d8c82a725199678bb1cfd5f9e3de01855a",
+            "locator": {
+              "kind": "symbol",
+              "name": "ConceptCard"
+            },
+            "path": "src/rh_pipeline/models/concepts.py"
+          },
+          "id": "RLZ-EX8W0V"
+        },
+        {
+          "after": {
+            "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+            "content": "sha256:8bf331be3caae6dbcb7428eb85174fe3518d789e0d5cfee89301de86549dcd2b",
+            "locator": {
+              "kind": "symbol",
+              "name": "parse_concept_card"
+            },
+            "path": "src/rh_pipeline/models/concepts.py"
+          },
+          "before": {
+            "blob": "c13eda67e7a575476cd70ef7ec58a0b66433c621",
+            "content": "sha256:45f8305f5dfc4fd7c1258ea8fd7be3409590a6cf08dbcc40fd9c44a1e0edbd29",
+            "locator": {
+              "kind": "symbol",
+              "name": "parse_concept_card"
+            },
+            "path": "src/rh_pipeline/models/concepts.py"
+          },
+          "id": "RLZ-YM72KP"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-3WVWPK",
+      "items": [
+        "sha256:907af58eabfbe3918a3a1803e3692dd78cbc574db49e818d3fa1b9a695594556"
+      ],
+      "reason": "Re-anchored RLZ-EX8W0V (ConceptCard) and RLZ-YM72KP (parse_concept_card) after adding optional visual_alt validation; pure zero-I/O YAML parsing with exact required/optional keys and canonical ValidationFinding formatting/sorting remain unchanged.",
+      "revision": 1,
+      "subject": "INV-D1FB14"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R20a",
+          "packet": "RH-R20a-v1-site-ux-navigation-and-stage00-02-svgs.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "covers": [
+        {
+          "after": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:3cd63e4ae0edc2423aee3c06550c31b6ec7605788efff1117907a68f22acade1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_landing_index_with_proof_journey"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": "absent",
+          "id": "PRF-MAQAB1"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "content": "sha256:526ac537b13604b3de8038d84f541901d7d9897306c4d90f1d13229ff79c10d9",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_landing_index_with_proof_journey"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-MMCSHN"
+        },
+        {
+          "after": {
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:298e6ac6b9e77715713c9459a887ff402608ebe7a50375efed959c1447aac0f2",
+            "locator": {
+              "kind": "symbol",
+              "name": "render_landing_index"
+            },
+            "path": "src/rh_pipeline/site/renderers.py"
+          },
+          "before": {
+            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "content": "sha256:4954cff86aa2322253bf5d7b75f17c569deaec20d71e832070b4a1b66c0f0e4c",
+            "locator": {
+              "kind": "symbol",
+              "name": "render_landing_index"
+            },
+            "path": "src/rh_pipeline/site/renderers.py"
+          },
+          "id": "RLZ-E0DAKQ"
+        },
+        {
+          "after": {
+            "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+            "content": "sha256:17421a93584e23adf98e2ddc43f43c23f443ca6ff9acdbbb6c6de862a934722b",
+            "locator": {
+              "kind": "symbol",
+              "name": "compile_site"
+            },
+            "path": "src/rh_pipeline/site/compiler.py"
+          },
+          "before": {
+            "blob": "05abfe23bc088375876fa4c5a4ba368a9e6522d3",
+            "content": "sha256:c1edcb8dea7221a1bcdfcbd0f3a9181b009a9fb10dd05b43c57cf7ef76f16d42",
+            "locator": {
+              "kind": "symbol",
+              "name": "compile_site"
+            },
+            "path": "src/rh_pipeline/site/compiler.py"
+          },
+          "id": "RLZ-GVGMY6"
+        },
+        {
+          "after": {
+            "blob": "0601754727434b413f091186074b9cc912754c34",
+            "content": "sha256:1184203767ef47dd46dcb3beee7b37639dfe327bb4701997edbdbb4923262bea",
+            "locator": {
+              "kind": "symbol",
+              "name": "render_concept_page"
+            },
+            "path": "src/rh_pipeline/site/renderers.py"
+          },
+          "before": {
+            "blob": "25cf65baf1f83c5ce8023fa2c8e03d5dc2899213",
+            "content": "sha256:61f79cfb2372902b7b84a85312abf25ea220ccc574c119e46efbb5b0315e98ea",
+            "locator": {
+              "kind": "symbol",
+              "name": "render_concept_page"
+            },
+            "path": "src/rh_pipeline/site/renderers.py"
+          },
+          "id": "RLZ-NBTAGN"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "strengthen",
+      "id": "ROW-44N4CE",
+      "items": [
+        "sha256:be6fee798112374c2792debb80f39464ccca12a28c9916fa978ea65f0266e3f1"
+      ],
+      "reason": "Strengthened INV-V207JN for Leaf 14a compiler and landing-index contract updates: compile_site now enforces validate_svg_assets before atomic writes, _compile_all_outputs rewrites index.md and concepts/index.md assets, render_landing_index conditionally embeds the flagship SVG and omits the removed Landmark Pages and full inline concept walls in favor of a compact Concept Index callout with Start here links, and replaced stale PRF-MMCSHN facet with PRF-MAQAB1.",
+      "revision": 4,
+      "subject": "INV-V207JN"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-59CB59",
+      "items": [
+        "sha256:0c437fe7f8e4678adfb71975ace807c38fc72bbffb61f5887a82a6c2bb8792a4"
+      ],
+      "reason": "Parameter wiring of concept_alts on private _compile_stage_pages and _compile_concept_pages in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:0c437fe7f8e4678adfb71975ace807c38fc72bbffb61f5887a82a6c2bb8792a4"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-5MDDQB",
+      "items": [
+        "sha256:1d9c5dd8a1c4937bcf01285f902e1231e17b697d7d52b8a7553fbfb50bce7ca9"
+      ],
+      "reason": "Private formatting helpers _ordered_stages and _render_concept_group in src/rh_pipeline/site/renderers.py supporting render_concepts_index.",
+      "subject": "hunk:sha256:1d9c5dd8a1c4937bcf01285f902e1231e17b697d7d52b8a7553fbfb50bce7ca9"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-5NJX9A",
+      "items": [
+        "sha256:95b339ca4c7a5db722a42796b3b65aa09d442f699ccd07b2d6b06ec870ed3377"
+      ],
+      "reason": "Added validate/svg.py, DESIGN.md, and .impeccable/config.json links and updated rh-validate and rh-build-site summaries and Evidence [6] to cover XML-parsed SVG asset validation.",
+      "sources": [
+        {
+          "blob": "3f2221da262be3cfa560032ca7dd9ba0adf2c595",
+          "path": ".gitignore"
+        },
+        {
+          "blob": "3f46e5e75280c2d07066e4a665b931e9dd0d5519",
+          "path": ".impeccable/config.json"
+        },
+        {
+          "blob": "92bfc642ec3bfadbbd554df8f331f600c8621a62",
+          "path": "DESIGN.md"
+        },
+        {
+          "blob": "d71c6e7ec75612d4fb4a8a68b3aed499a07dc1c5",
+          "path": "site/docs/.vitepress/config.mts"
+        },
+        {
+          "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+          "path": "site/docs/.vitepress/theme/tokens.css"
+        },
+        {
+          "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+          "path": "src/rh_pipeline/cli/validate.py"
+        },
+        {
+          "blob": "386d23dd13310120d233e79cd31ab201fff7fe22",
+          "path": "src/rh_pipeline/models/concepts.py"
+        },
+        {
+          "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+          "path": "src/rh_pipeline/site/compiler.py"
+        },
+        {
+          "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+          "path": "src/rh_pipeline/site/markdown_transforms.py"
+        },
+        {
+          "blob": "0601754727434b413f091186074b9cc912754c34",
+          "path": "src/rh_pipeline/site/renderers.py"
+        },
+        {
+          "blob": "3245f027419026c44a3fb41d3bd599063c375df0",
+          "path": "src/rh_pipeline/validate/svg.py"
+        },
+        {
+          "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+          "path": "tests/unit/test_concept_corpus_alignment.py"
+        },
+        {
+          "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+          "path": "tests/unit/test_impeccable_setup.py"
+        },
+        {
+          "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+          "path": "tests/unit/test_site_compiler.py"
+        },
+        {
+          "blob": "e942d9822bde877bcdd15421992d01cf0455ff5c",
+          "path": "tests/unit/test_validate_cli.py"
+        },
+        {
+          "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+          "path": "tests/unit/test_validate_svg.py"
+        }
+      ],
+      "subject": "onboarding:overview"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-5V6X7J",
+      "items": [
+        "sha256:13c25d19ec3a53a04acb35070545dad8b302f90a0b6dbc03239383ebe64c054b"
+      ],
+      "reason": "Parameter wiring on private _build_render_context in src/rh_pipeline/site/compiler.py forwarding asset_keys, asset_titles, and concept_first_stage.",
+      "subject": "hunk:sha256:13c25d19ec3a53a04acb35070545dad8b302f90a0b6dbc03239383ebe64c054b"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+            "content": "sha256:e02d563467036c452d37264c908ef0c156fa4f83b48c13eec68d62c96b2b4411",
+            "locator": {
+              "kind": "symbol",
+              "name": "expand_concept_directives"
+            },
+            "path": "src/rh_pipeline/site/markdown_transforms.py"
+          },
+          "before": {
+            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+            "content": "sha256:e57ca95d834fecce764b6a2a9e7714a08b458b8efd68404d117de54218345551",
+            "locator": {
+              "kind": "symbol",
+              "name": "expand_concept_directives"
+            },
+            "path": "src/rh_pipeline/site/markdown_transforms.py"
+          },
+          "id": "RLZ-PYF48D"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-5YVRHF",
+      "items": [
+        "sha256:ddf1ae83db1c34151d3057e8f519f2b7f37b18f340c5c3bab9fe83885ff78b26"
+      ],
+      "reason": "Re-anchored RLZ-PYF48D on expand_concept_directives after threading optional concept_alts into <ConceptHover visual-alt>; directive expansion, code/math exemptions, HTML escaping, and fail-closed SiteDirectiveError behavior remain unchanged.",
+      "revision": 1,
+      "subject": "INV-HK005W"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-6B7MVJ",
+      "items": [
+        "sha256:53870cb001a7519c7ce175fc42d3118cc1453d37e6e6a36b7ba576722a0bb192"
+      ],
+      "reason": "Private _parse_optional_str helper in src/rh_pipeline/models/concepts.py called by parse_concept_card to validate optional visual_alt strings.",
+      "subject": "hunk:sha256:53870cb001a7519c7ce175fc42d3118cc1453d37e6e6a36b7ba576722a0bb192"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-7KJXR3",
+      "items": [
+        "sha256:112db8f675503c621f2689b0090120019c361a3027e3dc55aa3501ac0a8f80d0"
+      ],
+      "reason": "Updated card and citation [2] for validate_svg_assets execution across all valid-memory return branches of _run_memory_checks.",
+      "sources": [
+        {
+          "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+          "path": "src/rh_pipeline/cli/validate.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/cli/validate.py"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-8WEY56",
+      "items": [
+        "sha256:94ed5050f71dca71421e47fc5c8267b3346ce285f7ae7f7d623485818b69d234"
+      ],
+      "reason": "Created new file card and cited sidecar documenting XML-parsed SVG validation, CSS/SVG font-size cascade, exact-key 15-file temporary allowlist, and _LIVE_CORPUS_MARKER stale-allowlist checks.",
+      "sources": [
+        {
+          "blob": "3245f027419026c44a3fb41d3bd599063c375df0",
+          "path": "src/rh_pipeline/validate/svg.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/validate/svg.py"
+    },
+    {
+      "disposition": "changed",
+      "effect": "strengthen",
+      "examined": [
+        {
+          "id": "INV-9NDAGK",
+          "revision": 2
+        },
+        {
+          "id": "INV-CDQEJK",
+          "revision": 1
+        },
+        {
+          "id": "INV-D1FB14",
+          "revision": 1
+        },
+        {
+          "id": "INV-EWYG1N",
+          "revision": 1
+        },
+        {
+          "id": "INV-H9CTX9",
+          "revision": 1
+        },
+        {
+          "id": "INV-QDCDJD",
+          "revision": 1
+        },
+        {
+          "id": "INV-T2XTNN",
+          "revision": 1
+        },
+        {
+          "id": "INV-ZN8F2W",
+          "revision": 1
+        }
+      ],
+      "id": "ROW-A2GNEH",
+      "items": [
+        "sha256:ddac631c48f984e6f9234fde8cd4f42601310ca8f8c0f010b0f82826c4e29b82"
+      ],
+      "reason": "Added the new XML-parsed SVG asset quality gate invariant (with temporary 15-file Stage 03-07 allowlist and hard stale-allowlist gate) to FAM-S1B3TM and extended the family guarantee to cover <memory>/docs/{concepts,stages,assets}/ after examining all eight members.",
+      "revision": 3,
+      "subject": "FAM-S1B3TM"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-A8DBGF",
+      "items": [],
+      "reason": "Created file card and cited sidecar documenting committed Impeccable config/DESIGN.md, .gitignore local-state exclusions, and test_design_md_matches_theme_measure_breakpoint_and_label_scale assertions on tokens.css ('max-width: 64ch') and DESIGN.md.",
+      "sources": [
+        {
+          "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+          "path": "tests/unit/test_impeccable_setup.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_impeccable_setup.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-AZGN7G",
+      "items": [
+        "sha256:ee23861acf63e38fe4bb73bfc0a2d8da62464a3305765c9a410aab34ed05d9b6"
+      ],
+      "reason": "Delete-only hunk in _compile_all_outputs removing unrewritten concepts/index.md emission replaced by the _rewrite_assets loop in the same function.",
+      "subject": "hunk:sha256:ee23861acf63e38fe4bb73bfc0a2d8da62464a3305765c9a410aab34ed05d9b6"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-BQFGKE",
+      "items": [
+        "sha256:0cbcf4b6628075cf5a052264046bf060dbf3410fed827982afac5e72347f2783",
+        "sha256:3e17eebe1b2d56c1f3c8aa5d8eaa3fd6a5200f587b53a4f5553119f7674bde71",
+        "sha256:43032dd2a9674460db4c1b878f6ddfd6315756a2837acbfdf79a8fb2619a0722"
+      ],
+      "reason": "Updated card, re-authored citation [5] without Landmark Pages, and added citation [7] covering the four new landing flagship, Concept Index grouping, visual_alt/SVG title, and sub-floor SVG tests.",
+      "sources": [
+        {
+          "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+          "path": "tests/unit/test_site_compiler.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_site_compiler.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-BVBWW3",
+      "items": [
+        "sha256:b7d795f5970bdb0948aa6c8d2bba85f03bf8b5c3f75ef465ec12f5412920fcca"
+      ],
+      "reason": "Private landing-flagship constants and helpers (_FLAGSHIP_ASSET, _LANDING_START_HERE_COUNT, _markdown_alt_text, _render_landing_flagship) called by render_landing_index.",
+      "subject": "hunk:sha256:b7d795f5970bdb0948aa6c8d2bba85f03bf8b5c3f75ef465ec12f5412920fcca"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-BWDJ0K",
+      "items": [
+        "sha256:8dd0eb51fcb6346b5601109a539c77fcd22227381b1319bded14070bebdcc262"
+      ],
+      "reason": "Private helper functions _asset_titles, _concept_first_stage, and _concept_alts in src/rh_pipeline/site/compiler.py supporting compile_site and _compile_all_outputs.",
+      "subject": "hunk:sha256:8dd0eb51fcb6346b5601109a539c77fcd22227381b1319bded14070bebdcc262"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-CC7NNX",
+      "items": [
+        "sha256:5bf6a5fe4598b84aa71625b9db18267dac9b97988a90e5c962a5185360b5844f"
+      ],
+      "reason": "Adds 'visual_alt' to _OPTIONAL_KEYS constant in src/rh_pipeline/models/concepts.py; covered behaviorally by parse_concept_card and ConceptCard.",
+      "subject": "hunk:sha256:5bf6a5fe4598b84aa71625b9db18267dac9b97988a90e5c962a5185360b5844f"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-CPD74F",
+      "items": [
+        "sha256:80d2bc3d640f30c1c412dbbd7dc3b738926acb0ea36f36e4da2b5c985a135485"
+      ],
+      "reason": "Updated card commentary noting _write_valid_concept writes a valid XML SVG fixture satisfying validate_svg_assets and refreshed sidecar anchors.",
+      "sources": [
+        {
+          "blob": "e942d9822bde877bcdd15421992d01cf0455ff5c",
+          "path": "tests/unit/test_validate_cli.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_validate_cli.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-E4H45Q",
+      "items": [
+        "sha256:1d37d4ea39b315e8989d6563d97f8917d95bd648bf8fd269116dad3441fdc4f9"
+      ],
+      "reason": "Forwarding concept_alts to expand_concept_directives inside private _compile_concept_pages in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:1d37d4ea39b315e8989d6563d97f8917d95bd648bf8fd269116dad3441fdc4f9"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-F2ZRXG",
+      "items": [
+        "sha256:a59fc54fff4fae53b3ddecdde15f27cd18975d1570069a1c416d67203e774d9e"
+      ],
+      "reason": "Forwarding concept_alts to expand_concept_directives inside private _compile_stage_pages in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:a59fc54fff4fae53b3ddecdde15f27cd18975d1570069a1c416d67203e774d9e"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-GPBWNW",
+      "items": [
+        "sha256:51f93df4ff1072a67cf4e5d678354135c9874f73f326d84a46da0a83b10368de"
+      ],
+      "reason": "Updated card and citations [3]-[4] for RenderContext fields, resolve_visual_alt, deterministic first-use-stage Concept Index grouping, conditional landing flagship, and removal of Landmark Pages and full concept bullet walls.",
+      "sources": [
+        {
+          "blob": "0601754727434b413f091186074b9cc912754c34",
+          "path": "src/rh_pipeline/site/renderers.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/site/renderers.py"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-H34175",
+      "items": [
+        "sha256:f4719397e6b363779447e3510ef9feaa1c0c89f340cee305e1fe99c37a26bc44"
+      ],
+      "reason": "Updated card and citations [2]-[3] for router.prefetchLinks: false and the path-keyed multi-sidebar ('/stages/', '/concepts/', '/', 16 collapsed groups, 56 stage-grouped concept links) isolating docFooter.",
+      "sources": [
+        {
+          "blob": "d71c6e7ec75612d4fb4a8a68b3aed499a07dc1c5",
+          "path": "site/docs/.vitepress/config.mts"
+        }
+      ],
+      "subject": "onboarding:site/docs/.vitepress/config.mts"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-K664QT",
+      "items": [
+        "sha256:cfc90cb9258f5e5ec3a885c38b9e0eb34b8b8d317011f5b8d838d634f24fc607"
+      ],
+      "reason": "Field forwarding into RenderContext inside private _build_render_context in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:cfc90cb9258f5e5ec3a885c38b9e0eb34b8b8d317011f5b8d838d634f24fc607"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-KV5511",
+      "items": [
+        "sha256:13cc4bef7a11ce2e820ebf7dc325e1e512be08010c835f131282e4425fc6cca0"
+      ],
+      "reason": "Created new file card and cited sidecar documenting committed Impeccable hook settings and three narrowly scoped detector.ignoreValues exceptions.",
+      "sources": [
+        {
+          "blob": "3f46e5e75280c2d07066e4a665b931e9dd0d5519",
+          "path": ".impeccable/config.json"
+        }
+      ],
+      "subject": "onboarding:.impeccable/config.json"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:9a1f991d0f678bdfa7019498e21951e28e5015c7f0a0788c4cf174dc97e9f2bd",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_minimap_xml_escaping_and_synthetic_single_stage"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": {
+            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "content": "sha256:57273479fa6b851c0b028d684a2aac1372b7c5e0e06084e584b16b0d15f39cc3",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_minimap_xml_escaping_and_synthetic_single_stage"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-9NKRZ5"
+        },
+        {
+          "after": {
+            "blob": "2d3fc5ccc8563bae34ce886f2b7efc0833bbdb2a",
+            "content": "sha256:19020f8ad843d47a96d2644261d64f492f3045cf4bc01f168dd10f1e0851a3b7",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_minimap_all_41_live_nodes_budget_tooltips_and_unique_ids"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "before": {
+            "blob": "0c447bc801028f069f2060d0deb34f44dfcc394e",
+            "content": "sha256:63c7a929b1ddc38c2f62b3869d413094351c72c911aff58944c32cd53a553b32",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_minimap_all_41_live_nodes_budget_tooltips_and_unique_ids"
+            },
+            "path": "tests/unit/test_site_compiler.py"
+          },
+          "id": "PRF-ZC67V6"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-MMSWZ4",
+      "items": [
+        "sha256:9efa1e1d338670bf0f66d1aea014f46baf52f6219a230c8752abd92b0e82f7bc"
+      ],
+      "reason": "Re-anchored PRF-9NKRZ5 and PRF-ZC67V6 after RenderContext gained asset_keys, asset_titles, and concept_first_stage fields in test_site_compiler.py; minimap character budget, tooltips, and unique SVG IDs are unchanged.",
+      "revision": 1,
+      "subject": "INV-4QG397"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-MNDPJ4",
+      "items": [
+        "sha256:f4320c04f9cfb0a566461f5078a0a6408912be0b1210f3654238e9405190ba75"
+      ],
+      "reason": "Updated card and citation [2] for optional concept_alts threading into _render_concept_hover visual-alt resolution.",
+      "sources": [
+        {
+          "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+          "path": "src/rh_pipeline/site/markdown_transforms.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/site/markdown_transforms.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-NE3RN5",
+      "items": [
+        "sha256:42dbe9ddf221557fd40ecd8c9cba4e3739c128cd3fa192193bb36372d43cfc2d"
+      ],
+      "reason": "Re-export entry for resolve_visual_alt in __all__ of src/rh_pipeline/site/renderers.py.",
+      "subject": "hunk:sha256:42dbe9ddf221557fd40ecd8c9cba4e3739c128cd3fa192193bb36372d43cfc2d"
+    },
+    {
+      "disposition": "changed",
+      "effect": "strengthen",
+      "examined": [
+        {
+          "id": "INV-4QG397",
+          "revision": 1
+        },
+        {
+          "id": "INV-AWJRQ7",
+          "revision": 1
+        },
+        {
+          "id": "INV-GXDXCT",
+          "revision": 2
+        },
+        {
+          "id": "INV-HK005W",
+          "revision": 1
+        },
+        {
+          "id": "INV-MFT343",
+          "revision": 1
+        },
+        {
+          "id": "INV-MVT85F",
+          "revision": 1
+        },
+        {
+          "id": "INV-V207JN",
+          "revision": 4
+        },
+        {
+          "id": "INV-VGNZKV",
+          "revision": 8
+        }
+      ],
+      "id": "ROW-P81Z4V",
+      "items": [
+        "sha256:1def8d4a00e76917205a4c04533fbf958465ce6182c78b3b4f98d11ea288edfb"
+      ],
+      "reason": "Added the Leaf 14a renderer contract (R1.1, R1.3) and archival-monograph DESIGN.md/tokens.css (R5.1) invariants to FAM-033QTE alongside updated INV-V207JN and INV-VGNZKV, and updated the family guarantee after examining all eight members.",
+      "revision": 4,
+      "subject": "FAM-033QTE"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-PVKKXS",
+      "items": [
+        "sha256:f559ff2fb00828ea80e57a4e8a82c915e9bd821fa890873c37f06c32e2218b78"
+      ],
+      "reason": "Local developer-tool ignore entries (.impeccable/config.local.json and .impeccable/hook.cache.json) in .gitignore; local workspace hygiene documented in onboarding/.gitignore.md rather than a cross-file invariant.",
+      "subject": "hunk:sha256:f559ff2fb00828ea80e57a4e8a82c915e9bd821fa890873c37f06c32e2218b78"
+    },
+    {
+      "because": [
+        {
+          "id": "RH-R20a",
+          "packet": "RH-R20a-v1-site-ux-navigation-and-stage00-02-svgs.md",
+          "task": {
+            "path": "261126_rh-proof-explainer-journey",
+            "repository": "rh-proof-skeleton"
+          },
+          "version": "v1"
+        }
+      ],
+      "covers": [
+        {
+          "after": {
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+            "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-3QBXKV"
+        },
+        {
+          "after": "absent",
+          "before": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "id": "PRF-7RVEGZ"
+        },
+        {
+          "after": {
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+            "content": "sha256:eebbded3346a40c9c917cb92a38bf874463116b75387116c4902c6025db197c1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_vitepress_config_uses_path_keyed_multi_sidebar"
+            },
+            "path": "tests/unit/test_concept_corpus_alignment.py"
+          },
+          "before": "absent",
+          "id": "PRF-RFWWTS"
+        },
+        {
+          "after": {
+            "blob": "d71c6e7ec75612d4fb4a8a68b3aed499a07dc1c5",
+            "content": "sha256:c0c8167ff0e0e4ce666f19ed0d9850df9a801688175efb8a1206faed8c292a36",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/config.mts"
+          },
+          "before": {
+            "blob": "13169db090d96e6fb0df97d916b4387d0ebb2f5a",
+            "content": "sha256:66237e33915726c484b94397348ec0bbab18226ca4be4397e689a2edd4f4f8ee",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/config.mts"
+          },
+          "id": "RLZ-CRCTC9"
+        },
+        {
+          "after": {
+            "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+            "content": "sha256:a8e3468ea40971ccb834200d39576ced1869bc39724b2e02428f7bfca43547f5",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/theme/tokens.css"
+          },
+          "before": {
+            "blob": "b1845d6320cd45052042a868af11e84eba1337c4",
+            "content": "sha256:3c9585a9599e434799297ff52549afb4c99a9cc0786081302ac8311d7bfcca1b",
+            "locator": {
+              "kind": "file"
+            },
+            "path": "site/docs/.vitepress/theme/tokens.css"
+          },
+          "id": "RLZ-VC19TM"
+        }
+      ],
+      "disposition": "changed",
+      "effect": "strengthen",
+      "id": "ROW-Q8WYWR",
+      "items": [
+        "sha256:8ea1f709550e8c10ff73d4dd3d5cf48681d4432462b33f672fb7af5c6a1ff6c9"
+      ],
+      "reason": "Updated INV-VGNZKV to replace the removed Foundational Concepts sidebar with the path-keyed multi-sidebar ('/stages/', '/concepts/', '/', 16 collapsed groups, 56 unique stage-grouped /concepts/<slug> links isolating Stage 07 docFooter), record router.prefetchLinks: false for inline SVG links, reflect tokens.css 64ch/50ch measure and <=640px 52rem scrollable diagram framing, replace stale PRF-7RVEGZ with an updated live 1:1 corpus-vs-/concepts/ sidebar alignment proof on test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar (removing duplicate PRF-S7ERD8 while preserving PRF-TMG6RH), and add multi-sidebar test proof. Evidence (14a-repair-m2-inv-vgnzkv): tests/unit/test_concept_corpus_alignment.py::test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar",
+      "revision": 8,
+      "subject": "INV-VGNZKV"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-SFASK0",
+      "items": [
+        "sha256:5300d6200c4d9552eeedbd87844ff96bb790d356033167fff0bc14f42f5a7291"
+      ],
+      "reason": "Updated card and citations [1]-[3] for validate_svg_assets pre-write enforcement, _asset_titles, _concept_first_stage, _concept_alts, RenderContext fields, and _rewrite_assets on index.md and concepts/index.md.",
+      "sources": [
+        {
+          "blob": "bdfe0671c31a675039cd83f374275808cff11275",
+          "path": "src/rh_pipeline/site/compiler.py"
+        }
+      ],
+      "subject": "onboarding:src/rh_pipeline/site/compiler.py"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-T1KPDD",
+      "items": [
+        "sha256:fb41046fa1eec78294553f63d9f4302e1fc7537b5fe9933ddccfbe96bd9198c8"
+      ],
+      "reason": "Updated card and citations [2]-[4] for 64ch/50ch measure, mjx-assistive-mml normalization, quiet 1px borders, <=640px 52rem scrollable diagram framing, and DESIGN.md/test_impeccable_setup.py alignment.",
+      "sources": [
+        {
+          "blob": "0971a89994ebbbec55f90454964feb9af2a483a7",
+          "path": "site/docs/.vitepress/theme/tokens.css"
+        }
+      ],
+      "subject": "onboarding:site/docs/.vitepress/theme/tokens.css"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "ff6154259c2d44299e2fcdbafee9122b5d1e6543",
+            "content": "sha256:e02d563467036c452d37264c908ef0c156fa4f83b48c13eec68d62c96b2b4411",
+            "locator": {
+              "kind": "symbol",
+              "name": "expand_concept_directives"
+            },
+            "path": "src/rh_pipeline/site/markdown_transforms.py"
+          },
+          "before": {
+            "blob": "3d6c630f09112581d30fd9bf333065275adffdd1",
+            "content": "sha256:e57ca95d834fecce764b6a2a9e7714a08b458b8efd68404d117de54218345551",
+            "locator": {
+              "kind": "symbol",
+              "name": "expand_concept_directives"
+            },
+            "path": "src/rh_pipeline/site/markdown_transforms.py"
+          },
+          "id": "RLZ-AX5WBF"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-W0P6Z0",
+      "items": [
+        "sha256:077e53743af3dd999343fc73dc07bef9431c5b2bfaa094c5fd5dbec6f51d877f"
+      ],
+      "reason": "Re-anchored RLZ-AX5WBF on expand_concept_directives after adding the optional concept_alts parameter; neutral rh_pipeline.markdown_mask primitives and re-exports are unchanged.",
+      "revision": 1,
+      "subject": "INV-6RS2X5"
+    },
+    {
+      "disposition": "still_rejected",
+      "id": "ROW-W6JVJD",
+      "items": [
+        "sha256:6ad4635e58e513d85abd2097072a94e1390bdb61adb689521dcfffa483294c74"
+      ],
+      "reason": "site/docs/.vitepress/config.mts still uses VitePress (defineConfig from 'vitepress'), keeps markdown.math: true for build-time MathJax 3 SVG rendering, and retains default VITEPRESS_BASE '/ar-rh-proof-skeleton/' with GitHub Pages owned by ar-rh-proof-skeleton; Leaf 14a only switched themeConfig.sidebar to path-keyed multi-sidebar and disabled router.prefetchLinks for inline SVG links, so the reconsider_when condition (switching away from VitePress or moving docs back to the code repo) is not met.",
+      "subject": "reconsider:DEC-0XZ8V5#1"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-WGM9W0",
+      "items": [
+        "sha256:af79d9407ead676d6420cdc9e68cba5d648c37e26818a65927ceb02f52b8cd0f"
+      ],
+      "reason": "Internal call-site forwarding of state.concept_alts from _expand_term_tag to _render_concept_hover in src/rh_pipeline/site/markdown_transforms.py.",
+      "subject": "hunk:sha256:af79d9407ead676d6420cdc9e68cba5d648c37e26818a65927ceb02f52b8cd0f"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-WK8NPA",
+      "items": [
+        "sha256:548a4f66e2cdcf35f8addab5bffb92da29120ff449309a2772b26b983ba606b7"
+      ],
+      "reason": "Module-level import of resolve_visual_alt in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:548a4f66e2cdcf35f8addab5bffb92da29120ff449309a2772b26b983ba606b7"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-WTVCPT",
+      "items": [
+        "sha256:56cbef81475d3e290e9e5065ed8fe2c8d4c9d35c8110e0c810bf069b207d8cad"
+      ],
+      "reason": "Created new file card and cited sidecar documenting the committed Impeccable Read-mode archival-monograph design specification.",
+      "sources": [
+        {
+          "blob": "92bfc642ec3bfadbbd554df8f331f600c8621a62",
+          "path": "DESIGN.md"
+        }
+      ],
+      "subject": "onboarding:DESIGN.md"
+    },
+    {
+      "disposition": "updated",
+      "id": "ROW-X8Z0RG",
+      "items": [
+        "sha256:32f678661beadfdeacd0f1e752cb072fec399c8a9a099a0228aefbb0c700c2f9"
+      ],
+      "reason": "Created new file card and cited sidecar documenting all 13 test functions (16 collected items) verifying the XML SVG gate, CSS/SVG cascade, exact-key allowlist, and stale-allowlist checks.",
+      "sources": [
+        {
+          "blob": "fba93341a403e16aec8e2d33d3162fb0443454d0",
+          "path": "tests/unit/test_validate_svg.py"
+        }
+      ],
+      "subject": "onboarding:tests/unit/test_validate_svg.py"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-XZ051Y",
+      "items": [
+        "sha256:7dcf361678aad890fd506d78c7452ebd4e262bf47ad26e727de23e40f3bdc590"
+      ],
+      "reason": "Module-level import of extract_svg_title and validate_svg_assets in src/rh_pipeline/site/compiler.py.",
+      "subject": "hunk:sha256:7dcf361678aad890fd506d78c7452ebd4e262bf47ad26e727de23e40f3bdc590"
+    },
+    {
+      "covers": [
+        {
+          "after": {
+            "blob": "29d1c6070eed6ed4efd609ed02858bc3935f0610",
+            "content": "sha256:d02a1bca847dd9bf8fb420589d48732bfe50ee611d6b16c8a60cf5ce0aa0d53f",
+            "locator": {
+              "kind": "symbol",
+              "name": "_run_memory_checks"
+            },
+            "path": "src/rh_pipeline/cli/validate.py"
+          },
+          "before": {
+            "blob": "5dc9f630722e47452e464b047ec6fdbd8eb1b775",
+            "content": "sha256:7006989037e7468ab2f22fca79f74a0f85df858e824fdd446413e4e962c66174",
+            "locator": {
+              "kind": "symbol",
+              "name": "_run_memory_checks"
+            },
+            "path": "src/rh_pipeline/cli/validate.py"
+          },
+          "id": "RLZ-SM3W30"
+        }
+      ],
+      "disposition": "moved",
+      "id": "ROW-Z491VN",
+      "items": [
+        "sha256:a45d734d504639ffaab47b2f6981a6f91345698ffa3f39890d5fe5c6aa695e17"
+      ],
+      "reason": "Re-anchored RLZ-SM3W30 on cli/validate.py::_run_memory_checks after merging validate_svg_assets findings across memory branches; concept_variants normalization and concept-term-collision short-circuiting before jargon matching remain unchanged.",
+      "revision": 1,
+      "subject": "INV-T2XTNN"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-Z8C7Q7",
+      "items": [
+        "sha256:0d76b6f5ed49ce59a6717621e8fae6245c0c6018ff239d59827a647c06809c52"
+      ],
+      "reason": "RenderContext data fields (asset_keys, asset_titles, concept_first_stage) in src/rh_pipeline/site/renderers.py carrying validated inputs to renderers.",
+      "subject": "hunk:sha256:0d76b6f5ed49ce59a6717621e8fae6245c0c6018ff239d59827a647c06809c52"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-Z8XV7J",
+      "items": [
+        "sha256:c151ac5d5e97127ddf624d1863aead4201242d6fdcf0fd614f398081a459ec13"
+      ],
+      "reason": "Module-level import of validate_svg_assets in src/rh_pipeline/cli/validate.py supporting the SVG gate realized in run_memory_checks / _run_memory_checks.",
+      "subject": "hunk:sha256:c151ac5d5e97127ddf624d1863aead4201242d6fdcf0fd614f398081a459ec13"
+    },
+    {
+      "disposition": "no_invariant",
+      "id": "ROW-Z9RV0F",
+      "items": [
+        "sha256:f93e3162090badf2d00ce0bb7bc48fb71cb63f8ae0b735768cb455f4d933d7cf"
+      ],
+      "reason": "Call-site delegation from _render_concept_figure to resolve_visual_alt in src/rh_pipeline/site/renderers.py (invariant owned by resolve_visual_alt).",
+      "subject": "hunk:sha256:f93e3162090badf2d00ce0bb7bc48fb71cb63f8ae0b735768cb455f4d933d7cf"
+    }
+  ],
+  "schema": "ar-history/v1",
+  "written": [
+    {
+      "contentDigest": "sha256:ea57388b7a857bf1de63b45be25aa9a9166ac79579f2e8dbb416540a7633cc18",
+      "record": "DEC-0XZ8V5",
+      "revision": 12,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:068be771982986f00cc5e069876955a9d05d6d67f0ea0bf37c5b39746ba3f577",
+      "record": "FAM-033QTE",
+      "revision": 4,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:b745bfa9f03487467a4d502de3bcf88e12c53d2bb08cb7369a0367bfa6465ad9",
+      "record": "FAM-S1B3TM",
+      "revision": 3,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:b5aa85786e6a739715ac332e75443959913896fb70a28b0def17b7615b64983c",
+      "record": "INV-AWJRQ7",
+      "revision": 1,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:7b71caffb71f87aec9dc4b9c84904dc9a3a1bef44c439c1f3c900b53bc07dc0b",
+      "record": "INV-MFT343",
+      "revision": 1,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:12cb0f33cc01b0f1de54ba7a21bf81509f57a489144c90c46597b554e01a0ba7",
+      "record": "INV-MVT85F",
+      "revision": 1,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:20921fabdd434867f18939ccff29660cbf7fd7eaaa73ba000a9ac8dab804a25f",
+      "record": "INV-QDCDJD",
+      "revision": 1,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:6268e9689f315b0860050f39dd7cb195cdc55c94b38d35d51ce5688aae79c7ba",
+      "record": "INV-V207JN",
+      "revision": 4,
+      "writer": {
+        "at": "2026-12-01T18:40:17+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    },
+    {
+      "contentDigest": "sha256:df70251f711787444a0466525a30d2fb3389ec146a1e89496443278dd61a0dc7",
+      "record": "INV-VGNZKV",
+      "revision": 8,
+      "writer": {
+        "at": "2026-12-01T19:10:56+01:00",
+        "by": "agent",
+        "effort": "high",
+        "harness": "antigravity-acp",
+        "leaf": "14a",
+        "model": "gemini-4-neon-high",
+        "role": "curator",
+        "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
+        "task": "261126-EXP"
+      }
+    }
+  ]
+}

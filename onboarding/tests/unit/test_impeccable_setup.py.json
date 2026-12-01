@@ -1,0 +1,81 @@
+{
+  "path": "tests/unit/test_impeccable_setup.py",
+  "proves": [
+    {
+      "anchor": {
+        "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+        "content": "sha256:ed780b29092c6fab85ba350b901ced93611c260010aadc0d350e273aa73b3dcd",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_impeccable_config_and_design_md_are_committed"
+        }
+      },
+      "facet": "Verifies DESIGN.md and .impeccable/config.json are committed with resolved design values and hooks enabled.",
+      "id": "PRF-6A95Y8",
+      "invariant": "INV-MFT343",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R5.1",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+        "content": "sha256:fee612853f3813de9b47ce9c6abea3e0dd17d36f2eadb892c7495011e10689cf",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_design_md_matches_theme_measure_breakpoint_and_label_scale"
+        }
+      },
+      "facet": "Verifies site/docs/.vitepress/theme/tokens.css contains 'max-width: 64ch' and DESIGN.md documents 'max 64ch' and '50ch' measure rules, the 960px VitePress sidebar drawer note, '0.72em'/'0.76rem' label scale, and '999px' ConceptHover question trigger pill.",
+      "id": "PRF-XQ2806",
+      "invariant": "INV-MFT343",
+      "origin": {
+        "handoffEntry": "RH-R20a@v1 R5.1",
+        "leaf": "14a"
+      }
+    }
+  ],
+  "realizes": [],
+  "references": {
+    "1": {
+      "note": "Verifies `.impeccable/config.json` and resolved `DESIGN.md` are committed, local Impeccable hook state is gitignored while shared config stays tracked, `tokens.css` carries `\"max-width: 64ch\"`, and `DESIGN.md` documents the `64ch`/`50ch` measure, `960px` drawer note, `0.72em`/`0.76rem` label scale, and `999px` ConceptHover trigger pill.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+            "content": "sha256:ed780b29092c6fab85ba350b901ced93611c260010aadc0d350e273aa73b3dcd",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_impeccable_config_and_design_md_are_committed"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+            "content": "sha256:168fad6c1adc70473ef9cc2c645dbed8db311d3f4f12af9568df864482ec80a9",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_gitignore_excludes_local_impeccable_state_but_not_shared_config"
+            }
+          },
+          "kind": "test"
+        },
+        {
+          "anchor": {
+            "blob": "9fde91ee56c2da08e2731882db921ec87e4a4977",
+            "content": "sha256:fee612853f3813de9b47ce9c6abea3e0dd17d36f2eadb892c7495011e10689cf",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_design_md_matches_theme_measure_breakpoint_and_label_scale"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}

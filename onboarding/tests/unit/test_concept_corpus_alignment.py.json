@@ -3,24 +3,24 @@
   "proves": [
     {
       "anchor": {
-        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
         "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
         "locator": {
           "kind": "symbol",
           "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
         }
       },
-      "facet": "Verifies 100% bidirectional slug equality between live docs/concepts/*.md files and site/docs/.vitepress/config.mts Foundational Concepts sidebar links when a paired memory tree is available.",
-      "id": "PRF-7RVEGZ",
+      "facet": "Proves exact bidirectional 1:1 slug equality between live docs/concepts/*.md and the path-keyed /concepts/ sidebar links in site/docs/.vitepress/config.mts.",
+      "id": "PRF-3QBXKV",
       "invariant": "INV-VGNZKV",
       "origin": {
-        "handoffEntry": "rh-r19a-inv-vgnzkv-sidebar",
-        "leaf": "13a"
+        "handoffEntry": "14a-repair-m2-inv-vgnzkv",
+        "leaf": "14a"
       }
     },
     {
       "anchor": {
-        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
         "content": "sha256:f5fb055496b3589eed9fd49e35115c54a4e672247ee5316a079f4b1280774146",
         "locator": {
           "kind": "symbol",
@@ -37,7 +37,7 @@
     },
     {
       "anchor": {
-        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
         "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
         "locator": {
           "kind": "symbol",
@@ -54,7 +54,7 @@
     },
     {
       "anchor": {
-        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
         "content": "sha256:7a270fdd846ac592908e1919b79b938467cf2d7bf0fea610b607c4a9c4cf2c44",
         "locator": {
           "kind": "symbol",
@@ -71,7 +71,24 @@
     },
     {
       "anchor": {
-        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+        "content": "sha256:eebbded3346a40c9c917cb92a38bf874463116b75387116c4902c6025db197c1",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_vitepress_config_uses_path_keyed_multi_sidebar"
+        }
+      },
+      "facet": "Proves VitePress config.mts defines a path-keyed multi-sidebar ('/stages/', '/concepts/', '/') with 16 collapsed groups and unique /concepts/<slug> links.",
+      "id": "PRF-RFWWTS",
+      "invariant": "INV-VGNZKV",
+      "origin": {
+        "handoffEntry": "14a-repair-m2-inv-vgnzkv",
+        "leaf": "14a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
         "content": "sha256:805497f96498c1b4a0dcf212f0ac1e6d7eb07a2f307f73d9777b82c19baf3a65",
         "locator": {
           "kind": "symbol",
@@ -94,7 +111,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
             "content": "sha256:805497f96498c1b4a0dcf212f0ac1e6d7eb07a2f307f73d9777b82c19baf3a65",
             "locator": {
               "kind": "symbol",
@@ -110,7 +127,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
             "content": "sha256:f5fb055496b3589eed9fd49e35115c54a4e672247ee5316a079f4b1280774146",
             "locator": {
               "kind": "symbol",
@@ -126,7 +143,7 @@
       "targets": [
         {
           "anchor": {
-            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
             "content": "sha256:7a270fdd846ac592908e1919b79b938467cf2d7bf0fea610b607c4a9c4cf2c44",
             "locator": {
               "kind": "symbol",
@@ -142,11 +159,27 @@
       "targets": [
         {
           "anchor": {
-            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
             "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
             "locator": {
               "kind": "symbol",
               "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "5": {
+      "note": "Verifies `site/docs/.vitepress/config.mts` uses a path-keyed multi-sidebar (`'/stages/'`, `'/concepts/'`, `'/'`) with 16 `collapsed: true` groups and unique `/concepts/<slug>` links.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "b422bdcf66fb85800661b700ff41f070e1ad6587",
+            "content": "sha256:eebbded3346a40c9c917cb92a38bf874463116b75387116c4902c6025db197c1",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_vitepress_config_uses_path_keyed_multi_sidebar"
             }
           },
           "kind": "test"

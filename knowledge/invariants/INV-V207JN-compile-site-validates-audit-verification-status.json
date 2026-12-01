@@ -10,8 +10,8 @@
   },
   "applicability": "End-to-end static-site compilation across src/rh_pipeline/site/{compiler,renderers}.py, src/rh_pipeline/cli/build_site.py and [project.scripts] in pyproject.toml.",
   "conditions": [
-    "compile_site validates audit/verification-status.json, dag/dag.json (including upstream_commit parity), Concept Card and explainer gates, Stage 00 overview, asset containment and visual_ref existence in memory before touching out_docs_dir; render_verification_banner emits repo-layout='legacy' when community_verification_notes_sha256 is present and repo-layout='condensed' when None.",
-    "render_landing_index emits the /stages/00_statement/proof-journey intro link only when ('00_statement', 'proof-journey') is present in stage_titles, excludes featured overview and proof-journey pages from Landmark Pages, and renders an ordered 8-pillar roadmap from ctx.dag.stages and ctx.dag.nodes with unpublished-stage status fallbacks and zero dead links.",
+    "compile_site validates audit/verification-status.json, dag/dag.json (including upstream_commit parity), Concept Card, explainer and XML SVG asset gates (validate_svg_assets), Stage 00 overview, asset containment and visual_ref existence in memory before touching out_docs_dir; render_verification_banner emits repo-layout='legacy' when community_verification_notes_sha256 is present and repo-layout='condensed' when None.",
+    "render_landing_index emits the /stages/00_statement/proof-journey intro link only when ('00_statement', 'proof-journey') is present in stage_titles, conditionally embeds assets/proof-architecture-8-pillars.svg only when in ctx.asset_keys, omits the removed Landmark Pages and full inline concept bullet walls in favor of a compact Concept Index callout with Start here links, and renders an ordered 8-pillar roadmap from ctx.dag.stages and ctx.dag.nodes with unpublished-stage status fallbacks and zero dead links; _compile_all_outputs runs index.md and concepts/index.md through _rewrite_assets.",
     "Atomic temporary-file staging and managed-directory stale pruning run strictly inside stages/, concepts/, assets/ and public/assets/, never touching .vitepress/, and rh-build-site exits 1 with zero writes on SiteBuildError or SiteDirectiveError."
   ],
   "exclusions": [
@@ -29,20 +29,20 @@
     "leaf": "05",
     "task": "261123-RH"
   },
-  "revision": 3,
+  "revision": 4,
   "schema": "ar-invariant/v1",
-  "statement": "compile_site validates audit/verification-status.json, dag/dag.json, Concept Cards, explainer jargon, stage docs, and SVG assets completely in memory before atomically writing compiled VitePress pages (emitting layout-aware VerificationBanner repo-layout props, a conditional Proof Journey intro link safe for overview-only CI builds, and a DAG-backed 8-pillar roadmap), preserving .vitepress/ untouched and pruning stale generated files.",
+  "statement": "compile_site validates audit/verification-status.json, dag/dag.json, Concept Cards, explainer jargon, stage docs, and XML-parsed SVG assets completely in memory before atomically writing compiled VitePress pages (emitting layout-aware VerificationBanner repo-layout props, a conditional Proof Journey intro link safe for overview-only CI builds, a conditional flagship diagram, a DAG-backed 8-pillar roadmap, a decluttered Concept Index summary, and base-rewritten index assets), preserving .vitepress/ untouched and pruning stale generated files.",
   "supersedes": [],
   "title": "Fail-closed atomic rh-build-site compilation, rendering and stale pruning",
   "writer": {
-    "at": "2026-11-26T15:11:11+01:00",
+    "at": "2026-12-01T18:40:17+01:00",
     "by": "agent",
     "effort": "high",
     "harness": "antigravity-acp",
-    "leaf": "02",
+    "leaf": "14a",
     "model": "gemini-4-neon-high",
     "role": "curator",
-    "seat": "d463963e-e476-45c2-b8bb-3efe924d3a09",
+    "seat": "4d9f8dbd-f1ba-45b9-a3a6-e7716bb792ed",
     "task": "261126-EXP"
   }
 }

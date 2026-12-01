@@ -20,47 +20,47 @@
     <g id="panel-a-legend">
       <line x1="470" y1="48.5" x2="489" y2="48.5" stroke="#1e40af" stroke-width="2.2"/>
       <circle cx="479.5" cy="48.5" r="2.3" fill="#1e40af" stroke="#ffffff" stroke-width="0.7"/>
-      <text x="494" y="52" font-size="9.8" font-weight="600" fill="#1e40af">π(<tspan font-style="italic">x</tspan>) exact</text>
+      <text x="494" y="52" font-size="10.5" font-weight="600" fill="#1e40af">π(<tspan font-style="italic">x</tspan>) exact</text>
 
       <line x1="566" y1="48.5" x2="585" y2="48.5" stroke="#065f46" stroke-width="2" stroke-dasharray="5,3"/>
-      <text x="590" y="52" font-size="9.8" font-weight="600" fill="#065f46">Li(<tspan font-style="italic">x</tspan>) = ∫<tspan baseline-shift="sub" font-size="7">2</tspan><tspan baseline-shift="super" font-size="7" font-style="italic">x</tspan> d<tspan font-style="italic">t</tspan> / ln <tspan font-style="italic">t</tspan></text>
+      <text x="590" y="52" font-size="10.5" font-weight="600" fill="#065f46">Li(<tspan font-style="italic">x</tspan>) = ∫<tspan baseline-shift="sub" font-size="10.5">2</tspan><tspan baseline-shift="super" font-size="10.5" font-style="italic">x</tspan> d<tspan font-style="italic">t</tspan> / ln <tspan font-style="italic">t</tspan></text>
     </g>
 
     <!-- Panel A Gridlines & Axes -->
     <line x1="70.0" y1="204.0" x2="714.0" y2="204.0" stroke="#8c959f" stroke-width="1.2"/>
-    <text x="62.0" y="207.5" text-anchor="end" font-size="9.5" fill="#3f4a56">0</text>
+    <text x="62.0" y="207.5" text-anchor="end" font-size="10.5" fill="#3f4a56">0</text>
     <line x1="70.0" y1="181.0" x2="714.0" y2="181.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="184.5" text-anchor="end" font-size="9.5" fill="#3f4a56">2</text>
+    <text x="62.0" y="184.5" text-anchor="end" font-size="10.5" fill="#3f4a56">2</text>
     <line x1="70.0" y1="158.0" x2="714.0" y2="158.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="161.5" text-anchor="end" font-size="9.5" fill="#3f4a56">4</text>
+    <text x="62.0" y="161.5" text-anchor="end" font-size="10.5" fill="#3f4a56">4</text>
     <line x1="70.0" y1="135.0" x2="714.0" y2="135.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="138.5" text-anchor="end" font-size="9.5" fill="#3f4a56">6</text>
+    <text x="62.0" y="138.5" text-anchor="end" font-size="10.5" fill="#3f4a56">6</text>
     <line x1="70.0" y1="112.0" x2="714.0" y2="112.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="115.5" text-anchor="end" font-size="9.5" fill="#3f4a56">8</text>
+    <text x="62.0" y="115.5" text-anchor="end" font-size="10.5" fill="#3f4a56">8</text>
     <line x1="70.0" y1="89.0" x2="714.0" y2="89.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="92.5" text-anchor="end" font-size="9.5" fill="#3f4a56">10</text>
+    <text x="62.0" y="92.5" text-anchor="end" font-size="10.5" fill="#3f4a56">10</text>
     <line x1="70.0" y1="66.0" x2="714.0" y2="66.0" stroke="#ece8df" stroke-width="1"/>
-    <text x="62.0" y="69.5" text-anchor="end" font-size="9.5" fill="#3f4a56">12</text>
+    <text x="62.0" y="69.5" text-anchor="end" font-size="10.5" fill="#3f4a56">12</text>
     <line x1="70.0" y1="204.0" x2="70.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="70.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">2</text>
+    <text x="70.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">2</text>
     <line x1="139.0" y1="66.0" x2="139.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="139.0" y1="204.0" x2="139.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="139.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">5</text>
+    <text x="139.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">5</text>
     <line x1="254.0" y1="66.0" x2="254.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="254.0" y1="204.0" x2="254.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="254.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">10</text>
+    <text x="254.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">10</text>
     <line x1="369.0" y1="66.0" x2="369.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="369.0" y1="204.0" x2="369.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="369.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">15</text>
+    <text x="369.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">15</text>
     <line x1="484.0" y1="66.0" x2="484.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="484.0" y1="204.0" x2="484.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="484.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">20</text>
+    <text x="484.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">20</text>
     <line x1="599.0" y1="66.0" x2="599.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="599.0" y1="204.0" x2="599.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="599.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">25</text>
+    <text x="599.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">25</text>
     <line x1="714.0" y1="66.0" x2="714.0" y2="204.0" stroke="#ece8df" stroke-width="1"/>
     <line x1="714.0" y1="204.0" x2="714.0" y2="208.5" stroke="#6e7781" stroke-width="1"/>
-    <text x="714.0" y="219.0" text-anchor="middle" font-size="9.5" fill="#3f4a56">30</text>
+    <text x="714.0" y="219.0" text-anchor="middle" font-size="10.5" fill="#3f4a56">30</text>
     <line x1="93.0" y1="204.0" x2="93.0" y2="207.0" stroke="#1e40af" stroke-width="1" stroke-opacity="0.65"/>
     <line x1="185.0" y1="204.0" x2="185.0" y2="207.0" stroke="#1e40af" stroke-width="1" stroke-opacity="0.65"/>
     <line x1="277.0" y1="204.0" x2="277.0" y2="207.0" stroke="#1e40af" stroke-width="1" stroke-opacity="0.65"/>
@@ -101,26 +101,26 @@
       <polygon points="668.0,103.0 664.8,108.5 671.2,108.5" fill="#9a3412"/>
 
       <rect x="524" y="136" width="180" height="35" rx="4" fill="#ffffff" stroke="#9a3412" stroke-width="0.9"/>
-      <text x="614" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Prime counting error</text>
-      <text x="614" y="163" text-anchor="middle" font-size="9.2" fill="#3f4a56">π(<tspan font-style="italic">x</tspan>) − Li(<tspan font-style="italic">x</tspan>) ≈ −2.38 at <tspan font-style="italic">x</tspan> = 28</text>
+      <text x="614" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">Prime counting error</text>
+      <text x="614" y="163" text-anchor="middle" font-size="10.5" fill="#3f4a56">π(<tspan font-style="italic">x</tspan>) − Li(<tspan font-style="italic">x</tspan>) ≈ −2.38 at <tspan font-style="italic">x</tspan> = 28</text>
     </g>
 
     <!-- Direct Curve Labels in Panel A -->
     <g id="panel-a-direct-labels">
-      <text x="214" y="86" font-size="10.2" font-weight="700" fill="#065f46">Li(<tspan font-style="italic">x</tspan>) = ∫<tspan baseline-shift="sub" font-size="7">2</tspan><tspan baseline-shift="super" font-size="7" font-style="italic">x</tspan> d<tspan font-style="italic">t</tspan> / ln <tspan font-style="italic">t</tspan></text>
-      <text x="214" y="99" font-size="9.4" fill="#3f4a56">smooth approximation</text>
+      <text x="214" y="86" font-size="10.5" font-weight="700" fill="#065f46">Li(<tspan font-style="italic">x</tspan>) = ∫<tspan baseline-shift="sub" font-size="10.5">2</tspan><tspan baseline-shift="super" font-size="10.5" font-style="italic">x</tspan> d<tspan font-style="italic">t</tspan> / ln <tspan font-style="italic">t</tspan></text>
+      <text x="214" y="104" font-size="10.5" fill="#3f4a56">smooth approximation</text>
       <line x1="322" y1="91" x2="367.5" y2="121.0" stroke="#065f46" stroke-width="1.1"/>
       <circle cx="369.0" cy="122.2" r="2.3" fill="#065f46"/>
 
-      <text x="276" y="174" font-size="10.2" font-weight="700" fill="#1e40af">π(<tspan font-style="italic">x</tspan>) staircase</text>
-      <text x="276" y="187" font-size="9.4" fill="#3f4a56">+1 step at each prime</text>
+      <text x="276" y="174" font-size="10.5" font-weight="700" fill="#1e40af">π(<tspan font-style="italic">x</tspan>) staircase</text>
+      <text x="276" y="187" font-size="10.5" fill="#3f4a56">+1 step at each prime</text>
       <line x1="272" y1="172" x2="244.0" y2="159.0" stroke="#1e40af" stroke-width="1.1"/>
       <circle cx="242.5" cy="158.0" r="2.3" fill="#1e40af"/>
     </g>
 
     <!-- Panel A Axis Titles -->
-    <text x="392" y="231" text-anchor="middle" font-size="9.5" fill="#3f4a56"><tspan font-style="italic">x</tspan>  (filled dots mark exact prime jumps: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29)</text>
-    <text x="33" y="135" text-anchor="middle" font-size="9.8" fill="#3f4a56" transform="rotate(-90 33 135)">Count</text>
+    <text x="392" y="231" text-anchor="middle" font-size="10.5" fill="#3f4a56"><tspan font-style="italic">x</tspan>  (filled dots mark exact prime jumps: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29)</text>
+    <text x="33" y="135" text-anchor="middle" font-size="10.5" fill="#3f4a56" transform="rotate(-90 33 135)">Count</text>
 
     <!-- ================================================================ -->
     <!-- PANEL B (BOTTOM): Zero Real Parts Control Error Envelope         -->
@@ -132,13 +132,13 @@
 
     <g id="panel-b-legend">
       <line x1="426" y1="262.5" x2="443" y2="262.5" stroke="#1e40af" stroke-width="2.1"/>
-      <text x="448" y="266" font-size="9.5" font-weight="600" fill="#1e40af">RH envelope</text>
+      <text x="448" y="266" font-size="10.5" font-weight="600" fill="#1e40af">RH envelope</text>
 
       <path d="M 521,262.5 Q 525,258.5 529,262.5 T 537,262.5" fill="none" stroke="#161b22" stroke-width="1.35"/>
-      <text x="542" y="266" font-size="9.5" font-weight="600" fill="#161b22">Prime wave</text>
+      <text x="542" y="266" font-size="10.5" font-weight="600" fill="#161b22">Prime wave</text>
 
       <line x1="610" y1="262.5" x2="627" y2="262.5" stroke="#9a3412" stroke-width="1.9" stroke-dasharray="5,3"/>
-      <text x="632" y="266" font-size="9.5" font-weight="600" fill="#9a3412">Off-line zero</text>
+      <text x="632" y="266" font-size="10.5" font-weight="600" fill="#9a3412">Off-line zero</text>
     </g>
 
     <!-- Panel B Gridlines & Axes -->
@@ -152,9 +152,9 @@
 
     <!-- Zero reference line (dotted) -->
     <line x1="70.0" y1="350.0" x2="714.0" y2="350.0" stroke="#6e7781" stroke-width="1.1" stroke-dasharray="2.5,3"/>
-    <text x="62.0" y="353.5" text-anchor="end" font-size="9.5" font-weight="600" fill="#3f4a56">0</text>
-    <text x="62.0" y="289.0" text-anchor="end" font-size="9.5" fill="#3f4a56">+</text>
-    <text x="62.0" y="418.0" text-anchor="end" font-size="9.5" fill="#3f4a56">−</text>
+    <text x="62.0" y="353.5" text-anchor="end" font-size="10.5" font-weight="600" fill="#3f4a56">0</text>
+    <text x="62.0" y="289.0" text-anchor="end" font-size="10.5" fill="#3f4a56">+</text>
+    <text x="62.0" y="418.0" text-anchor="end" font-size="10.5" fill="#3f4a56">−</text>
 
     <!-- Flat Tinted Envelope Bands (NO gradients) -->
     <path d="M 70.0,349.1 L 78.0,347.1 L 86.1,345.6 L 94.2,344.2 L 102.2,342.9 L 110.2,341.7 L 118.3,340.5 L 126.3,339.4 L 134.4,338.4 L 142.4,337.3 L 150.5,336.3 L 158.6,335.3 L 166.6,334.4 L 174.7,333.4 L 182.7,332.5 L 190.8,331.6 L 198.8,330.7 L 206.8,329.8 L 214.9,328.9 L 222.9,328.1 L 231.0,327.2 L 239.1,326.4 L 247.1,325.5 L 255.1,324.7 L 263.2,323.9 L 271.2,323.1 L 279.3,322.3 L 287.4,321.5 L 295.4,320.7 L 303.4,320.0 L 311.5,319.2 L 319.6,318.4 L 327.6,317.7 L 335.6,316.9 L 343.7,316.2 L 351.8,315.5 L 359.8,314.7 L 367.9,314.0 L 375.9,313.3 L 383.9,312.6 L 392.0,311.9 L 400.0,311.1 L 408.1,310.4 L 416.1,309.7 L 424.2,309.0 L 432.2,308.3 L 440.3,307.7 L 448.4,307.0 L 456.4,306.3 L 464.5,305.6 L 472.5,304.9 L 480.5,304.3 L 488.6,303.6 L 496.6,302.9 L 504.7,302.3 L 512.8,301.6 L 520.8,301.0 L 528.9,300.3 L 536.9,299.7 L 545.0,299.0 L 553.0,298.4 L 561.0,297.7 L 569.1,297.1 L 577.1,296.5 L 585.2,295.8 L 593.2,295.2 L 601.3,294.6 L 609.4,293.9 L 617.4,293.3 L 625.5,292.7 L 633.5,292.1 L 641.5,291.5 L 649.6,290.8 L 657.6,290.2 L 665.7,289.6 L 673.8,289.0 L 681.8,288.4 L 689.9,287.8 L 697.9,287.2 L 706.0,286.6 L 714.0,286.0 L 714.0,327.1 L 706.0,327.2 L 697.9,327.4 L 689.9,327.6 L 681.8,327.7 L 673.8,327.9 L 665.7,328.1 L 657.6,328.2 L 649.6,328.4 L 641.5,328.6 L 633.5,328.7 L 625.5,328.9 L 617.4,329.1 L 609.4,329.3 L 601.3,329.4 L 593.2,329.6 L 585.2,329.8 L 577.1,330.0 L 569.1,330.1 L 561.0,330.3 L 553.0,330.5 L 545.0,330.7 L 536.9,330.9 L 528.9,331.1 L 520.8,331.3 L 512.8,331.4 L 504.7,331.6 L 496.6,331.8 L 488.6,332.0 L 480.5,332.2 L 472.5,332.4 L 464.5,332.6 L 456.4,332.8 L 448.4,333.0 L 440.3,333.2 L 432.2,333.4 L 424.2,333.6 L 416.1,333.9 L 408.1,334.1 L 400.0,334.3 L 392.0,334.5 L 383.9,334.7 L 375.9,335.0 L 367.9,335.2 L 359.8,335.4 L 351.8,335.6 L 343.7,335.9 L 335.6,336.1 L 327.6,336.3 L 319.6,336.6 L 311.5,336.8 L 303.4,337.1 L 295.4,337.3 L 287.4,337.6 L 279.3,337.9 L 271.2,338.1 L 263.2,338.4 L 255.1,338.7 L 247.1,339.0 L 239.1,339.2 L 231.0,339.5 L 222.9,339.8 L 214.9,340.1 L 206.8,340.5 L 198.8,340.8 L 190.8,341.1 L 182.7,341.5 L 174.7,341.8 L 166.6,342.2 L 158.6,342.5 L 150.5,342.9 L 142.4,343.3 L 134.4,343.8 L 126.3,344.2 L 118.3,344.7 L 110.2,345.2 L 102.2,345.8 L 94.2,346.4 L 86.1,347.1 L 78.0,347.9 L 70.0,349.2 Z" fill="#9a3412" fill-opacity="0.05"/>
@@ -174,28 +174,28 @@
 
     <!-- Direct Labels & Formula Tags in Panel B -->
     <g id="panel-b-direct-labels">
-      <text x="80" y="293" font-size="9.8" font-weight="700" fill="#9a3412">Hypothetical off-line zero (Re(ρ) = 0.75): much larger error growth</text>
+      <text x="80" y="293" font-size="10.5" font-weight="700" fill="#9a3412">Hypothetical off-line zero (Re(ρ) = 0.75): much larger error growth</text>
       <line x1="414" y1="296" x2="429.6" y2="307.0" stroke="#9a3412" stroke-width="1.1"/>
       <circle cx="430.6" cy="308.5" r="2.3" fill="#9a3412"/>
 
-      <text x="80" y="405" font-size="9.8" font-weight="700" fill="#1e40af">RH holds (Re(ρ) = 1/2): square-root error envelope</text>
-      <text x="80" y="417" font-size="9.2" fill="#3f4a56">Oscillating prime wave stays strictly inside ± <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
+      <text x="80" y="405" font-size="10.5" font-weight="700" fill="#1e40af">RH holds (Re(ρ) = 1/2): square-root error envelope</text>
+      <text x="80" y="422.5" font-size="10.5" fill="#3f4a56">Oscillating prime wave stays strictly inside ± <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
       <line x1="250.3" y1="394" x2="250.3" y2="363.2" stroke="#ffffff" stroke-width="3.2"/>
       <line x1="250.3" y1="394" x2="250.3" y2="363.2" stroke="#1e40af" stroke-width="1.1"/>
       <circle cx="250.3" cy="361.2" r="2.3" fill="#1e40af"/>
 
       <!-- Formula tags cleanly positioned between envelopes on right -->
-      <text x="709" y="303" text-anchor="end" font-size="9.5" font-weight="700" fill="#9a3412">+ <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">0.75</tspan></text>
-      <text x="709" y="322" text-anchor="end" font-size="9.5" font-weight="700" fill="#1e40af">+ <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
-      <text x="709" y="384" text-anchor="end" font-size="9.5" font-weight="700" fill="#1e40af">− <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
-      <text x="709" y="403" text-anchor="end" font-size="9.5" font-weight="700" fill="#9a3412">− <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">0.75</tspan></text>
+      <text x="709" y="303" text-anchor="end" font-size="10.5" font-weight="700" fill="#9a3412">+ <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">0.75</tspan></text>
+      <text x="709" y="322" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e40af">+ <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
+      <text x="709" y="384" text-anchor="end" font-size="10.5" font-weight="700" fill="#1e40af">− <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">1/2</tspan> log <tspan font-style="italic">x</tspan></text>
+      <text x="709" y="403" text-anchor="end" font-size="10.5" font-weight="700" fill="#9a3412">− <tspan font-style="italic">c</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">0.75</tspan></text>
     </g>
 
     <!-- Panel B Axis Titles -->
-    <text x="392" y="441" text-anchor="middle" font-size="9.5" fill="#3f4a56"><tspan font-style="italic">x</tspan>  (illustrative scale — larger <tspan font-style="italic">x</tspan> widens gap between <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">1/2</tspan> log <tspan font-style="italic">x</tspan> and <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7">0.75</tspan>)</text>
-    <text x="33" y="350" text-anchor="middle" font-size="9.5" fill="#3f4a56" transform="rotate(-90 33 350)">Error π(<tspan font-style="italic">x</tspan>) − Li(<tspan font-style="italic">x</tspan>)</text>
+    <text x="392" y="441" text-anchor="middle" font-size="10.5" fill="#3f4a56"><tspan font-style="italic">x</tspan>  (illustrative scale — larger <tspan font-style="italic">x</tspan> widens gap between <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">1/2</tspan> log <tspan font-style="italic">x</tspan> and <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">0.75</tspan>)</text>
+    <text x="33" y="350" text-anchor="middle" font-size="10.5" fill="#3f4a56" transform="rotate(-90 33 350)">Error π(<tspan font-style="italic">x</tspan>) − Li(<tspan font-style="italic">x</tspan>)</text>
 
     <!-- Explicit Schematic Caption -->
-    <text x="20" y="470" font-size="9.5" fill="#3f4a56"><tspan font-weight="700" fill="#161b22">Illustrative schematic (Panel B):</tspan> Riemann's explicit formula links each nontrivial zero ρ = β + <tspan font-style="italic">i</tspan>γ to a prime-error oscillation of amplitude ~ <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="7.2">β</tspan>.</text>
+    <text x="20" y="470" font-size="10.5" fill="#3f4a56"><tspan font-weight="700" fill="#161b22">Illustrative schematic (Panel B):</tspan> Riemann's explicit formula links each nontrivial zero ρ = β + <tspan font-style="italic">i</tspan>γ to a prime-error oscillation of amplitude ~ <tspan font-style="italic">x</tspan><tspan baseline-shift="super" font-size="10.5">β</tspan>.</text>
   </g>
 </svg>
