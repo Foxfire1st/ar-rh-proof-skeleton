@@ -4,7 +4,7 @@ term: central idempotent
 aliases: ["cuspidal type", "good idempotent", "primitive polynomial label", "Plancherel share"]
 inline_glimpse: "A class-function element of a finite group algebra satisfying z² = z that acts as a G-equivariant orthogonal projection, splitting good cuspidal types from rare bad types across two level primes."
 visual_ref: assets/stage04-second-moment-spreading-funnel.svg
-where_analogy_breaks: "Picturing a central idempotent as a clean band-pass filter that keeps 99.99% of frequencies and throws away a tiny bad corner captures why `1 - e_0` has small Plancherel share (`Re((1 - e_{p_i})(1)) ≤ b⁻⁸ / 2`), but hides why Stage 04 MUST split the level across TWO distinct primes `p_0` and `p_1`: bounding `‖(1 - e_{p_0} ⊗ e_{p_1}) P‖²` works one prime at a time by keeping the other prime fixed at `1`, which forces Bessel-subgroup terms to become purely unipotent (`mem_besselU_of_reduction_eq_one`) so the trace collapses to the reduced unipotent character."
+where_analogy_breaks: "Picturing a central idempotent as a band-pass filter that retains nearly all modes captures its tiny Plancherel share, but hides why Stage 04 splits the level across two distinct primes $p_0$ and $p_1$: holding one prime fixed at $1$ while bounding the other kills the definite subgroup factor and forces every contributing Bessel element to be purely unipotent."
 sources:
   - title: "The characters of the finite general linear groups"
     citation: "J. A. Green, Trans. Amer. Math. Soc. 80 (1955), 402–447."
@@ -22,6 +22,7 @@ lean_anchors:
   - 04_spanning/moments.lean#New.Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le
 child_concepts:
   - prime-number
+  - poincare-map
   - trace-comparison
   - hilbert-schmidt-norm
   - bessel-orbital-integral
@@ -31,20 +32,20 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-Whenever a finite symmetry group $G$ acts by rotations (unitary maps) on a complex vector space $V$, that space breaks apart into mutually perpendicular irreducible blocks. A **central idempotent** is a weighted average $z = \sum_{g \in G} z(g)\, g$ in the group algebra $\mathbb{C}[G]$ that satisfies two rules: its weights depend only on conjugacy classes (it commutes with every group element—hence *central*), and applying it twice is the same as applying it once ($z^2 = z$—hence *idempotent*). In any unitary representation of $G$, a **central idempotent** automatically acts as an orthogonal projection onto a $G$-stable subspace (`IsCentralProj.isSymmetricProjection`). Its coefficient at the identity, $\operatorname{Re} z(1) = \sum_{g \in G} |z(g)|^2$, is its **Plancherel share**: the fraction of the regular representation that $z$ retains.
+Whenever a finite symmetry group $G$ acts by rotations (unitary maps) on a complex vector space $V$, that space breaks apart into mutually perpendicular irreducible blocks. A **central idempotent** is a weighted average $z = \sum_{g \in G} z(g)\, g$ in the group algebra $\mathbb{C}[G]$ that satisfies two rules: its weights depend only on conjugacy classes (it commutes with every group element—hence *central*), and applying it twice is the same as applying it once ($z^2 = z$—hence *idempotent*). In any unitary representation of $G$, a **central idempotent** automatically acts as an orthogonal projection onto a $G$-stable subspace. Its coefficient at the identity, $\operatorname{Re} z(1) = \sum_{g \in G} |z(g)|^2$, is its **Plancherel share**: the fraction of the regular representation that $z$ retains.
 
 In Stage 04, the finite group is $\bar{G} = G_{p_0} \times G_{p_1}$, a product of matrix groups $\mathrm{GL}_r(\mathbb{F}_w)$ over residue fields above two distinct level {{concept:prime-number|indivisible whole numbers $p_0, p_1$}}. Stage 04 needs to filter the principal-level automorphic forms down to a clean "target" subspace of **good forms** that simultaneously supports two demands:
 
 1. **Cuspidality for matching traces:** At least one place above each level prime carries a **primitive polynomial label**—an irreducible monic degree-$r$ polynomial over the residue field whose roots generate the full multiplicative group of the degree-$r$ extension—inducing a **cuspidal type** that unlocks {{concept:trace-comparison|matching spherical Hecke traces between indefinite and definite unitary spaces}}.
-2. **Negligible energy loss on the Poincaré map:** The complement $1 - e_0$ (the "bad types" lacking an allowed primitive label) must occupy such a tiny **Plancherel share** that projecting the scaled Poincaré map $P$ onto the good forms loses almost none of its {{concept:hilbert-schmidt-norm|root-sum-of-squares operator energy}}.
+2. **Negligible energy loss on the averaging bridge:** The complement $1 - e_0$ (the "bad types" lacking an allowed primitive label) must occupy such a tiny **Plancherel share** that projecting the scaled {{concept:poincare-map|linear averaging bridge sending definite source forms on $X_0$ to automorphic forms on $Y_0$}} $P$ onto the good forms loses almost none of its {{concept:hilbert-schmidt-norm|root-sum-of-squares operator energy}}.
 
-Stage 04 builds one **good idempotent** $e_{p_0} \in \mathbb{C}[G_{p_0}]$ above $p_0$ and a second **good idempotent** $e_{p_1} \in \mathbb{C}[G_{p_1}]$ above $p_1$, and takes their tensor product $e_0 = e_{p_0} \otimes e_{p_1}$. Classical counting of monic irreducible and primitive polynomials over finite fields proves `bad_types_rare`: each complement $1 - e_{p_i}$ has identity coefficient $\operatorname{Re}((1 - e_{p_i})(1)) \le b^{-8} / 2$. Because $e_0$ factors across two primes, Stage 04 splits
+Stage 04 builds one **good idempotent** $e_{p_0} \in \mathbb{C}[G_{p_0}]$ above $p_0$ and a second **good idempotent** $e_{p_1} \in \mathbb{C}[G_{p_1}]$ above $p_1$, and takes their tensor product $e_0 = e_{p_0} \otimes e_{p_1}$. Classical counting of monic irreducible and primitive polynomials over finite fields proves that bad types are rare: each complement $1 - e_{p_i}$ has identity coefficient $\operatorname{Re}((1 - e_{p_i})(1)) \le b^{-8} / 2$. Because $e_0$ factors across two primes, Stage 04 splits
 $$1 - e_{p_0} \otimes e_{p_1} = (1 - e_{p_0}) \otimes 1 + e_{p_0} \otimes (1 - e_{p_1})$$
 and bounds each prime's loss separately while holding the other prime fixed at $1$, proving $\|(1 - e_0) P\|_{\mathrm{HS}}^2 \le 4 b^{-4} D_X$ via {{concept:bessel-orbital-integral|unfolded Petersson amplitude blocks and the induced unipotent character mean}}.
 
 ### Limits of the intuition
 
-Picturing a **central idempotent** as a clean band-pass filter that passes nearly $100\%$ of modes and rejects a tiny bad band captures the small **Plancherel share** $\operatorname{Re}((1 - e_{p_i})(1)) \le b^{-8}/2$ and the orthogonal projection property, but hides why *two* distinct level primes $p_0, p_1$ are algebraically indispensable. If the level used only a single prime $p$, bounding $\|(1 - e_p) P\|_{\mathrm{HS}}^2$ would sum over all $s \in G_p$, mixing elements of the full Bessel subgroup $\bar{R}_0 = \bar{U}_0 \bar{H}_0$ rather than just its unipotent radical $\bar{U}_0$. With two primes, holding $s(i+1) = 1$ in `Moments.lean::mem_besselU_of_reduction_eq_one` kills the $U(X_0)$ factor completely and forces every contributing Bessel element to be purely unipotent, reducing $\operatorname{tr}(r_\psi(s))$ to $D_X \psi_U(s)$.
+Picturing a **central idempotent** as a clean band-pass filter that passes nearly $100\%$ of modes and rejects a tiny bad band captures the small **Plancherel share** $\operatorname{Re}((1 - e_{p_i})(1)) \le b^{-8}/2$ and the orthogonal projection property, but hides why *two* distinct level primes $p_0, p_1$ are algebraically indispensable. If the level used only a single prime $p$, bounding $\|(1 - e_p) P\|_{\mathrm{HS}}^2$ would sum over all $s \in G_p$, mixing elements of the full Bessel subgroup $\bar{R}_0 = \bar{U}_0 \bar{H}_0$ rather than just its unipotent radical $\bar{U}_0$. With two primes, holding the opposite prime component equal to $1$ kills the definite $U(X_0)$ factor completely and forces every contributing Bessel element to be purely unipotent, reducing $\operatorname{tr}(r_\psi(s))$ directly to $D_X \psi_U(s)$.
 
 ## Level 2 — Undergrad Bridge
 

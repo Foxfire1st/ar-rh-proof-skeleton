@@ -1,8 +1,7 @@
 ---
 slug: quadratic-twist
 term: quadratic twist
-aliases:
-  - Legendre symbol
+aliases: []
 inline_glimpse: "Multiplying a Dirichlet character χ modulo N by the Legendre symbol (·/d) of an odd prime d coprime to N, yielding a non-principal character modulo N·d whose L-function family admits zero-density control."
 visual_ref: assets/stage01-one-sided-landau-funnel.svg
 where_analogy_breaks: "A quadratic twist $\\chi \\cdot (\\cdot/d)$ does not remove zeros of $L(\\chi, s)$ directly: it introduces a second family of poles with opposite sign into the remainder's transform, so Stage 01 works only because a zero-density estimate selects a prime $d$ in the required congruence class whose twisted $L$-functions have no zeros in the target box."
@@ -34,7 +33,7 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-Fix an odd {{concept:prime-number|integer greater than $1$ divisible only by $1$ and itself}} $d$. The **Legendre symbol** $(n/d)$ answers a basic modular-arithmetic question about any integer $n$: is $n$ a perfect square modulo $d$?
+Fix an odd {{concept:prime-number|integer greater than $1$ divisible only by $1$ and itself}} $d$. The *Legendre symbol* $(n/d)$ answers a basic modular-arithmetic question about any integer $n$: is $n$ a perfect square modulo $d$?
 $$\left(\frac{n}{d}\right) = \begin{cases} 0 & \text{if } d \text{ divides } n, \\ +1 & \text{if } d \nmid n \text{ and } n \equiv a^2 \pmod d \text{ for some integer } a, \\ -1 & \text{otherwise.} \end{cases}$$
 For $d = 7$, the nonzero squares modulo $7$ are $1^2 \equiv 1$, $2^2 \equiv 4$, and $3^2 \equiv 2$, so $(1/7) = (2/7) = (4/7) = +1$ while $(3/7) = (5/7) = (6/7) = -1$.
 

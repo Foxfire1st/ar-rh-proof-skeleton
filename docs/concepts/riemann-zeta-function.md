@@ -27,6 +27,7 @@ child_concepts:
   - trivial-zeros
   - critical-strip
   - critical-line
+  - riemann-hypothesis
 ---
 
 # Riemann Zeta Function
@@ -37,7 +38,7 @@ For any real number $s > 1$, add the reciprocals of all positive whole numbers r
 $$\zeta(s) = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \dots$$
 For $s = 2$, Euler proved this sum equals $\pi^2 / 6$; for $s = 1$, it becomes the harmonic sum and diverges to infinity. Allowing $s$ to vary over {{concept:complex-plane|the two-dimensional grid of real and imaginary coordinates}}, this {{concept:infinite-series|unending sum of weighted reciprocals}} converges whenever $\operatorname{Re}(s) > 1$ and factors into an infinite product over all {{concept:prime-number|whole numbers above $1$ that have no smaller divisors}}.
 
-In 1859, Bernhard Riemann extended this formula to the entire plane (except a single pole at $s = 1$) using {{concept:analytic-continuation|the unique smooth extension of a complex function beyond where its original sum converges}}. That globally extended function is the **Riemann zeta function**. It vanishes at the negative even integers $-2, -4, -6, \dots$, which are called {{concept:trivial-zeros|predictable negative-integer zeros forced by the symmetry equation}}. Every other zero lies inside {{concept:critical-strip|the vertical band $0 < \operatorname{Re}(s) < 1$}}, and the Riemann Hypothesis states that every single one sits on {{concept:critical-line|the vertical line $\operatorname{Re}(s) = 1/2$}}.
+In 1859, Bernhard Riemann extended this formula to the entire plane (except a single pole at $s = 1$) using {{concept:analytic-continuation|the unique smooth extension of a complex function beyond where its original sum converges}}. That globally extended function is the **Riemann zeta function**. It vanishes at the negative even integers $-2, -4, -6, \dots$, which are called {{concept:trivial-zeros|predictable negative-integer zeros forced by the symmetry equation}}. Every other zero lies inside {{concept:critical-strip|the vertical band $0 < \operatorname{Re}(s) < 1$}}, and the {{concept:riemann-hypothesis|conjecture asserting every nontrivial zero lies on the symmetry midline}} states that every single one sits on {{concept:critical-line|the vertical line $\operatorname{Re}(s) = 1/2$}}.
 
 ### Limits of the intuition
 

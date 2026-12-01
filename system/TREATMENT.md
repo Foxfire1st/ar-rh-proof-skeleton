@@ -26,6 +26,12 @@ Every stage essay uses the exact `## Level N — ...` heading syntax expected by
 2. **`## Level 2 — Undergrad Bridge`:** Concrete toy analogies and actual spaces, norms, sums, or identities bridging intuition to the real proof mechanism.
 3. **`## Level 3 — Formal Lean Contract`:** Exact anchored Lean declaration signature, plain-math translation of hypotheses and conclusion, upstream file/line provenance, and verification status inherited from `audit/verification-status.json`.
 
+## Concept Card Editorial Targets
+
+- **`inline_glimpse` length and register:** Aim for **≤ 35 words** of plain English with no raw LaTeX or code formulas, so a hover popover delivers one self-contained intuition in a single glance.
+- **Keep raw Lean identifiers out of Level 1:** Write Level-1 stage prose, Concept Card Level-1 explanations, and `where_analogy_breaks` in plain mathematical English without raw Lean declaration names or `.lean` file paths; reserve Lean identifiers and file references for Levels 2–3 and the card's `lean_anchors` list.
+- **Editorial guidance, not a hard validator:** These two targets are enforced in human and reviewer editorial passes rather than by automated prose-blocking rules in `rh-validate`.
+
 ## Voice & Honesty
 
 - Clear, direct prose; present tense, active voice; no hype, exclamation marks, superlatives, or handwaving.

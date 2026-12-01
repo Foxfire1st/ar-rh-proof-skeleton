@@ -1,9 +1,7 @@
 ---
 slug: arithmetic-height
 term: arithmetic height
-aliases:
-  - product formula
-  - p-adic valuation
+aliases: []
 inline_glimpse: "A logarithmic measure combining ordinary archimedean size with prime-by-prime p-adic divisibility, locked together by the product formula so a nonzero algebraic quantity cannot be simultaneously small at every place."
 visual_ref: assets/stage01-twisted-lattice-product-formula.svg
 where_analogy_breaks: "Thinking of arithmetic height as the bit-length of a reduced fraction $a/b$ captures the cancellation in the rational product formula $|q| \\prod_p |q|_p = 1$, but misses why Stage 01 indexes families $y_\\iota$ over all prime isomorphisms $\\iota : \\mathbb{C} \\xrightarrow{\\sim} \\overline{\\mathbb{Q}}_l$: in `New.HeightLe`, a single uniform nonzero multiplier $H \\in \\mathbb{C}^\\times$ bounds archimedean conjugates while $y_\\iota$ varies with the prime twist $\\xi_\\iota$, and uniform $2$-adic boundedness forces $H$ to be algebraic so the product formula applies to its field norm $N_{\\mathbb{Q}(H)/\\mathbb{Q}}(H)$."
@@ -32,11 +30,11 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-Take any nonzero fraction written in lowest terms, say $q = \frac{12}{25} = 2^2 \cdot 3^1 \cdot 5^{-2}$. Besides measuring its ordinary size $|q| = \frac{12}{25}$, you can inspect $q$ through the lens of each {{concept:prime-number|indivisible whole number $p \in \{2, 3, 5, 7, \dots\}$}} by counting how many powers of $p$ divide it. That exponent—positive for factors in the numerator, negative for factors in the denominator, and $0$ for primes not dividing either—is the **$p$-adic valuation** $v_p(q)$. Turning the exponent into a multiplicative size $|q|_p = p^{-v_p(q)}$ makes numbers highly divisible by $p$ count as "$p$-adically small": here $|q|_2 = \frac{1}{4}$, $|q|_3 = \frac{1}{3}$, $|q|_5 = 25$, and $|q|_p = 1$ for every other prime.
+Take any nonzero fraction written in lowest terms, say $q = \frac{12}{25} = 2^2 \cdot 3^1 \cdot 5^{-2}$. Besides measuring its ordinary size $|q| = \frac{12}{25}$, you can inspect $q$ through the lens of each {{concept:prime-number|indivisible whole number $p \in \{2, 3, 5, 7, \dots\}$}} by counting how many powers of $p$ divide it. That exponent—positive for factors in the numerator, negative for factors in the denominator, and $0$ for primes not dividing either—is the *$p$-adic valuation* $v_p(q)$. Turning the exponent into a multiplicative size $|q|_p = p^{-v_p(q)}$ makes numbers highly divisible by $p$ count as "$p$-adically small": here $|q|_2 = \frac{1}{4}$, $|q|_3 = \frac{1}{3}$, $|q|_5 = 25$, and $|q|_p = 1$ for every other prime.
 
 Multiply all of these measurements together—the ordinary absolute value times every prime absolute value:
 $$|q| \cdot \prod_{p} |q|_p = \frac{12}{25} \cdot \frac{1}{4} \cdot \frac{1}{3} \cdot 25 \cdot 1 \cdot 1 \cdots = 1.$$
-Every prime factor in the numerator enlarges $|q|$ by $p$ while shrinking $|q|_p$ by $1/p$, and every prime factor in the denominator does the reverse. Taking logarithms turns this **product formula** into a zero-sum conservation law:
+Every prime factor in the numerator enlarges $|q|$ by $p$ while shrinking $|q|_p$ by $1/p$, and every prime factor in the denominator does the reverse. Taking logarithms turns this *product formula* into a zero-sum conservation law:
 $$\log |q| + \sum_{p} \log |q|_p = 0.$$
 A nonzero rational number therefore cannot be tiny in every sense at once; any deficit in ordinary size must be paid for by prime denominators somewhere else. **Arithmetic height** is the logarithmic ledger that tracks these upper bounds across the ordinary size and all {{term:prime-number|prime numbers}} simultaneously, so that bounds add cleanly when quantities are multiplied.
 

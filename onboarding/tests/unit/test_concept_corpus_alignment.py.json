@@ -1,0 +1,158 @@
+{
+  "path": "tests/unit/test_concept_corpus_alignment.py",
+  "proves": [
+    {
+      "anchor": {
+        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+        }
+      },
+      "facet": "Verifies 100% bidirectional slug equality between live docs/concepts/*.md files and site/docs/.vitepress/config.mts Foundational Concepts sidebar links when a paired memory tree is available.",
+      "id": "PRF-7RVEGZ",
+      "invariant": "INV-VGNZKV",
+      "origin": {
+        "handoffEntry": "rh-r19a-inv-vgnzkv-sidebar",
+        "leaf": "13a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "content": "sha256:f5fb055496b3589eed9fd49e35115c54a4e672247ee5316a079f4b1280774146",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_validate_concept_corpus_flags_alias_and_term_collisions"
+        }
+      },
+      "facet": "Verifies validate_concept_corpus emits concept-term-collision findings on the later sorted card when an alias on one card collides with another card's canonical term.",
+      "id": "PRF-BQCAA3",
+      "invariant": "INV-T2XTNN",
+      "origin": {
+        "handoffEntry": "rh-r19a-inv-t2xtnn-alignment-proofs",
+        "leaf": "13a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+        }
+      },
+      "facet": "Verifies the live docs/concepts/*.md corpus has zero concept-term-collision findings and zero total findings under validate_concept_corpus.",
+      "id": "PRF-CNXVCV",
+      "invariant": "INV-T2XTNN",
+      "origin": {
+        "handoffEntry": "rh-r19a-inv-t2xtnn-alignment-proofs",
+        "leaf": "13a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "content": "sha256:7a270fdd846ac592908e1919b79b938467cf2d7bf0fea610b607c4a9c4cf2c44",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_validate_concept_corpus_passes_clean_non_colliding_fixture"
+        }
+      },
+      "facet": "Verifies validate_concept_corpus returns both cards with zero findings on a clean non-colliding fixture.",
+      "id": "PRF-PTTGZC",
+      "invariant": "INV-T2XTNN",
+      "origin": {
+        "handoffEntry": "rh-r19a-inv-t2xtnn-alignment-proofs",
+        "leaf": "13a"
+      }
+    },
+    {
+      "anchor": {
+        "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+        "content": "sha256:805497f96498c1b4a0dcf212f0ac1e6d7eb07a2f307f73d9777b82c19baf3a65",
+        "locator": {
+          "kind": "symbol",
+          "name": "test_vitepress_sidebar_concept_links_unique_and_include_new_cards"
+        }
+      },
+      "facet": "Verifies site/docs/.vitepress/config.mts registers non-empty unique /concepts/<slug> sidebar links including riemann-hypothesis and poincare-map in both standalone CI and paired-memory runs.",
+      "id": "PRF-TMG6RH",
+      "invariant": "INV-VGNZKV",
+      "origin": {
+        "handoffEntry": "rh-r19a-inv-vgnzkv-sidebar",
+        "leaf": "13a"
+      }
+    }
+  ],
+  "realizes": [],
+  "references": {
+    "1": {
+      "note": "Asserts `site/docs/.vitepress/config.mts` registers non-empty unique `/concepts/<slug>` links including `riemann-hypothesis` and `poincare-map`.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:805497f96498c1b4a0dcf212f0ac1e6d7eb07a2f307f73d9777b82c19baf3a65",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_vitepress_sidebar_concept_links_unique_and_include_new_cards"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "2": {
+      "note": "Verifies `validate_concept_corpus` emits `concept-term-collision` findings when one card's alias collides with another card's canonical term.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:f5fb055496b3589eed9fd49e35115c54a4e672247ee5316a079f4b1280774146",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_validate_concept_corpus_flags_alias_and_term_collisions"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "3": {
+      "note": "Verifies `validate_concept_corpus` returns both cards with zero findings on a clean non-colliding fixture.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:7a270fdd846ac592908e1919b79b938467cf2d7bf0fea610b607c4a9c4cf2c44",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_validate_concept_corpus_passes_clean_non_colliding_fixture"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    },
+    "4": {
+      "note": "Verifies zero `concept-term-collision` findings, zero total findings, and exact slug equality between live `docs/concepts/*.md` and `site/docs/.vitepress/config.mts` when a paired memory root is available.",
+      "targets": [
+        {
+          "anchor": {
+            "blob": "17601c2a151836feeb930e3ef69925587cd3f083",
+            "content": "sha256:a0dd0fc401e9b72481019235c83d8d8ee4df5f38bf2cb3c2385ec33f4d4ed666",
+            "locator": {
+              "kind": "symbol",
+              "name": "test_live_concept_corpus_has_zero_collisions_and_matches_vitepress_sidebar"
+            }
+          },
+          "kind": "test"
+        }
+      ]
+    }
+  },
+  "schema": "ar-onboarding-file/v1"
+}
