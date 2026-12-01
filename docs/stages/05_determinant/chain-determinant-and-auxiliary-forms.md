@@ -21,6 +21,8 @@ Why can we not compute $Z(\vartheta)$ in one step? Because after the very first 
    $$\frac{Z(\vartheta)}{Z(1)} = \Bigl(\mathrm{Nm}(Q)^{e/2} \prod_{1 \le i < j \le m} \mathrm{quotientRatio}_{i,j}(\vartheta)\Bigr)^d \prod_{j=1}^m \frac{Z_j(\vartheta^j)}{Z_j(1)}.$$
    Under {{term:regular-twist-family|small ratios}}, each of the $\binom{m}{2} \le m^2$ {{concept:hecke-l-value-ratio|quotient ratios}} contributes $t$ inverse critical ratios of {{concept:arithmetic-height|height}} at most $x_1$, so the inverse scalar has height at most $m^2 t x_1$ (`HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio`), which `LongForms.lean` upgrades via `D.le_of_hasLogBound` to $\le b$.
 
+The point of this split is that each factor $Z_j(\vartheta^j)/Z_j(1)$ is an honest single-lift ratio that Stage 06 can bound on its own, through {{concept:idle-direction-repayment|idle-direction repayment}}, while the leftover twist dependence stays inside the cheap quotient-ratio scalar of height $\le b$. Add the $m$ single-lift heights and the $-D.\mathrm{mainAmount}$ floor of Theorem C appears; that floor is the lower-bound pillar behind the {{concept:riemann-hypothesis|Riemann hypothesis}}, forcing every nontrivial zero onto the {{concept:critical-line|critical line}}.
+
 Finally, `NormOfChain.lean` proves `D.range_goodLift_le`: the range of `D.goodLift ϑ j` is spanned by lifts of good Hecke eigenforms landing inside a good polynomial-label idempotent—an interface exported directly to Stages 06 and 07 (`06_one_lift/gluing_maps`, `06_one_lift/lift_volume_height`, `07_congruences/fit_twists_exist`).
 
 ### Right panel: Two square grids, $m^2$ turns, and basis-completion lifts (`SpanningForms.lean`)

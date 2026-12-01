@@ -2,9 +2,9 @@
 slug: crystalline-dual-defect
 term: crystalline dual defect
 aliases: ["dual defect", "crystalline loss", "local defect bound", "summand class", "far jump window", "odd class bound"]
-inline_glimpse: "The normalized length of crystalline cocycles of a summand's Tate dual modulo those cup-orthogonal to congruent lattices, uniformly bounded at every prime l by [G_l : Gamma] * rank(L_c) * defectBound(D, l) / s and summing across all primes well inside D.denominatorBudget."
+inline_glimpse: "The exact length by which torsion crystalline classes miss honest ones, bounded uniformly at every prime and summed across primes far inside the denominator budget."
 visual_ref: assets/stage07-kummer-chart-defect-regimes.svg
-where_analogy_breaks: "Treating crystalline dual defect as a small constant correction at each prime hides why its exact formula depends on (2b)! and a product over (b - 30 h_2^3, b + 30 h_2^3] raised to h_2^3: that factorial-and-interval product automatically vanishes at all primes l > 2b (outside a narrow band near b) while summing with log l across all primes to at most 4 * 10^6 * e^180 * f * (m/k) * b * log b, still dwarfed by D.denominatorBudget = f * a * (log b)^3 / (m * k)."
+where_analogy_breaks: "Reading the crystalline dual defect as a small constant correction at each prime hides why its exact formula depends on (2b)! and a product over (b - 30 h_2^3, b + 30 h_2^3] raised to h_2^3: that factorial-and-interval product automatically vanishes at all primes l > 2b (outside a narrow band near b) while summing with log l across all primes to at most 4 * 10^6 * e^180 * f * (m/k) * b * log b, still dwarfed by D.denominatorBudget = f * a * (log b)^3 / (m * k)."
 sources:
   - title: "Torsion p-adic Galois representations and a conjecture of Fontaine"
     citation: "T. Liu, Ann. Sci. Éc. Norm. Supér. 40 (2007), 633–674."
@@ -15,6 +15,9 @@ sources:
   - title: "Class fields of abelian extensions of Q"
     citation: "B. Mazur & A. Wiles, Invent. Math. 76 (1984), 179–330."
     kind: paper
+  - title: "Cohomology of Number Fields"
+    citation: "J. Neukirch, A. Schmidt & K. Wingberg, 2nd ed., Grundlehren der mathematischen Wissenschaften 323, Springer, 2008."
+    kind: book
 lean_anchors:
   - 07_congruences/crystalline_defect.lean#New.Selmer.IsSummandClass
   - 07_congruences/crystalline_defect.lean#New.Selmer.farWindowStart
@@ -30,29 +33,26 @@ child_concepts:
   - regular-twist-family
   - arithmetic-height
   - prime-number
+  - anticyclotomic-selmer-twisting
 ---
 
 # Crystalline Dual Defect
 
 ## Level 1 — First-Principles
 
-When Ribet's method turns a congruence modulo $\ell^M$ into a torsion Galois cocycle in one of the summands of a theta lift (either the rank-$r$ {{concept:galois-main-summand|Galois main summand}} $L_{\mathrm{none}}$ or one of the $t$ inverse-cyclotomic character summands $L_{\mathrm{some}\,c}$), that torsion cocycle may miss the reductions of true crystalline cocycles above $\ell$. By local duality, the length by which it can miss—its **crystalline dual defect** (`dualDefect`)—is bounded by the normalized length of crystalline cocycles of the Tate dual $(L_c)^\vee(1)$ modulo those cup-orthogonal to the class of congruent lattices.
+When Ribet's method turns a congruence modulo $\ell^M$ into a torsion Galois class in one summand of a theta lift — either the rank-$r$ {{concept:galois-main-summand|Galois main summand}} or one of the $t$ inverse-cyclotomic character summands — that class need not be the reduction of an honest crystalline class above $\ell$. By local duality, the length by which it can miss is controlled by the normalized length of the crystalline classes of the Tate dual modulo those cup-orthogonal to the class of congruent lattices. That length is the **crystalline dual defect**: a single number that says exactly how much local $p$-adic Hodge theory costs at a given prime.
 
-`LocalLoss/CrystallineDefect.lean` binds the four abstract prime regimes of {{concept:kummer-chart-cup-orthogonality|Kummer chart cup orthogonality}} to the actual weights and level primes of the admissible data $D$. At each complex embedding $\sigma$ of $E$, the **far jump window** begins at $S = \mathrm{farWindowStart}(D, i, \sigma) = w_i(\sigma) - 2t$ (anchored at $b = D.\mathrm{natB}$ on `D.bPlaces` and $D.\mathrm{offWeight}$ elsewhere) and has width $4t$, while low jumps sit in $[-\eta, \eta]$ with $\eta = h_2^2 + 1$ ($h_2 = D.\mathrm{halfGap} = D.r^8$). Packaging all summands $L_c$ into a **summand class** (`IsSummandClass`) lets Stage 07 prove one uniform prime-by-prime bound (`New.Selmer.normLength_dualDefect_le_of_isSummandClass`):
-
+The four abstract regimes of {{concept:kummer-chart-cup-orthogonality|Kummer chart cup orthogonality}} then get bound to the actual weights and level primes of the admissible data. At each complex embedding $\sigma$ of the CM field, the **far jump window** begins at $S = w(\sigma) - 2t$ — anchored at $b$ on the far-weight places and at the off-weight elsewhere — and has width $4t$, while low jumps sit in $[-\eta, \eta]$ with $\eta = h_2^2 + 1$ and $h_2 = r^8$. Packaging all summands into one **summand class** lets Stage 07 prove a single uniform prime-by-prime bound:
 $$\mathrm{normLength}\Bigl(\mathrm{dualDefect}\bigl(\mathrm{InClass}\ F\ K\ U,\; L_c^\vee(1)\bigr)\Bigr) \;\le\; [G_\ell : \Gamma]\cdot \mathrm{rank}(L_c)\cdot \frac{\mathrm{defectBound}(D, \ell)}{s},$$
+where the summand divisor $s \in \{1, t\}$ equals $1$ for the main summand and $t$ for each character summand, so summing across all $t$ characters contributes at most one more copy of the bound. The **crystalline loss** and the defect bound are explicit:
+$$\mathrm{crystallineLoss}(h, b, \ell) \;=\; v_\ell\!\Bigl((2b)!\cdot \Bigl(\prod_{k \in (b - 30 h^3,\; b + 30 h^3]} k\Bigr)^{h^3}\Bigr), \qquad \mathrm{defectBound}(D, \ell) \;=\; 10^6 \cdot \frac{m}{k}\bigl(b\,v_\ell(M) + \mathrm{crystallineLoss}(h_2, b, \ell)\bigr),$$
+with the convention that $b - 30h^3$ is truncated at $0$. Multiplying by $4f$ gives the **local defect bound**, the quantity that enters the global ledger.
 
-where the summand divisor $s \in \{1, D.t\}$ equals $1$ for the main summand and $D.t$ for each of the $t$ character summands (so summing across all $t$ characters contributes at most one more copy of `defectBound`!). Here the **crystalline loss** and `defectBound` are given explicitly by
-
-$$\mathrm{crystallineLoss}(h, b, \ell) \;=\; v_\ell\!\Bigl((2b)!\cdot \Bigl(\prod_{k \in (b - 30 h^3,\; b + 30 h^3]} k\Bigr)^{h^3}\Bigr), \qquad \mathrm{defectBound}(D, \ell) \;=\; 10^6 \cdot \frac{m}{k}\bigl(b\,v_\ell(M) + \mathrm{crystallineLoss}(h_2, b, \ell)\bigr)$$
-
-(using truncated $\mathbb{N}$-subtraction on $b - 30 h^3$). Multiplying by $4f$ gives the **local defect bound** $\mathrm{localDefectBound}(D, \ell) = 4f\cdot \mathrm{defectBound}(D, \ell)$.
-
-Why does this single formula seal the entire proof? When `FitTwistsExist.lean` sums the $\log\ell$-weighted error terms over any finite set $T$ of {{concept:prime-number|primes}} (`sum_localDefectBound_mul_log_le`), $\sum_{\ell \in T} \mathrm{localDefectBound}(D, \ell)\log\ell \le 4\cdot 10^6 e^{180} f (m/k) b \log b$. Combining that with the negligible sums from the **odd class bound** ($\le x^{2000}$), {{concept:anticyclotomic-selmer-twisting|simultaneous $m$-fold Selmer twisting tolerance}} $e'_\ell$ ($\le x^{999}$), denominator error ($\le x^{4000}$), and `StdClasses` ($\le x^{30}$) fits strictly inside {{concept:regular-twist-family|the denominator budget}} $D.\mathrm{denominatorBudget} = f a \log^3 b / (m k)$ (`sum_clearingBound_add_padicValNat_le`)—because $a = xb$ carries an extra factor of $x \gg m^2 e^{180}$—proving **`New.exists_isRegularFamily`** and closing the final black box of the entire proof.
+Why does this one formula seal the proof? Summing the $\log\ell$-weighted local defect over any finite set $T$ of {{concept:prime-number|primes}} gives at most $4\cdot 10^6 e^{180} f (m/k) b \log b$. Combined with the negligible sums from the **odd class bound** ($\le x^{2000}$), the {{concept:anticyclotomic-selmer-twisting|simultaneous $m$-fold Selmer twisting tolerance}} ($\le x^{999}$), the denominator error ($\le x^{4000}$), and the $U(1)$ class number ($\le x^{30}$), it fits strictly inside {{concept:regular-twist-family|the denominator budget}} $D.\mathrm{denominatorBudget} = f a \log^3 b / (m k)$ — because $a = xb$ carries an extra factor of $x \gg m^2 e^{180}$. That is the whole global loss: no term depends on the unknown sizes of the even class groups.
 
 ### Limits of the intuition
 
-Notice why the **crystalline loss** has two distinct pieces inside $v_\ell(\cdots)$: $(2b)!$ pays for all small and medium primes $\ell \le 2b$ (where generic weight separation fails and the two-size/Behrend-sparse Kummer chart bounds apply), while $\bigl(\prod_{(b - 30h_2^3, b + 30h_2^3]} k\bigr)^{h_2^3}$ pays for the finitely many large primes $\ell > 2b$ that happen to divide an integer close to $b$ (violating `NoMultipleNear`). At every other large prime $\ell > 2b$ not dividing $M$, $\mathrm{defectBound}(D, \ell) = 0$ identically!
+Notice why the crystalline loss has two distinct pieces inside the valuation: $(2b)!$ pays for all small and medium primes $\ell \le 2b$ — where generic weight separation fails and the two-size / Behrend-sparse chart bounds apply — while the product over the narrow band $(b - 30h_2^3, b + 30h_2^3]$ pays only for the finitely many large primes $\ell > 2b$ that happen to divide an integer close to $b$. At every other large prime $\ell > 2b$ not dividing $M$, the defect bound is identically zero.
 
 ## Level 2 — Undergrad Bridge
 

@@ -4,7 +4,7 @@ term: regular twist family
 aliases: ["regular family of twists", "m-fold twist", "small ratios", "denominator budget", "projection clearing"]
 inline_glimpse: "A prime-by-prime family of m-fold anticyclotomic twists theta(iota) with modulus coprime to l, inverse L-value ratios of height at most x_1, and lift/projection denominators summing within f*a*(log b)^3 / (m*k)."
 visual_ref: assets/stage05-theorem-c-blueprint.svg
-where_analogy_breaks: "Picturing a regular twist family as picking one good character twist that works at all primes simultaneously is false: each prime embedding iota : C -> Qbar_l gets its own m-fold twist theta(iota) whose modulus Q(theta(iota)) is coprime to l, and the global arithmetic height bound stitches those per-prime choices together only because the clearing matrix in TwistedLattice is twist-independent while the denominator budget sums across all primes l."
+where_analogy_breaks: "Picturing a regular twist family as picking one good character twist that works at all primes simultaneously is false: each prime embedding iota : C -> Qbar_l gets its own m-fold twist theta(iota) whose modulus Q(theta(iota)) is coprime to l, and the global arithmetic height bound stitches those per-prime choices together only because the clearing matrix in the twisted-lattice formalism is twist-independent while the denominator budget sums across all primes l."
 sources:
   - title: "p-adic Automorphic Forms on Shimura Varieties"
     citation: "H. Hida, Springer Monographs in Mathematics, Springer (2004)."
@@ -26,29 +26,29 @@ child_concepts:
   - twisted-lattice
   - arithmetic-height
   - hecke-l-value-ratio
-  - rallis-inner-product
+  - gram-determinant
 ---
 
 # Regular Twist Family
 
 ## Level 1 — First-Principles
 
-To prove Theorem C's lower bound inside Stage 01's {{concept:twisted-lattice|twisted-lattice height formalism}}, the proof must compare the untwisted chain volume $Z(1)$ against a twisted chain volume $Z(\xi_\iota)$ at every {{concept:prime-number|prime}} $\ell$ and embedding $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$. If we used the trivial twist $\xi_\iota = 1$, the ratio $Z(1)/Z(1) = 1$ would give zero lower bound. If we picked an arbitrary twist $\xi_\iota$, two things could go wrong: the twist's modulus could collide with $\ell$, its auxiliary $L$-value ratios could blow up, or congruences between lifted forms and non-lifted forms could create huge $\ell$-adic denominators when projecting onto the space of lifts.
+To prove Theorem C's lower bound inside Stage 01's {{concept:twisted-lattice|twisted-lattice height formalism}}, the proof must compare the untwisted chain volume $Z(1)$ against a twisted chain volume $Z(\xi_\iota)$ at every {{concept:prime-number|prime}} $\ell$ and embedding $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$. If we used the trivial twist $\xi_\iota = 1$, the ratio $Z(1)/Z(1) = 1$ would give zero lower bound. If we picked an arbitrary twist $\xi_\iota$, three things could go wrong: the twist's modulus could collide with $\ell$, its auxiliary $L$-value ratios could blow up, or congruences between lifted forms and non-lifted forms could create huge $\ell$-adic denominators when projecting onto the space of lifts.
 
-A **regular twist family** (`New.Data.IsRegularFamily`) is the exact contract specifying what makes a family of twists $\theta(\iota)$ usable across all seven downstream consumers in Stages 05, 06, and 07. Each $\theta(\iota)$ is an **m-fold twist** (`D.MFoldTwist`)—an anticyclotomic character of $U(1)$ of weight $0$, tamely ramified on a set of places $Q$ prime to $MN$ and disjoint from its conjugate, whose first $m$ powers $\theta(\iota)^1, \dots, \theta(\iota)^m$ remain nontrivial at every place of $Q$. To be regular, the family $\theta$ must satisfy two joint requirements:
+A **regular twist family** is the exact contract specifying what makes a family of twists $\theta(\iota)$ usable across all seven downstream consumers in Stages 05, 06, and 07. Each $\theta(\iota)$ is an **m-fold twist** — an anticyclotomic character of $U(1)$ of weight $0$, tamely ramified on a set of places $Q$ prime to $MN$ and disjoint from its conjugate, whose first $m$ powers $\theta(\iota)^1, \dots, \theta(\iota)^m$ remain nontrivial at every place of $Q$. To be regular, the family must satisfy two joint requirements:
 
-1. **Small ratios (`HasSmallRatios`):** For every prime $\ell$ and embedding $\iota$, the norm $\mathrm{Nm}(Q)$ of the twist modulus is coprime to $\ell$, and for every $1 \le j \le m$ and every {{concept:hecke-l-value-ratio|ramified critical pair}}, the inverse $L$-value ratios at $\theta(\iota)^j$ and $\theta(\iota)^{-j}$ have {{concept:arithmetic-height|global arithmetic height}} at most $x_1$.
-2. **Denominators within budget (`IsDenominatorBound`):** For every lift index $1 \le j \le m$, there is a sequence of real numbers $\gamma(\ell)$ whose sum over every finite set of primes stays within the **denominator budget**
+1. **Small ratios:** For every prime $\ell$ and embedding $\iota$, the norm $\mathrm{Nm}(Q)$ of the twist modulus is coprime to $\ell$, and for every $1 \le j \le m$ and every {{concept:hecke-l-value-ratio|ramified critical pair}}, the inverse $L$-value ratios at $\theta(\iota)^j$ and $\theta(\iota)^{-j}$ have {{concept:arithmetic-height|global arithmetic height}} at most $x_1$.
+2. **Denominators within budget:** For every lift index $1 \le j \le m$, there is a sequence of real numbers $\gamma(\ell)$ whose sum over every finite set of primes stays within the **denominator budget**
    $$\mathrm{denominatorBudget} = \frac{f a \log^3 b}{m k},$$
-   such that at every $\iota \mid \ell$ the $j$-th power $\theta(\iota)^j$ satisfies two $\ell$-adic bounds (`HasDenominatorsLe`):
-   - **Projection clearing (`ClearsProjection`):** Some linear operator $\Lambda$ on the space $Z$ of good lifts from $W_j$, with $\log|\iota(\det \Lambda)| \ge -(\dim Z)\, r\, \gamma(\ell)$, clears all $\ell$-adic denominators when projecting integral forms orthogonal to false lifts onto $Z$.
+   such that at every $\iota \mid \ell$ the $j$-th power $\theta(\iota)^j$ satisfies two $\ell$-adic bounds:
+   - **Projection clearing:** Some linear operator $\Lambda$ on the space $Z$ of good lifts from $W_j$, with $\log|\iota(\det \Lambda)| \ge -(\dim Z)\, r\, \gamma(\ell)$, clears all $\ell$-adic denominators when projecting integral forms orthogonal to false lifts onto $Z$.
    - **Main-pair projection bound:** For every {{term:hecke-l-value-ratio|main pair}} $p$ for $j$, the inner product of projections of two test forms onto the line of the rank-one theta lift of $\nu \theta(\iota)^j$ has $\ell$-adic norm at most $e^{\gamma(\ell)}$.
 
-Notice the clean architectural separation: Stage 05 (`FitTwists.lean`) *defines* this contract (note that the file is named `FitTwists.lean` while the Lean predicate is `IsRegularFamily`—the upstream reading guide notes *"fit for regular"*); Stage 06 (`06_one_lift`) *consumes* it to bound the height of each single-lift determinant ratio $Z_j(1)/Z_j(\theta(\iota)^j)$; and Stage 07 (`07_congruences`) *constructs* such a family (`exists_isRegularFamily`) via Galois representations, Ribet's method, and Selmer-group twisting.
+Notice the clean architectural separation: Stage 05 *defines* this contract (the upstream file is named "FitTwists", short for "fit for regular"); Stage 06 *consumes* it to bound the height of each single-lift determinant ratio $Z_j(1)/Z_j(\theta(\iota)^j)$; and Stage 07 *constructs* such a family through Galois representations, Ribet's method, and Selmer-group twisting.
 
 ### Limits of the intuition
 
-Thinking of a **regular twist family** as a single "lucky character" misses the core geometric idea of `TwistedLattice`: no single finite-modulus twist can be coprime to *every* prime $\ell$ simultaneously, nor simultaneously avoid congruence primes everywhere. Instead, $\theta$ is a *function* $\iota \mapsto \theta(\iota)$ assigning a tailored **m-fold twist** to each prime-place isomorphism $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$. What makes that per-prime freedom legitimate is that `HeightLe` sums $\ell$-adic bounds across primes while `TwistedLattice` pairs the single untwisted archimedean {{concept:gram-determinant|squared volume bound}} against $\theta(\iota)$ at each prime $\ell$.
+Thinking of a regular twist family as a single "lucky character" misses the core geometric idea: no single finite-modulus twist can be coprime to *every* prime $\ell$ simultaneously, nor simultaneously avoid congruence primes everywhere. Instead, $\theta$ is a *function* $\iota \mapsto \theta(\iota)$ assigning a tailored m-fold twist to each prime-place isomorphism $\iota : \mathbb{C} \simeq \overline{\mathbb{Q}}_\ell$. What makes that per-prime freedom legitimate is that the height bound sums $\ell$-adic bounds across primes while the twisted-lattice formalism pairs the single untwisted archimedean {{concept:gram-determinant|squared volume bound}} against $\theta(\iota)$ at each prime $\ell$.
 
 ## Level 2 — Undergrad Bridge
 

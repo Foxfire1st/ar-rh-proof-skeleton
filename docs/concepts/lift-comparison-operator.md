@@ -2,9 +2,9 @@
 slug: lift-comparison-operator
 term: lift comparison operator
 aliases: ["lift compression", "compressed comparison operator", "comparison determinant"]
-inline_glimpse: "A family of self-adjoint integral operators U_theta = n_Aut * hk^2 * glue_theta * glue_theta^* on V_j whose compression pr U_theta onto the lift subspace satisfies Z_j(theta) * det(pr U_theta) = C * rho_theta^d, turning the lift determinant ratio into a ratio of compressed determinants times inverse Hecke values."
+inline_glimpse: "A family of self-adjoint operators built from the gluing map, whose compressed determinant turns the twisted-versus-untwisted lift ratio into two computable factors."
 visual_ref: assets/stage06-comparison-operator-volume.svg
-where_analogy_breaks: "Viewing U_theta as a simple change-of-basis operator between the untwisted and twisted lift subspaces is misleading: V_j at twist theta and V_j at twist 1 carry different level structures, so U_theta acts separately on each twisted space FormV and links them only through the twist-independent quadratic form U^o on W_j and the determinant identity Z_j(theta) * Delta(theta) = C * rho_theta^d."
+where_analogy_breaks: "Reading the lift comparison operator as a simple change-of-basis operator between the untwisted and twisted lift subspaces is misleading: the target space at twist theta and at twist 1 carry different level structures, so the operator acts separately on each twisted space and links them only through the twist-independent quadratic form on W_j and the determinant identity Z_j(theta) * Delta(theta) = C * rho_theta^d."
 sources:
   - title: "Yoshida lifts and Selmer groups"
     citation: "S. Böcherer, N. Dummigan & R. Schulze-Pillot, J. Math. Soc. Japan 64 (2012), 1353–1401."
@@ -15,6 +15,9 @@ sources:
   - title: "Congruences of cusp forms and special values of their zeta functions"
     citation: "H. Hida, Invent. Math. 63 (1981), 225–261."
     kind: paper
+  - title: "Topics in Classical Automorphic Forms"
+    citation: "H. Iwaniec, Graduate Studies in Mathematics 17, American Mathematical Society, 1997."
+    kind: book
 lean_anchors:
   - 06_one_lift/lift_volume_height.lean#New.Data.IsComparisonOperator
   - 06_one_lift/lift_volume_height.lean#New.Data.comparisonOp
@@ -35,25 +38,25 @@ child_concepts:
 
 For a single lift $\Theta_{j,\vartheta} : W_j \to V_j$, we want to bound the ratio $Z_j(1) / Z_j(\vartheta)$ of untwisted to twisted {{concept:gram-determinant|Gram determinants}} $Z_j(\vartheta) = \det(\Theta_{j,\vartheta}^* \Theta_{j,\vartheta})$. Direct comparison is obstructed because the twisted and untwisted target spaces have different congruence levels at $Q$, so you cannot simply multiply one lift matrix by the inverse of the other.
 
-A **lift comparison operator** $U_\vartheta$ resolves this cleanly by acting on the target space $\mathrm{FormV}$ at each twist $\vartheta$ and compressing it onto the $d$-dimensional range of the lift. Start with a pure linear-algebra fact (`normDet_sq_mul_det_compression`): for any injective map $u : U \to V$ between finite-dimensional inner-product spaces and any operator $T$ on $V$, if $\mathrm{pr}$ is the orthogonal projection onto $\mathrm{range}(u)$, then
+A **lift comparison operator** $U_\vartheta$ resolves this cleanly by acting on the target space at each twist and compressing onto the $d$-dimensional range of the lift. Start with a pure linear-algebra fact: for any injective map $u : U \to V$ between finite-dimensional inner-product spaces and any operator $T$ on $V$, if $\mathrm{pr}$ is the orthogonal projection onto $\mathrm{range}(u)$, then
 $$\det(u^* u)\cdot \det\bigl(\mathrm{pr}\,T|_{\mathrm{range}(u)}\bigr) = \det(u^* T u).$$
-Here $\mathrm{pr}\,U_\vartheta|_{\mathrm{range}(\Theta_{j,\vartheta})}$ is the **lift compression** (`liftCompression`), also called the **compressed comparison operator**, and $\Delta(\vartheta) = \det(\mathrm{pr}\,U_\vartheta)$ is its **comparison determinant**.
+Here $\mathrm{pr}\,U_\vartheta|_{\mathrm{range}(\Theta_{j,\vartheta})}$ is the **lift compression**, also called the **compressed comparison operator**, and $\Delta(\vartheta) = \det(\mathrm{pr}\,U_\vartheta)$ is its **comparison determinant**.
 
-Stage 06 builds the concrete family $U_\vartheta = \mathrm{comparisonOp}\ j\ \vartheta$ directly from {{concept:divided-lattice-gluing|the gluing map}}:
+Stage 06 builds the concrete family $U_\vartheta$ directly from {{concept:divided-lattice-gluing|the gluing map}}:
 $$U_\vartheta = n_{\mathrm{Aut}}\,\mathrm{hk}^2\,\mathrm{glue}_\vartheta \circ \mathrm{glue}_\vartheta^*,$$
-where $n_{\mathrm{Aut}} = D.\mathrm{chosenGroupOrder}$ clears automorphism orders and $\mathrm{hk} = \mathrm{hookNumberMinus}\ j$ is the hook number of the Young diagram $\mu^-$ on $V^\circ$. Why does this operator satisfy the `IsComparisonOperator` contract?
-1. **Twist-separated pullback:** Because $c'_\vartheta\,\mathrm{glue}_\vartheta^*\,\Theta_{j,\vartheta} = \Theta^\circ$ is independent of $\vartheta$ and $\|c'_1\|^2 / \|c'_\vartheta\|^2 = \Gamma_j(\vartheta) / \Gamma_j(1) = \rho_\vartheta$, we get
+where $n_{\mathrm{Aut}}$ clears automorphism orders and $\mathrm{hk}$ is a hook number attached to the smaller block. Why does this operator satisfy the comparison contract?
+1. **Twist-separated pullback:** Because the glued adjoint composed with the lift is independent of $\vartheta$, and the norm ratio equals $\Gamma_j(\vartheta) / \Gamma_j(1) = \rho_\vartheta$, we get
    $$\langle \Theta_{j,\vartheta} y',\, U_\vartheta \Theta_{j,\vartheta} y\rangle = \rho_\vartheta \langle y',\, U^\circ y\rangle$$
-   for a fixed positive-definite operator $U^\circ$ independent of $\vartheta$. Taking determinants immediately yields **`exists_normDet_sq_mul_det_eq`**:
+   for a fixed positive-definite operator $U^\circ$ independent of $\vartheta$. Taking determinants immediately yields
    $$Z_j(\vartheta)\cdot \Delta(\vartheta) = C \cdot \rho_\vartheta^d \qquad (C \neq 0 \text{ independent of } \vartheta).$$
    Dividing $\vartheta = 1$ by $\vartheta = \xi_\iota^j$ cancels the unknown constant $C$ identically:
    $$\frac{Z_j(1)}{Z_j(\xi_\iota^j)} = \frac{\Delta(\xi_\iota^j)}{\Delta(1)} \cdot \rho_{\xi_\iota^j}^{-d}.$$
-2. **Integrality and smallness:** Expanding $\mathrm{hk}^2\,\mathrm{id}$ on $\mathrm{FormTuples}\ j$ using {{concept:tight-frame|an overcomplete Parseval-style frame}} of integral tuples (`exists_tight_frame_formTuples`) rewrites $U_\vartheta$ as a finite sum of rank-one operators $n_{\mathrm{Aut}}\langle \varphi', \cdot\rangle \varphi'$ over glued integral forms $\varphi' = \mathrm{glue}_\vartheta(f_a)$. That makes $U_\vartheta$ preserve integrality at every prime $\ell \nmid \mathrm{Nm}(Q)$ (`comparisonOp_mem_integralForms`) and caps the operator norm of $U_1$ at $\exp(3 f m b \log^2 b)$ (`normSqAt_comparisonOp_le`).
-3. **Orthogonality to false lifts:** Every image $U_\vartheta(\Theta_{j,\vartheta} y)$ is a scalar multiple of $\mathrm{glue}_\vartheta(\Theta^\circ y)$, so by {{concept:false-lift-period|false-lift orthogonality}} it is orthogonal to all false lifts. That ensures the orthogonal projection $\mathrm{pr}$ neither inflates archimedean norms at $\vartheta = 1$ nor blows up $\ell$-adic denominators beyond {{concept:regular-twist-family|projection clearing}} (`ClearsProjection`).
+2. **Integrality and smallness:** Expanding the identity on the tuple space using {{concept:tight-frame|an overcomplete Parseval-style frame}} of integral tuples rewrites $U_\vartheta$ as a finite sum of rank-one operators over glued integral forms. That makes $U_\vartheta$ preserve integrality at every prime $\ell \nmid \mathrm{Nm}(Q)$ and caps the operator norm of $U_1$ at $\exp(3 f m b \log^2 b)$.
+3. **Orthogonality to false lifts:** Every image $U_\vartheta(\Theta_{j,\vartheta} y)$ is a scalar multiple of a glued period-lift form, so by {{concept:false-lift-period|false-lift orthogonality}} it is orthogonal to all false lifts. That ensures the orthogonal projection neither inflates archimedean norms at $\vartheta = 1$ nor blows up $\ell$-adic denominators beyond {{concept:regular-twist-family|projection clearing}}.
 
 ### Limits of the intuition
 
-Treating `IsComparisonOperator` as merely a factorization trick misses why *all five* fields of the structure are locked together. Without `isOrthogonalToFalseLifts`, projecting $U_\vartheta z$ onto $\mathrm{range}(\Theta_{j,\vartheta})$ could leak into false lifts—which would break both `normSqAt_starProjection_range_goodLift_le` (needed for the archimedean bound on $\Delta(1)$) and `ClearsProjection` (needed for the $\ell$-adic bound on $\Delta(\xi_\iota^j)$). And without the **tight frame** expansion over `FormTuples`, `glue_ϑ^*` alone would introduce uncontrolled denominators from the inner product on $V^\circ$.
+Treating the comparison contract as merely a factorization trick misses why *all five* of its clauses are locked together. Without orthogonality to false lifts, projecting $U_\vartheta z$ onto the lift range could leak into false lifts — which would break both the archimedean bound on $\Delta(1)$ and the $\ell$-adic bound on $\Delta(\xi_\iota^j)$. And without the tight-frame expansion, the glued adjoint alone would introduce uncontrolled denominators from the inner product on $V^\circ$.
 
 ## Level 2 — Undergrad Bridge
 

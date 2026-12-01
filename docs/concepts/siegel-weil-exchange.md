@@ -43,7 +43,7 @@ The **exchange identity** (`New.Exchange.exchange_identity`) then delivers three
    $$\|c\|^2 = C \cdot L_*(e) \neq 0, \qquad L_*(e) = \Bigl(\prod_{w \in S} q_w^{e^2}\Bigr)\prod_{z=1}^{e} \bigl|L^S(z, \nu)\bigr|^2,$$
    where $S$ is the set of places dividing $\mathfrak{m}$, $q_w$ is the residue cardinality at $w$, and $L^S(z, \nu)$ is the {{concept:hecke-l-value-ratio|partial Hecke L-value omitting the places in $S \cup \bar{S}$}}.
 
-Why does the proof care? Because replacing a theta integral over a large space $V$ by a theta integral over its smaller **complementary rank** partner $V'$—at a known cost controlled purely by $L_*(e)$—is the analytic engine that lets Stage 05 commute lifts past transposed lifts in the {{concept:theta-square-law|commuting theta square}} (`OneSquare.lean`) and lets Stage 06 execute three successive exchanges inside `ThreeExchanges.lean`.
+Why does the proof care? Because replacing a theta integral over a large space $V$ by a theta integral over its smaller **complementary rank** partner $V'$—at a known cost controlled purely by $L_*(e)$—is the analytic engine that lets Stage 05 commute lifts past transposed lifts in the {{concept:theta-square-law|commuting theta square}} — where the doubling trick of {{concept:seesaw-duality|seesaw duality}} turns the exchange into a square — and lets Stage 06 execute three successive exchanges inside `ThreeExchanges.lean`.
 
 ### Limits of the intuition
 

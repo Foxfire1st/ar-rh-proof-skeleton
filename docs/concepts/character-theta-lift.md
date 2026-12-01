@@ -2,9 +2,9 @@
 slug: character-theta-lift
 term: character theta lift
 aliases: ["four-block seesaw", "integral algebraic part", "multiplicative pigeonhole", "rank-one test form"]
-inline_glimpse: "Lifting a main-pair character nu * theta from U(1) to U(2z), where a four-block seesaw (12 + 4 + 4 + (2z - 20)) builds a rank-one test form whose p-adic pairing bound combines with the untwisted lift norm to yield negative height 6 * denominatorBudget - directionAmount on (p.ratio)^-1."
+inline_glimpse: "Turning a Hecke L-value ratio into a ratio of theta-lift sizes, then pairing it against an integral test form built from a four-block seesaw to force a negative height."
 visual_ref: assets/stage06-false-lifts-and-rank-one-blocks.svg
-where_analogy_breaks: "Thinking of the rank-one sharpness theorem from Stage 02 as directly producing a negative height reverses the sign ledger: the negative term -sum jetSize comes from the archimedean height of the untwisted lift norm ||phi_1||^2 (AlgebraicPartSize), whereas Stage 02 BoundAttained enters with a PLUS sign (+sum primeSum) to cap the upward p-adic valuation penalty below that archimedean credit so the net difference -(sum jetSize - sum primeSum) = -directionAmount stays negative."
+where_analogy_breaks: "Reading the rank-one sharpness theorem from Stage 02 as directly producing a negative height reverses the sign ledger: the negative term -sum jetSize comes from the archimedean height of the untwisted lift norm ||phi_1||^2 (AlgebraicPartSize), whereas Stage 02 BoundAttained enters with a PLUS sign (+sum primeSum) to cap the upward p-adic valuation penalty below that archimedean credit so the net difference -(sum jetSize - sum primeSum) = -directionAmount stays negative."
 sources:
   - title: "Theta liftings and Hecke L-functions"
     citation: "T. Yang, J. Reine Angew. Math. 485 (1997), 25–53."
@@ -15,6 +15,9 @@ sources:
   - title: "The Tate–Shafarevich group for elliptic curves with complex multiplication II"
     citation: "J. Coates, Z. Liang & R. Sujatha, J. Algebra 322 (2009), 2639–2668."
     kind: paper
+  - title: "Topics in Classical Automorphic Forms"
+    citation: "H. Iwaniec, Graduate Studies in Mathematics 17, American Mathematical Society, 1997."
+    kind: book
 lean_anchors:
   - 06_one_lift/twisted_value_heights.lean#New.Data.inner_pointForm_kernelForm
   - 06_one_lift/twisted_value_heights.lean#New.Data.isTestForm_trivialLiftClassSum_pointForm
@@ -27,37 +30,38 @@ child_concepts:
   - arithmetic-height
   - false-lift-period
   - regular-twist-family
+  - theta-correspondence
 ---
 
 # Character Theta Lift
 
 ## Level 1 — First-Principles
 
-To make Theorem C beat the naive $2/3$ barrier, Stage 06 needs a *negative* upper bound on the {{concept:arithmetic-height|global arithmetic height}} of the inverse {{concept:hecke-l-value-ratio|Hecke L-value ratio}} $(p.\mathrm{ratio}(\theta(\iota)^j))^{-1}$ for every {{term:hecke-l-value-ratio|main pair}} $p = (\nu, z)$. How can a height bound be negative? By turning $p.\mathrm{ratio}(\vartheta)$ into a ratio of squared norms of **character theta lifts**: lifting the character $\nu \vartheta$ from the rank-one unitary group $U(1)$ to the definite unitary group $U(2z)$ via the {{concept:rallis-inner-product|Rallis inner product formula}}.
+To make Theorem C beat the naive $2/3$ barrier, Stage 06 needs a *negative* upper bound on the {{concept:arithmetic-height|global arithmetic height}} of the inverse {{concept:hecke-l-value-ratio|Hecke L-value ratio}} $(p.\mathrm{ratio}(\theta(\iota)^j))^{-1}$ for every {{term:hecke-l-value-ratio|main pair}} $p = (\nu, z)$. How can a height bound be negative? By turning the ratio into a ratio of squared norms of **character theta lifts**: lifting the character $\nu \vartheta$ from the rank-one unitary group $U(1)$ to the definite unitary group $U(2z)$ via the {{concept:rallis-inner-product|Rallis inner product formula}}.
 
-Up to an integer power of the conductor norm $\mathrm{Nm}(Q)$, the inverse ratio $(p.\mathrm{ratio}(\vartheta))^{-1}$ equals $\|\varphi_1\|^2 / \|\varphi_\vartheta\|^2$, where $\varphi_1$ is the normalized untwisted lift and $\varphi_\vartheta$ is the normalized twisted lift. For any two **rank-one test forms** $\Xi, \Xi'$ on $U(2z)$—meaning forms that are $\ell$-adically integral and satisfy {{concept:false-lift-period|false-lift orthogonality}}—projecting them onto the complex line $\mathbb{C}\cdot \varphi_\vartheta$ yields a 4-factor identity:
+Up to an integer power of the conductor norm $\mathrm{Nm}(Q)$, the inverse ratio $(p.\mathrm{ratio}(\vartheta))^{-1}$ equals $\|\varphi_1\|^2 / \|\varphi_\vartheta\|^2$, where $\varphi_1$ is the normalized untwisted lift and $\varphi_\vartheta$ the normalized twisted lift. For any two **rank-one test forms** $\Xi, \Xi'$ on $U(2z)$ — forms that are $\ell$-adically integral and satisfy {{concept:false-lift-period|false-lift orthogonality}} — projecting them onto the complex line $\mathbb{C}\cdot \varphi_\vartheta$ yields a four-factor identity:
 $$\frac{\|\varphi_1\|^2}{\|\varphi_\vartheta\|^2} = \underbrace{\|\varphi_1\|^2}_{\text{(1)}} \cdot \underbrace{\langle \mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}_{\text{(2)}} \cdot \underbrace{\rho^{-2}}_{\text{(3)}} \cdot \underbrace{\frac{\rho^2}{\langle \Xi, \varphi_\vartheta\rangle\langle \varphi_\vartheta, \Xi'\rangle}}_{\text{(4)}},$$
 where $\rho = q_2.\mathrm{ratio}(\vartheta)$ is an auxiliary flat-pair ratio on rank $4$.
 
-To build a **rank-one test form** $\Xi$ whose pairing $\langle \Xi, \varphi_\vartheta\rangle$ is *not* overly divisible at $\ell$, Stage 06 uses a **four-block seesaw**, partitioning the $2z$ coordinates of `RankOneIndex p.z` into four pieces:
+To build a test form whose pairing with $\varphi_\vartheta$ is *not* overly divisible at $\ell$, Stage 06 uses a **four-block seesaw**, partitioning the $2z$ coordinates into four pieces:
 $$2z = 12 \;+\; 4 \;+\; 4 \;+\; (2z - 20).$$
-- **Block 1 (`Fin 12`):** carries a monomial derivative of a {{concept:theta-correspondence|rank-one dual-pair theta kernel}}, where Stage 02's sharpness theorem (`02_derivatives/bound_attained`) guarantees that some Taylor coefficient avoids excess $\ell$-adic divisibility beyond `localPrimeSumTotal l`.
-- **Block 2 (`Fin 4`):** carries the twist $\vartheta$ via an auxiliary flat pair $q_2$, contributing its **integral algebraic part** (and hence $\rho = q_2.\mathrm{ratio}(\vartheta)$).
-- **Blocks 3 & 4 (`Fin 4` and `Fin (2z - 20)`):** carry untwisted flat pairs $q_3$ and $q$; averaging over the huge fourth block via `trivialLiftClassSum` enforces {{term:false-lift-period|false-lift orthogonality}} (`isTestForm_trivialLiftClassSum_pointForm`).
+- **Block 1 (twelve coordinates):** carries a monomial derivative of a {{concept:theta-correspondence|rank-one dual-pair theta kernel}}, where Stage 02's sharpness theorem guarantees that some Taylor coefficient avoids excess $\ell$-adic divisibility.
+- **Block 2 (four coordinates):** carries the twist $\vartheta$ through an auxiliary flat pair, contributing its **integral algebraic part** (and hence $\rho$).
+- **Blocks 3 and 4 (four and $2z - 20$ coordinates):** carry untwisted flat pairs; averaging over the huge fourth block enforces {{term:false-lift-period|false-lift orthogonality}}.
 
-Choosing the untwisted characters by **multiplicative pigeonhole** (`exists_mul_eq_norm_map_le_norm_map_mul`) and character orthogonality on $U(1)$ bounds all four factors inside {{concept:regular-twist-family|a regular twist family}} $\theta$:
-1. $\|\varphi_1\|^2$ contributes $\mathrm{denominatorBudget} - \sum_\tau \mathrm{jetSize}(\mathrm{weight}\,\tau)$ (this is where the minus sign enters!).
-2. $\langle \mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$ contributes at most $\mathrm{denominatorBudget}$ from `IsRegularFamily`'s main-pair projection control.
-3. $\rho^{-2}$ contributes at most $2 x_1 \le 2\,\mathrm{denominatorBudget}$ from `HasSmallRatios`.
-4. $\rho^2 / (\langle \Xi, \varphi_\vartheta\rangle\langle \varphi_\vartheta, \Xi'\rangle)$ contributes at most $2\,\mathrm{denominatorBudget} + \sum_\tau \mathrm{primeSum}(\mathrm{weight}\,\tau, \tau)$ from Stage 02's sharpness bound.
+Choosing the untwisted characters by **multiplicative pigeonhole** and character orthogonality on $U(1)$ bounds all four factors inside {{concept:regular-twist-family|a regular twist family}} $\theta$:
+1. $\|\varphi_1\|^2$ contributes $\mathrm{denominatorBudget} - \sum_\tau \mathrm{jetSize}(\mathrm{weight}\,\tau)$ — this is where the minus sign enters.
+2. $\langle \mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle$ contributes at most $\mathrm{denominatorBudget}$, from the regular family's main-pair projection control.
+3. $\rho^{-2}$ contributes at most $2 x_1 \le 2\,\mathrm{denominatorBudget}$, from the small-ratio bound.
+4. $\rho^2 / (\langle \Xi, \varphi_\vartheta\rangle\langle \varphi_\vartheta, \Xi'\rangle)$ contributes at most $2\,\mathrm{denominatorBudget} + \sum_\tau \mathrm{primeSum}(\mathrm{weight}\,\tau, \tau)$, from Stage 02's sharpness bound.
 
-Adding the four heights yields `heightLe_inv_ratio`:
+Adding the four heights yields
 $$\mathrm{HeightLe}\bigl(6\,\mathrm{denominatorBudget} - D.\mathrm{directionAmount}\bigr) \quad\text{on}\quad \bigl(p.\mathrm{ratio}(\theta(\iota)^j)\bigr)^{-1},$$
 because $D.\mathrm{directionAmount} = \sum_\tau (\mathrm{jetSize}(\mathrm{weight}\,\tau) - \mathrm{primeSum}(\mathrm{weight}\,\tau, \tau))$.
 
 ### Limits of the intuition
 
-Treating Stage 02's sharpness theorem (`BoundAttained`) as the direct source of the negative height is a classic sign-ledger trap. `BoundAttained` bounds a *denominator* $\langle \Xi, \varphi_\vartheta\rangle$ from below at $\ell$, so its contribution $+\sum_\tau \mathrm{primeSum}$ is **positive** (an upward $p$-adic valuation penalty). The negative term $-\sum_\tau \mathrm{jetSize}$ comes strictly from Factor (1), `heightLe_norm_trivialLift_sq` (`AlgebraicPartSize.lean`), which compares the untwisted archimedean norm of $\varphi_1$ against a flat pair of the same rank; `BoundAttained` ensures the upward $p$-adic penalty stays strictly smaller than that downward archimedean credit.
+Treating Stage 02's sharpness theorem as the direct source of the negative height is a classic sign-ledger trap. Sharpness bounds a *denominator* from below at $\ell$, so its contribution $+\sum_\tau \mathrm{primeSum}$ is **positive** — an upward $p$-adic valuation penalty. The negative term $-\sum_\tau \mathrm{jetSize}$ comes strictly from Factor (1), which compares the untwisted archimedean norm of $\varphi_1$ against a flat pair of the same rank; sharpness only ensures the upward penalty stays strictly smaller than that downward archimedean credit.
 
 ## Level 2 — Undergrad Bridge
 

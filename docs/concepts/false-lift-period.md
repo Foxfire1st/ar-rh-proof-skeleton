@@ -2,9 +2,9 @@
 slug: false-lift-period
 term: false-lift period
 aliases: ["hyperbolic-plane descent tower", "small-root Hecke vanishing", "hyperplane sum", "false-lift orthogonality"]
-inline_glimpse: "The theta period over a complementary block I_l of an algebraic form Xi that mimics a lift in level and Hecke eigenvalue yet sits orthogonal to true lifts—forced to vanish by climbing a hyperbolic-plane descent tower when 2r + 2N + 3 < n."
+inline_glimpse: "A theta period over a complementary block of a form that mimics a true lift yet stays orthogonal to all lifts—forced to vanish by climbing a descent tower."
 visual_ref: assets/stage06-false-lifts-and-rank-one-blocks.svg
-where_analogy_breaks: "Thinking of a false lift as an ordinary orthogonal error term whose projections automatically disappear misses why three separate annihilators and a strict rank gap are required: without the hyperplane sums at chosen places, nontrivial tame characters at twist places, small-root Hecke vanishing at a split place w, and the strict inequality 2r + 2N + 3 < n, a form in the kernel of theta descent to W could still have nonzero theta descents higher up the tower W + H^N."
+where_analogy_breaks: "Reading a false lift as an ordinary orthogonal error term whose projections automatically disappear misses why three separate annihilators and a strict rank gap are required: without the hyperplane sums at chosen places, nontrivial tame characters at twist places, small-root Hecke vanishing at a split place, and the strict inequality 2r + 2N + 3 < n, a form in the kernel of theta descent to W could still have nonzero theta descents higher up the tower W + H^N."
 sources:
   - title: "On the Howe duality conjecture"
     citation: "S. Rallis, Compositio Math. 51 (1984), 333–399."
@@ -15,6 +15,9 @@ sources:
   - title: "Poles of Eisenstein series and theta lifts for unitary groups"
     citation: "C. Wu, Pacific J. Math. 317 (2022), 209–244."
     kind: paper
+  - title: "Automorphic Forms and Representations"
+    citation: "D. Bump, Cambridge Studies in Advanced Mathematics 55, Cambridge University Press, 1997."
+    kind: book
 lean_anchors:
   - 06_one_lift/periods_of_false_lifts.lean#New.Rows.descentsVanish_hyperbolicSum
   - 06_one_lift/periods_of_false_lifts.lean#New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero
@@ -31,24 +34,24 @@ child_concepts:
 
 ## Level 1 — First-Principles
 
-Inside Stage 06, we work on a definite unitary space $I_n$ and want to isolate the subspace spanned by true theta lifts from a smaller space $W$ (rank $r < n$). When you project an arbitrary form back onto that lift subspace, unwanted interference can come from a **false lift**: a form $\Xi$ on $U(I_n)$ that looks indistinguishable from a true lift under local tests—it sits inside the image of the {{concept:central-idempotent|good finite-field projection}} $e_0$ and shares the same split-place Hecke eigenvalue as a lift—yet is completely orthogonal to every actual lift from $W$.
+Inside Stage 06, we work on a definite unitary space $I_n$ and want to isolate the subspace spanned by true theta lifts from a smaller space $W$ (rank $r < n$). When you project an arbitrary form back onto that lift subspace, unwanted interference can come from a **false lift**: a form $\Xi$ on $U(I_n)$ that looks indistinguishable from a true lift under local tests — it sits inside the image of the {{concept:central-idempotent|good finite-field projection}} and shares the same split-place Hecke eigenvalue as a lift — yet is completely orthogonal to every actual lift from $W$.
 
-Formally, a false lift $\Xi$ is annihilated by three operators simultaneously:
-1. **Hyperplane sums at chosen places (`HyperplaneSumsAnnihilate`):** For every nonzero row vector $\lambda_v$ at a chosen place $v$, the group-algebra sum $\sum \chi_v(\det s)^{-1} s$ over invertible matrices $s = 1 + u\lambda_v$ sends $\Xi$ to $0$.
-2. **Theta descent to $W$ (`O.normalizedDescent Ξ = 0`):** Because $\Xi$ is orthogonal to all lifts from $W$, pairing $\Xi$ back down to $U(W)$ via {{concept:theta-correspondence|the dual-pair theta kernel}} vanishes identically.
-3. **Small-root Hecke vanishing (`heckePolyOnForms`):** At a split place $w$ off the level (of residue cardinality $q$), the polynomial built from {{concept:hecke-operator|unramified local averaging operators}} evaluated at the small root `liftHeckeRoot w` (of modulus $q^{1 - n + r/2}$) kills $\Xi$.
+Formally, a false lift is annihilated by three operators simultaneously:
+1. **Hyperplane sums at chosen places:** For every nonzero row vector at a chosen place, a character-weighted sum over the invertible matrices fixing that vector sends $\Xi$ to $0$.
+2. **Theta descent to $W$:** Because $\Xi$ is orthogonal to all lifts from $W$, pairing it back down to $U(W)$ via {{concept:theta-correspondence|the dual-pair theta kernel}} vanishes identically.
+3. **Small-root Hecke vanishing:** At a split place off the level (of residue cardinality $q$), the polynomial built from {{concept:hecke-operator|unramified local averaging operators}} evaluated at the small root of modulus $q^{1 - n + r/2}$ kills $\Xi$.
 
-Why does Stage 06 care about a **false-lift period**? When we split $I_n = I_N \oplus I_l$ into a small block $I_N$ and a large complementary block $I_l$, both the gluing maps (in `GluingMaps.lean`) and the test forms built for rank-one character lifts (in `TwistedValueHeights.lean`) pair forms on $I_n$ against theta kernels over $U(I_l)$. To prove **false-lift orthogonality**—that our constructed forms never mix with false lifts—Stage 06 shows that every such **false-lift period** over $U(I_l)$ is strictly zero.
+Why does Stage 06 care about a **false-lift period**? When we split $I_n = I_N \oplus I_l$ into a small block $I_N$ and a large complementary block $I_l$, both the gluing maps and the test forms built for rank-one character lifts pair forms on $I_n$ against theta kernels over $U(I_l)$. To prove **false-lift orthogonality** — that our constructed forms never mix with false lifts — Stage 06 shows that every such false-lift period over $U(I_l)$ is strictly zero.
 
 It proves this by climbing a **hyperbolic-plane descent tower**:
 $$W \;\longrightarrow\; W \oplus \mathbb{H} \;\longrightarrow\; W \oplus \mathbb{H}^2 \;\longrightarrow\; \cdots \;\longrightarrow\; W \oplus \mathbb{H}^N.$$
-At the bottom rung ($N = 0$), the **hyperplane sum** annihilators upgrade vanishing of one harmonic descent (`normalizedDescent Ξ = 0`) to vanishing of *all* theta descents to $W$. At each rung upward, **small-root Hecke vanishing** forces any nonzero descent on $W \oplus \mathbb{H}^{k+1}$ to fail boundedness, collapsing it to zero as long as the strict rank condition
+At the bottom rung, the hyperplane-sum annihilators upgrade vanishing of one harmonic descent to vanishing of *all* theta descents to $W$. At each rung upward, small-root Hecke vanishing forces any nonzero descent on $W \oplus \mathbb{H}^{k+1}$ to fail boundedness, collapsing it to zero as long as the strict rank condition
 $$2r + 2N + 3 < n$$
-holds (and the tame character is nontrivial at every twist place). Once all descents to $W \oplus \mathbb{H}^N$ vanish (`descentsVanish_hyperbolicSum`), taking a Fourier coefficient kills the complementary theta integral over $U(I_l)$, forcing the discrete class sum (`stdClassSum_gramForm_eq_zero`) to vanish identically.
+holds and the tame character is nontrivial at every twist place. Once all descents to $W \oplus \mathbb{H}^N$ vanish, taking a Fourier coefficient kills the complementary theta integral over $U(I_l)$, forcing the discrete class sum to vanish identically.
 
 ### Limits of the intuition
 
-Picturing the **hyperbolic-plane descent tower** as simple mathematical induction hides why the strict rank margin $2r + 2N + 3 < n$ and nontriviality of `O.tamePart` at every twist place cannot be relaxed. The induction step (`HyperbolicPlaneStep.lean`) compares the exponent $1 - n + r/2$ in `liftHeckeRoot w` against the growth rate of matrix coefficients on $W \oplus \mathbb{H}^{k+1}$; once $2r + 2N + 3$ reaches $n$, small-root Hecke vanishing no longer forces bounded descents to vanish, and false lifts can begin to carry nonzero periods over $U(I_l)$.
+Picturing the descent tower as simple mathematical induction hides why the strict rank margin $2r + 2N + 3 < n$ and the nontriviality of the tame character at every twist place cannot be relaxed. The induction step compares the exponent $1 - n + r/2$ of the small root against the growth rate of matrix coefficients on $W \oplus \mathbb{H}^{k+1}$; once $2r + 2N + 3$ reaches $n$, small-root Hecke vanishing no longer forces bounded descents to vanish, and false lifts can begin to carry nonzero periods over $U(I_l)$.
 
 ## Level 2 — Undergrad Bridge
 

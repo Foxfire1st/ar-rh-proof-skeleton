@@ -2,9 +2,9 @@
 slug: theta-square-law
 term: theta square law
 aliases: ["square law", "commuting theta square", "up-then-down lift", "edge family"]
-inline_glimpse: "Commutation of theta lifts around a four-corner square (U_1, U_2, A, A'): summing down-then-up over matched matrix data equals (kappa / c) times summing up-then-down, with |c|^2 = C * L_*(t) != 0 and kappa independent of twist."
+inline_glimpse: "Two routes around a four-corner square of theta lifts agree after summing over matched matrix data, up to a twist-independent scalar that need not be nonzero."
 visual_ref: assets/stage05-exchange-and-one-square.svg
-where_analogy_breaks: "Calling the theta square law a commuting diagram of linear maps hides two crucial caveats: first, individual point-datum lifts do not commute—commutation holds only after summing over matched matrix functions (Psi, Psi') modulo m; second, OneSquare.lean proves kappa is independent of the character, modulus, and forms, but does NOT compute kappa or prove kappa != 0 (non-vanishing is deduced later from Rallis injectivity in ChainNorms.lean and NormOfChain.lean)."
+where_analogy_breaks: "Calling the theta square law a commuting diagram of linear maps hides two crucial caveats: first, individual point-datum lifts do not commute—commutation holds only after summing over matched matrix functions (Psi, Psi') modulo m; second, the square law proves kappa is independent of the character, modulus, and forms, but does NOT compute kappa or prove kappa != 0 (non-vanishing is deduced later from Rallis injectivity in the chain norms and the norm-of-chain factorization)."
 sources:
   - title: "θ-series and invariant theory"
     citation: "R. Howe, Proc. Sympos. Pure Math. 33 (1979), Part 1, 275–285."
